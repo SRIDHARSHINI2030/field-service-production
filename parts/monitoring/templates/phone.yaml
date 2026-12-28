@@ -20,6 +20,7 @@ spec:
       annotations: {script: {{ .Files.Get "phone.mjs" | sha256sum | trunc 12 | quote }}}
     spec:
       automountServiceAccountToken: false
+      {{- toYaml .Values.apart | nindent 6 }}
       securityContext: {runAsNonRoot: true, runAsUser: 1000, seccompProfile: {type: RuntimeDefault}}
       containers:
         - name: phone

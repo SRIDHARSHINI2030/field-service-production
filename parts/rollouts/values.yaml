@@ -1,6 +1,12 @@
 argo-rollouts:
   controller:
-    replicas: 1
+    # Two on two machines. One works, the other one takes over within seconds.
+    replicas: 2
+    topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: DoNotSchedule
+        labelSelector: {matchLabels: {app.kubernetes.io/component: rollouts-controller}}
     resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {memory: 256Mi}}
     # This addition tells the gateway how many visitors the new version gets.
     initContainers:

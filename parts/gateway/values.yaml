@@ -1,4 +1,12 @@
 gateway-helm:
   deployment:
+    # Two on two machines: this program tells the gateway which copies of the website are still there.
+    replicas: 2
+    pod:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector: {matchLabels: {control-plane: envoy-gateway}}
     envoyGateway:
       resources: {requests: {cpu: 50m, memory: 128Mi}, limits: {memory: 512Mi}}

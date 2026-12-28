@@ -1,2 +1,10 @@
 cloudnative-pg:
+  # This program makes the second database the main one when the first is lost. In a drill it stood on the lost machine
+  # itself, and for five minutes nobody could save anything. Now there are two, on two machines.
+  replicaCount: 2
+  topologySpreadConstraints:
+    - maxSkew: 1
+      topologyKey: kubernetes.io/hostname
+      whenUnsatisfiable: DoNotSchedule
+      labelSelector: {matchLabels: {app.kubernetes.io/name: cloudnative-pg}}
   resources: {requests: {cpu: 50m, memory: 128Mi}, limits: {memory: 256Mi}}

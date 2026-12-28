@@ -46,6 +46,9 @@ resource "kind_cluster" "system" {
           extraArgs:
             - {name: runtime-config, value: ""}
             - {name: authentication-config, value: /etc/kubernetes/github/authentication.yaml}
+            # What ran on a lost machine is started somewhere else after 20 seconds and not after five minutes.
+            - {name: default-unreachable-toleration-seconds, value: "20"}
+            - {name: default-not-ready-toleration-seconds, value: "20"}
           extraVolumes:
             - {name: github, hostPath: /etc/kubernetes/github, mountPath: /etc/kubernetes/github, readOnly: true, pathType: Directory}
         controllerManager:

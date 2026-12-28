@@ -12,9 +12,9 @@ rest_ready() { site get pods -l app=website -o json | jq -e --arg machine "$mach
 database_whole() { [ "$(site get cluster "$database" -o jsonpath='{.status.readyInstances}')" = 2 ]; }
 
 before=$(psql "select count(*) from booking")
-now_it_happens "$machine is switched off. On it: $(kubectl get pods -A --field-selector "spec.nodeName=$machine" --no-headers | awk '{print $2}' | grep -E '^(website|database|envoy|monitoring|argocd|rollouts)' | paste -sd ' ')"
+now_it_happens "$machine is switched off. On it: $(kubectl get pods -A --field-selector "spec.nodeName=$machine,status.phase=Running" --no-headers | awk '$1 != "kube-system" {print $2}' | paste -sd ' ')"
 docker kill "$machine" >/dev/null
-phone_rings any 180 &
+phone_rings DatabaseGone 180 &
 until_true "The second database has taken over" 300 another_main
 until_true "Work can be saved again" 60 can_save
 until_true "Three copies of the website work on the other machines" 600 rest_ready
