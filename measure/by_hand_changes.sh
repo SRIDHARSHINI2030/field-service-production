@@ -17,7 +17,7 @@ as_git_says() { [ "$(port) $(copies) $(cookie) $(route) $(rights)" = "$before" ]
 before="$(port) $(copies) $(cookie) $(route) $(rights)"
 start=$(date +%s.%N)
 k patch service website --type json -p '[{"op":"replace","path":"/spec/ports/0/port","value":81}]'
-k scale deployment website --replicas=1
+k scale deployment website --replicas=5
 k set env deployment/website SECURE_COOKIE=yes
 k delete httproute website
 k patch role make-secrets --type json -p '[{"op":"replace","path":"/rules/0/verbs","value":["*"]}]'

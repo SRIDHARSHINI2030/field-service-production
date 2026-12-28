@@ -32,3 +32,8 @@ The website is then at http://localhost:8080. The same commands with `test` make
 - `measure/`: scripts that measure.
 
 Results of every run are in the branch `results`.
+
+## Limits
+
+- What somebody changes by hand in the cluster is put back. What somebody only adds, in a place where Git says nothing, is not noticed: one more setting on the website, for example. That has to be stopped by the rights people have.
+- The way in is plain http, because the systems exist only on one computer and only for the length of a run.

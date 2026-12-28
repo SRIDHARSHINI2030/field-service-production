@@ -70,7 +70,13 @@ jobs:
             systems/make.sh "$SYSTEM"
             measure/works.sh "$SYSTEM"
             made=$((SECONDS - start))
-            if [ "$round" = 1 ]; then measure/state.sh "$SYSTEM" "$RESULTS/state"; fi
+            if [ "$round" = 1 ]; then
+              measure/state.sh "$SYSTEM" "$RESULTS/state"
+              for _ in 1 2 3; do
+                measure/by_hand_changes.sh "$SYSTEM" | tee -a "$RESULTS/changes_by_hand.txt"
+                systems/wait.sh "$SYSTEM" >/dev/null
+              done
+            fi
             # The same code once more must find nothing to do.
             terraform -chdir=systems plan -input=false -detailed-exitcode -var-file="$SYSTEM.tfvars" >/dev/null
             start=$SECONDS
