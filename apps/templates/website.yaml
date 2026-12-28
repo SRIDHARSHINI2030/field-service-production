@@ -6,6 +6,9 @@ metadata:
   finalizers: [resources-finalizer.argocd.argoproj.io]
   annotations:
     argocd.argoproj.io/sync-wave: "2"
+    # The other way of comparing asks the cluster to merge what is there with what is in Git. If somebody
+    # has changed the number of a port by hand, that merge is refused, and then nothing at all is put back.
+    argocd.argoproj.io/compare-options: ServerSideDiff=false
 spec:
   project: default
   source:
@@ -17,7 +20,6 @@ spec:
     namespace: website
   syncPolicy:
     automated: {prune: true, selfHeal: true}
-    syncOptions: [ServerSideApply=true]
     retry:
       limit: 10
       backoff: {duration: 5s, factor: 1}

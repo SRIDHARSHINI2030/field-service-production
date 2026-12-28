@@ -72,6 +72,8 @@ metadata:
   name: website
   annotations:
     argocd.argoproj.io/sync-wave: "3"
+    # Written anew instead of merged, because ports are merged by their number.
+    argocd.argoproj.io/sync-options: Replace=true
 spec:
   selector: {app: website}
   ports:
