@@ -15,7 +15,6 @@ code=$(curl -s -o /dev/null -w '%{http_code}' -c "$cookies" -H "Origin: $address
 board=$(curl -sf -b "$cookies" "$address/board")
 [[ $board == *Louisville* ]] || { echo "The board does not show the branch"; exit 1; }
 
-main=$(kubectl -n website get cluster database -o jsonpath='{.status.currentPrimary}')
-jobs=$(kubectl -n website exec "$main" -c postgres -- psql -Atq field_service -c 'select count(*) from job')
+jobs=$(./psql.sh "$system" 'select count(*) from job')
 [ "$jobs" -ge 250000 ] || { echo "Only $jobs jobs in the database"; exit 1; }
 echo "A dispatcher can work. $jobs jobs in the database."

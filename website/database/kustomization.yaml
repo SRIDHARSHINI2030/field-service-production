@@ -1,0 +1,7 @@
+# A database with its backups. Each system has at least one, in a folder with its name (website/live/database-a).
+# When the data is brought back from a backup, a new one is made beside the old one, with the next letter.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - database.yaml
+configurations: [names.yaml]

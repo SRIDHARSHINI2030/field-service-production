@@ -10,9 +10,9 @@ spec:
   bootstrap:
     initdb:
       database: field_service
-      # The operator makes a password for this account and keeps it in the secret "database-app". Only the
-      # job that changes tables uses it.
+      # Only the job that changes tables signs in with this account.
       owner: fsp_admin
+      secret: {name: database-owner}
       encoding: UTF8
       localeCollate: C
       localeCType: C
@@ -30,6 +30,14 @@ spec:
     parameters:
       shared_buffers: 256MB
       max_connections: "100"
+      # Changes go to the backup store after 30 seconds at the latest. That is the most that can be lost with both copies.
+      archive_timeout: 30s
+      # Who changed or deleted a table, and when. Without this line nobody knows to which minute to go back.
+      log_statement: ddl
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters: {barmanObjectName: backup-store}
   affinity:
     podAntiAffinityType: required
     topologyKey: kubernetes.io/hostname
@@ -38,3 +46,18 @@ spec:
   resources:
     requests: {cpu: 200m, memory: 512Mi}
     limits: {memory: 1Gi}
+---
+# One full copy each night, and one at once. Together with the changes since then, every minute can be brought back.
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+metadata:
+  name: nightly
+  annotations:
+    argocd.argoproj.io/sync-wave: "4"
+spec:
+  schedule: "0 0 3 * * *"
+  immediate: true
+  backupOwnerReference: cluster
+  cluster: {name: database}
+  method: plugin
+  pluginConfiguration: {name: barman-cloud.cloudnative-pg.io}

@@ -15,8 +15,8 @@ while true; do
     printf '%5ss  %s\n' "$SECONDS" "$(tr '\n' ',' <<<"$now" | sed 's/,$//; s/,/, /g')"
     last=$now
   fi
-  # The website is the last step, so it has to be in the list before the list can be complete.
-  if grep -q '^website ' <<<"$now" && ! grep -qv ' Synced Healthy$' <<<"$now" && curl -sf "$address/api/ready" >/dev/null; then
+  # The made-up work is the last step, so it has to be in the list before the list can be complete.
+  if grep -q '^made-up-work ' <<<"$now" && ! grep -qv ' Synced Healthy$' <<<"$now" && curl -sf "$address/api/ready" >/dev/null; then
     echo "$system works after $SECONDS seconds: $address"
     exit 0
   fi

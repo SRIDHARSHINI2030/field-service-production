@@ -4,6 +4,7 @@ namespace: website
 resources:
   - ../base
   - versions.yaml
+  - database-a
 components:
   - ../version
 # One copy of everything is enough here.
@@ -11,7 +12,7 @@ patches:
   - target: {kind: Rollout, name: website}
     patch: |-
       - {op: replace, path: /spec/replicas, value: 1}
-  - target: {kind: Cluster, name: database}
+  - target: {kind: Cluster}
     patch: |-
       - {op: replace, path: /spec/instances, value: 1}
       - {op: remove, path: /spec/postgresql/synchronous}

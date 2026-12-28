@@ -26,7 +26,7 @@ spec:
           command: [node, scripts/migrate.ts]
           env:
             - name: DATABASE_ADMIN_URL
-              valueFrom: {secretKeyRef: {name: database-app, key: uri}}
+              valueFrom: {secretKeyRef: {name: database-owner, key: uri}}
             - name: DATABASE_URL
               valueFrom: {secretKeyRef: {name: website, key: DATABASE_URL}}
           securityContext:

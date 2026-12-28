@@ -10,7 +10,7 @@ More than 2 of 100 requests to the running version of the website end with an er
 
 1. Was something released in the last minutes? `git log -3 website/live/versions.yaml`. A new version that fails is taken back by itself. If the error came with a version that everybody has by now, release the one before again: `systems/release.sh live <version before> ...`
 2. What do the copies say? `kubectl -n website logs -l app=website --tail=50`
-3. Does the database answer? `kubectl -n website get cluster database`
+3. Does the database answer? `kubectl -n website get clusters`
 
 ## NobodyIsAnswered (now)
 
@@ -25,7 +25,7 @@ The gateway turns away more than half of all visitors itself, because it finds n
 5 of 100 requests take longer than a second, for half a minute.
 
 1. Are there more visitors than usual? The number of copies grows by itself, up to a limit. Has it been reached? `kubectl -n website get hpa`
-2. Is one query slow? `kubectl -n website exec database-1 -c postgres -- psql field_service -c "select now() - query_start as since, left(query, 80) from pg_stat_activity where state = 'active' order by 1 desc limit 5"`
+2. Is one query slow? `systems/psql.sh live "select now() - query_start as since, left(query, 80) from pg_stat_activity where state = 'active' order by 1 desc limit 5"`
 
 ## CopyOfTheWebsiteMissing (today)
 
@@ -39,7 +39,7 @@ A new version had errors, was slow or did not start. Everybody is back on the ol
 
 No database takes changes. Customers see the website's own message and cannot save anything.
 
-1. `kubectl -n website get cluster database` and `kubectl -n website get pods -l cnpg.io/cluster=database`
+1. `kubectl -n website get clusters` and `kubectl -n website get pods -l cnpg.io/podRole=instance`
 2. If the main database is lost, the second copy takes over by itself within about a minute. Wait for that first.
 3. If both are gone: restore from the backup, see `docs/restore.md`.
 
@@ -51,7 +51,7 @@ The database works, but only one copy is left. If this one is lost too, the back
 
 Less than 15 % of the disk for the database is free. When it is full, nothing can be saved any more.
 
-1. What takes the room? `kubectl -n website exec database-1 -c postgres -- du -sh /var/lib/postgresql/data/pgdata/pg_wal /var/lib/postgresql/data/pgdata/base`
+1. What takes the room? `kubectl -n website exec database-a-1 -c postgres -- du -sh /var/lib/postgresql/data/pgdata/pg_wal /var/lib/postgresql/data/pgdata/base`
 2. If it is `pg_wal`, the backup store has not taken the changes for a while. Look at that first, and the room comes back by itself.
 3. If it is `base`, the data has grown, and the disk has to be larger.
 

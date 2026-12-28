@@ -1,0 +1,6 @@
+# Tells kustomize where the name of a database is used.
+nameReference:
+  - group: postgresql.cnpg.io
+    kind: Cluster
+    fieldSpecs:
+      - {group: postgresql.cnpg.io, kind: ScheduledBackup, path: spec/cluster/name}

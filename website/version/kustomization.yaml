@@ -38,3 +38,7 @@ replacements:
       - select: {kind: Service, name: website-before}
         fieldPaths: [metadata.name]
         options: {delimiter: "-", index: 1}
+  - source: {kind: ConfigMap, name: versions, fieldPath: data.database}
+    targets:
+      - select: {kind: Service, name: database}
+        fieldPaths: ["spec.selector.[cnpg.io/cluster]"]

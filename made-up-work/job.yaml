@@ -22,7 +22,7 @@ spec:
           args: [python, generate.py, --if-empty]
           env:
             - name: DATABASE_ADMIN_URL
-              valueFrom: {secretKeyRef: {name: database-app, key: uri}}
+              valueFrom: {secretKeyRef: {name: database-owner, key: uri}}
             - name: DEMO_PASSWORD
               valueFrom: {secretKeyRef: {name: made-up-work, key: DEMO_PASSWORD}}
           securityContext:

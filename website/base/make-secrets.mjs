@@ -7,11 +7,15 @@ import { readFileSync } from "node:fs";
 const token = readFileSync("/var/run/secrets/kubernetes.io/serviceaccount/token", "utf8");
 const random = () => randomBytes(24).toString("hex");
 
+const owner = random();
+
 const secrets = {
   website: {
-    DATABASE_URL: `postgres://fsp_web:${random()}@database-rw:5432/field_service`,
+    DATABASE_URL: `postgres://fsp_web:${random()}@database:5432/field_service`,
     STRIPE_WEBHOOK_SECRET: random(),
   },
+  // The account that owns the tables. The database program reads the first two, the job that changes tables the third.
+  "database-owner": { username: "fsp_admin", password: owner, uri: `postgres://fsp_admin:${owner}@database:5432/field_service` },
   // The password of the made-up staff, for the load test.
   "made-up-work": { DEMO_PASSWORD: random() },
 };

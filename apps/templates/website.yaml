@@ -5,7 +5,7 @@ metadata:
   namespace: argocd
   finalizers: [resources-finalizer.argocd.argoproj.io]
   annotations:
-    argocd.argoproj.io/sync-wave: "2"
+    argocd.argoproj.io/sync-wave: "3"
     # The other way of comparing asks the cluster to merge what is there with what is in Git. If somebody
     # has changed the number of a port by hand, that merge is refused, and then nothing at all is put back.
     argocd.argoproj.io/compare-options: ServerSideDiff=false

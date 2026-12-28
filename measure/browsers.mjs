@@ -62,7 +62,8 @@ async function visit(visitor, round, signedIn) {
       await page.getByRole("button", { name: "Save" }).click();
       await page.getByRole("button", { name: "Change" }).waitFor();
       sum["numbers written down"]++;
-      await page.reload();
+      // A page that is older than its server opens itself anew, and then it is quicker than this.
+      await page.reload().catch(() => page.waitForLoadState());
       if (!(await page.locator("main").innerText()).includes(number)) { sum["numbers lost"]++; note("a number was lost"); }
       await page.getByRole("link", { name: "New job" }).click();
       await page.getByRole("button", { name: "Save job" }).waitFor();

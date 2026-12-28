@@ -1,0 +1,28 @@
+# Where the backups go. The key was put here by the store itself, see parts/backup-store.
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: backup-store
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  retentionPolicy: 14d
+  configuration:
+    destinationPath: s3://backups/
+    endpointURL: http://store.backup-store:8333
+    s3Credentials:
+      accessKeyId: {name: backup-store, key: accessKey}
+      secretAccessKey: {name: backup-store, key: secretKey}
+    wal: {compression: gzip, maxParallel: 4}
+    data: {compression: gzip}
+---
+# The database that the website uses. When another one takes over, only the name here changes (versions.yaml).
+apiVersion: v1
+kind: Service
+metadata:
+  name: database
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  selector: {cnpg.io/cluster: database, cnpg.io/instanceRole: primary}
+  ports: [{name: postgres, port: 5432, targetPort: 5432}]

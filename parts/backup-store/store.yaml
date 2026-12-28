@@ -1,0 +1,50 @@
+# Keeps the backups. It speaks the same language as the stores of the large clouds (S3), so a real company changes only
+# the address and the keys. Here it runs in the same cluster, which a real company must never do: see the README.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: store
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  serviceName: store
+  replicas: 1
+  selector:
+    matchLabels: {app: store}
+  template:
+    metadata:
+      labels: {app: store}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, fsGroup: 1000, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: store
+          image: store
+          command: [weed]
+          args: [server, -dir=/data, -ip=127.0.0.1, -ip.bind=0.0.0.0, -s3, -s3.config=/keys/s3.json, -master.volumeSizeLimitMB=128, -volume.max=40]
+          ports: [{name: s3, containerPort: 8333}]
+          readinessProbe: {tcpSocket: {port: s3}, periodSeconds: 2}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          resources: {requests: {cpu: 50m, memory: 192Mi}, limits: {memory: 768Mi}}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: keys, mountPath: /keys}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: keys, secret: {secretName: store}}
+        - {name: tmp, emptyDir: {}}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 4Gi}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: store
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  selector: {app: store}
+  ports: [{name: s3, port: 8333, targetPort: s3}]

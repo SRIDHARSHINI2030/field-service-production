@@ -1,0 +1,42 @@
+# The two places in which our own work runs. Kubernetes refuses containers here that run as administrator or ask for
+# special rights.
+{{- range list "website" "backup-store" }}
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ . }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: v1.37
+{{- end }}
+---
+# The backup store makes its own keys and hands one of them to the website. It may create secrets, but it cannot read
+# or change any, not even its own.
+{{- range list "website" "backup-store" }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: make-keys
+  namespace: {{ . }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+rules:
+  - apiGroups: [""]
+    resources: [secrets]
+    verbs: [create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: make-keys
+  namespace: {{ . }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: make-keys}
+subjects:
+  - {kind: ServiceAccount, name: make-keys, namespace: backup-store}
+{{- end }}

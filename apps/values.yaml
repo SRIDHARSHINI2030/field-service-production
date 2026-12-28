@@ -6,7 +6,10 @@ revision: ""
 parts:
   - {name: gateway, step: 1}
   - {name: database-operator, step: 1}
+  - {name: certificates, step: 1, namespace: cert-manager}
   - {name: rollouts, step: 1}
   - {name: monitoring, step: 1}
+  - {name: backup, step: 2, namespace: database-operator}
+  - {name: backup-store, step: 2}
   # Its job cannot be changed, only made anew, and the usual way of comparing stops at that.
-  - {name: made-up-work, step: 3, path: made-up-work, namespace: website, compare: ServerSideDiff=false}
+  - {name: made-up-work, step: 4, path: made-up-work, namespace: website, compare: ServerSideDiff=false}

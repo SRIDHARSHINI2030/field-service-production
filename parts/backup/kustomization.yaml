@@ -1,0 +1,6 @@
+# The part of the database program that writes backups. It has to be in the same place as the program itself.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: database-operator
+resources:
+  - plugin.yaml
