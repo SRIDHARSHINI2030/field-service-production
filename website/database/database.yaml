@@ -34,6 +34,8 @@ spec:
       archive_timeout: 30s
       # Who changed or deleted a table, and when. Without this line nobody knows to which minute to go back.
       log_statement: ddl
+      # When each row was changed. After a restore this shows what somebody has to enter again.
+      track_commit_timestamp: "on"
   plugins:
     - name: barman-cloud.cloudnative-pg.io
       isWALArchiver: true

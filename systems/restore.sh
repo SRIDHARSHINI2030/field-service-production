@@ -35,6 +35,11 @@ count() { DATABASE=$1 "$here/psql.sh" "$system" "$looks" 2>/dev/null | tr '\n' '
 looks="select t || ' ' || (xpath('/row/c/text()', query_to_xml('select count(*) as c from ' || t, false, true, '')))[1]
        from unnest(array['customer', 'job', 'booking', 'quote', 'invoice', 'payment']) t where to_regclass(t) is not null"
 
+# One question for each table: which rows were written after that time? Who is signed in does not matter here.
+changed_after="select format('select %L || count(*) || chr(10) || string_agg(''    '' || left(row, 110), chr(10)) from (select t::text as row from %I t
+         where pg_xact_commit_timestamp(t.xmin) > ''@time@'' limit 200) late having count(*) > 0;', '  ' || tablename || ': ', tablename)
+       from pg_tables where schemaname = 'public' and tablename not in ('session', 'sign_in_try') order by tablename"
+
 case $step in
   make)
     time=$1
@@ -83,9 +88,9 @@ YAML
       sleep 1
     done
     if [ "$time" != newest ]; then
-      lost=$(DATABASE=$old "$here/psql.sh" "$system" "select string_agg(to_char(at at time zone 'utc', 'HH24:MI:SS') || ' ' || who || ': ' || what, E'\n') from (select * from job_event where at > '$time' order by at limit 50) late" 2>/dev/null || true)
-      echo "Saved after $time, and not in $new. Somebody has to do this again:"
-      echo "${lost:-nothing in the history of the jobs}"
+      echo "Saved or changed after $time, and not in $new. Somebody has to enter this again:"
+      late=$(DATABASE=$old "$here/psql.sh" "$system" "$changed_after" 2>/dev/null | sed "s/@time@/$time/" | DATABASE=$old "$here/psql.sh" "$system" 2>/dev/null || true)
+      echo "${late:-  nothing}"
     fi
     echo "$old: $(count "$old")"
     echo "$new: $(count "$new")"
