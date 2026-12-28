@@ -29,16 +29,17 @@ def note(response_time, response=None, exception=None, name="", **_):
 
 @events.quitting.add_listener
 def write(**_):
-    total = sum(row["requests"] for row in seen.values())
-    times = sorted(moment for row in seen.values() for moment in row["affected"])
     result = {
-        "requests": total,
+        "requests": sum(row["requests"] for row in seen.values()),
         "failed": sum(row["failed"] for row in seen.values()),
         "slower than a second": sum(row["slow"] for row in seen.values()),
-        "seconds from the first affected request to the last": round(times[-1] - times[0], 1) if times else 0,
-        "first": time.strftime("%H:%M:%S", time.gmtime(times[0])) if times else None,
-        "last": time.strftime("%H:%M:%S", time.gmtime(times[-1])) if times else None,
-        "by version": {name: {key: row[key] for key in ("requests", "failed", "slow", "what")} for name, row in seen.items()},
+        "by version": {},
     }
+    for name, row in seen.items():
+        times = row.pop("affected")
+        if times:
+            row["first affected"], row["last affected"] = (time.strftime("%H:%M:%S", time.gmtime(moment)) for moment in (times[0], times[-1]))
+            row["seconds from the first to the last"] = round(times[-1] - times[0], 1)
+        result["by version"][name] = row
     with open(os.environ.get("AFFECTED", "affected.json"), "w") as file:
         json.dump(result, file, indent=2)

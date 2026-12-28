@@ -30,7 +30,7 @@ git push -q origin "$branch"
 start=$(now)
 echo "Version $version is in Git instead of $before."
 
-last="" seen=""
+last="" seen="" changed=$start
 while true; do
   state=$(rollout | jq -r --arg version ":$version" '
     (.spec.template.spec.containers[0].image | endswith($version)) as $told
@@ -41,8 +41,10 @@ while true; do
       else "\(.status.canary.weights.canary.weight // 0) % have it, \(.status.phase)" end')
   if [ "$state" != "$last" ]; then
     printf '%4ss  %s\n' "$(($(now) - start))" "$state"
-    last=$state
+    last=$state changed=$(now)
   fi
+  # The system gives up a version that does not start after two minutes. Should it not do so, this does.
+  if [[ $state == "0 % have it"* ]] && [ $(($(now) - changed)) -gt 180 ]; then state="taken back: not ready after three minutes"; fi
   if [ -z "$seen" ] && [ "$state" != "waiting for Argo CD" ]; then seen=$(now); fi
   case $state in
     everybody)
