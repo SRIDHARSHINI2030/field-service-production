@@ -2,3 +2,17 @@ argo-rollouts:
   controller:
     replicas: 1
     resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {memory: 256Mi}}
+    # This addition tells the gateway how many visitors the new version gets.
+    initContainers:
+      - name: gateway-addition
+        image: ghcr.io/argoproj-labs/rollouts-plugin-trafficrouter-gatewayapi:v0.18.0
+        command: [/bin/sh, -c, "cp /bin/rollouts-plugin-trafficrouter-gatewayapi /additions"]
+        volumeMounts:
+          - {name: additions, mountPath: /additions}
+    trafficRouterPlugins:
+      - name: argoproj-labs/gatewayAPI
+        location: file:///additions/rollouts-plugin-trafficrouter-gatewayapi
+    volumes:
+      - {name: additions, emptyDir: {}}
+    volumeMounts:
+      - {name: additions, mountPath: /additions}

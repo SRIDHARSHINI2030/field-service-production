@@ -51,4 +51,35 @@ spec:
     - {name: gateway}
   rules:
     - backendRefs:
-        - {name: website, port: 80}
+        # Argo Rollouts changes the two weights during a release. The headers say which version has answered. They are
+        # also the reason why the gateway counts the two versions separately, and that is how a bad one is noticed.
+        - name: website
+          port: 80
+          weight: 100
+          filters:
+            - type: ResponseHeaderModifier
+              responseHeaderModifier:
+                set: [{name: x-version, value: current}]
+        - name: website-new
+          port: 80
+          weight: 0
+          filters:
+            - type: ResponseHeaderModifier
+              responseHeaderModifier:
+                set: [{name: x-version, value: new}]
+---
+# What the gateway counts: requests, errors and times for each version.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: gateway
+spec:
+  namespaceSelector:
+    matchNames: [gateway]
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: envoy
+      app.kubernetes.io/component: proxy
+  podMetricsEndpoints:
+    - portNumber: 19001
+      path: /stats/prometheus

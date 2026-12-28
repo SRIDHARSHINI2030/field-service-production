@@ -10,7 +10,7 @@ images:
     newTag: 54c16cd
 # One copy of everything is enough here.
 patches:
-  - target: {kind: Deployment, name: website}
+  - target: {kind: Rollout, name: website}
     patch: |-
       - {op: replace, path: /spec/replicas, value: 1}
   - target: {kind: Cluster, name: database}

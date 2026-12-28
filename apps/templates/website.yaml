@@ -20,6 +20,13 @@ spec:
     namespace: website
   syncPolicy:
     automated: {prune: true, selfHeal: true}
+    # Only what differs is written, and never the shares below, not even in the middle of a release.
+    syncOptions: [ApplyOutOfSyncOnly=true, RespectIgnoreDifferences=true]
     retry:
       limit: 10
       backoff: {duration: 5s, factor: 1}
+  # How many visitors each version gets is not decided in Git but by Argo Rollouts.
+  ignoreDifferences:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      jqPathExpressions: [".spec.rules[].backendRefs[].weight"]

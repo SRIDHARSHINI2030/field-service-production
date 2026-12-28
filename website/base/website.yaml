@@ -1,17 +1,39 @@
-apiVersion: apps/v1
-kind: Deployment
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
 metadata:
   name: website
   annotations:
     argocd.argoproj.io/sync-wave: "3"
 spec:
   replicas: 3
+  minReadySeconds: 0
   revisionHistoryLimit: 5
   selector:
     matchLabels: {app: website}
+  # A version that is not ready after two minutes will not get ready any more.
+  progressDeadlineSeconds: 120
+  progressDeadlineAbort: true
   strategy:
-    # A new copy is ready before an old one goes.
-    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+    canary:
+      stableService: website
+      canaryService: website-new
+      trafficRouting:
+        plugins:
+          argoproj-labs/gatewayAPI:
+            httpRoute: website
+            namespace: website
+      # The share of the visitors that the new version gets. The old one keeps all its copies until the end,
+      # so that it can take everybody back at once.
+      steps:
+        - setWeight: 10
+        - pause: {duration: 60s}
+        - setWeight: 50
+        - pause: {duration: 60s}
+      # Runs from the first visitor on. When it fails, everybody goes back to the old version.
+      analysis:
+        startingStep: 1
+        templates:
+          - templateName: new-version
   template:
     metadata:
       labels: {app: website}
@@ -70,6 +92,19 @@ apiVersion: v1
 kind: Service
 metadata:
   name: website
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+    # Written anew instead of merged, because ports are merged by their number.
+    argocd.argoproj.io/sync-options: Replace=true
+spec:
+  selector: {app: website}
+  ports:
+    - {name: http, port: 80, targetPort: http}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: website-new
   annotations:
     argocd.argoproj.io/sync-wave: "3"
     # Written anew instead of merged, because ports are merged by their number.

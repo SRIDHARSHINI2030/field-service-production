@@ -1,0 +1,28 @@
+kube-prometheus-stack:
+  fullnameOverride: monitoring
+  # Only what is used here. Every measurement costs memory.
+  defaultRules: {create: false}
+  alertmanager: {enabled: false}
+  grafana: {enabled: false}
+  nodeExporter: {enabled: false}
+  kubeStateMetrics: {enabled: false}
+  kubeApiServer: {enabled: false}
+  kubelet: {enabled: false}
+  kubeControllerManager: {enabled: false}
+  coreDns: {enabled: false}
+  kubeEtcd: {enabled: false}
+  kubeScheduler: {enabled: false}
+  kubeProxy: {enabled: false}
+  prometheusOperator:
+    resources: {requests: {cpu: 20m, memory: 64Mi}, limits: {memory: 256Mi}}
+  prometheus:
+    prometheusSpec:
+      # A release is judged after seconds, not minutes.
+      scrapeInterval: 5s
+      evaluationInterval: 5s
+      retention: 1d
+      # Look into every namespace, not only at what this chart has made.
+      podMonitorSelectorNilUsesHelmValues: false
+      serviceMonitorSelectorNilUsesHelmValues: false
+      ruleSelectorNilUsesHelmValues: false
+      resources: {requests: {cpu: 100m, memory: 256Mi}, limits: {memory: 1Gi}}
