@@ -1,0 +1,40 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: database
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  instances: 2
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie
+  bootstrap:
+    initdb:
+      database: field_service
+      # The operator makes a password for this account and keeps it in the secret "database-app". Only the
+      # job that changes tables uses it.
+      owner: fsp_admin
+      encoding: UTF8
+      localeCollate: C
+      localeCType: C
+  managed:
+    roles:
+      # The first change to the tables makes one role for each kind of user.
+      - {name: fsp_admin, ensure: present, login: true, createrole: true}
+  # A saved booking is on both machines before the dispatcher is told that it is saved. When the standby is
+  # away, the main database goes on alone.
+  postgresql:
+    synchronous:
+      method: any
+      number: 1
+      dataDurability: preferred
+    parameters:
+      shared_buffers: 256MB
+      max_connections: "100"
+  affinity:
+    podAntiAffinityType: required
+    topologyKey: kubernetes.io/hostname
+  storage:
+    size: 4Gi
+  resources:
+    requests: {cpu: 200m, memory: 512Mi}
+    limits: {memory: 1Gi}

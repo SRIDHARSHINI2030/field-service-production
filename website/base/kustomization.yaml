@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: website
+resources:
+  - namespace.yaml
+  - secrets.yaml
+  - database.yaml
+  - tables.yaml
+  - made-up-work.yaml
+  - website.yaml
+  - gateway.yaml
+configMapGenerator:
+  - name: make-secrets
+    files: [make-secrets.mjs]
+generatorOptions:
+  disableNameSuffixHash: true

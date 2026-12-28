@@ -1,0 +1,33 @@
+# Production set-up for a field service platform
+
+How a website that a company depends on every day is tested, released, watched and brought back. The website is the [field service platform](https://github.com/SRIDHARSHINI2030/field-service-platform), with bookings, quotes and invoices for a heating and cooling company with five branches. Here a test system and a live system are made completely from code, and what runs is always what is in this repository.
+
+Self-directed work to a simulated client brief. The company is made up and all data is generated.
+
+## State
+
+Being built. The first part makes both systems from nothing, looks whether the website works, and deletes them again. Steps for a release without a failed request, for taking back a bad version, and for backups come next.
+
+Everything runs on the free machines of GitHub, as a cluster of containers on one computer. Nothing here has run on a real cloud.
+
+## Run it
+
+You need a Linux computer with 4 processor cores, 16 GB of memory, Docker, Terraform 1.17, kubectl and jq.
+
+```
+systems/make.sh live        makes the live system and waits until the website works
+measure/works.sh live       signs in as a dispatcher and looks at the board
+systems/delete.sh live      deletes it with everything in it
+```
+
+The website is then at http://localhost:8080. The same commands with `test` make the smaller test system at http://localhost:8081.
+
+## What is where
+
+- `systems/`: Terraform. It makes a cluster, installs Argo CD and tells it where this repository is. `test.tfvars` and `live.tfvars` are the only differences.
+- `apps/`: what belongs to a system, and in which order it is installed.
+- `parts/`: programs by others, each with its exact version and our settings. The packages are kept here, so that a system can be made again when somebody else's server is down.
+- `website/`: the website, its database, the changes to the tables and the way in for visitors. The version that should run stands in `website/live/kustomization.yaml`.
+- `measure/`: scripts that measure, and the images they need.
+
+Results of every run are in the branch `results`.

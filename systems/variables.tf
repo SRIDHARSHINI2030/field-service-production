@@ -1,0 +1,37 @@
+variable "name" {
+  description = "Which system this is: test or live."
+  type        = string
+
+  validation {
+    condition     = contains(["test", "live"], var.name)
+    error_message = "There are two systems, test and live."
+  }
+}
+
+variable "workers" {
+  description = "Working machines in the cluster."
+  type        = number
+}
+
+variable "port" {
+  description = "Port of this computer that leads to the gateway of the system."
+  type        = number
+}
+
+variable "repository" {
+  description = "Git repository that says what should run."
+  type        = string
+  default     = "https://github.com/SRIDHARSHINI2030/field-service-production.git"
+}
+
+variable "revision" {
+  description = "Branch or commit of that repository."
+  type        = string
+  default     = "main"
+}
+
+variable "restricted_host" {
+  description = "Set this on a computer that does not let containers change their out-of-memory score, or that still has cgroup v1."
+  type        = bool
+  default     = false
+}

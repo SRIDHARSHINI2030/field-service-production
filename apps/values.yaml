@@ -1,0 +1,9 @@
+system: ""
+repository: ""
+revision: ""
+
+# Installed in this order. The next step starts when everything in the last one is healthy.
+parts:
+  - {name: gateway, step: 1}
+  - {name: database-operator, step: 1}
+  - {name: rollouts, step: 1}

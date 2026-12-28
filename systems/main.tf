@@ -1,0 +1,80 @@
+locals {
+  # Kubernetes 1.37.0, the version that belongs to kind 0.33.0
+  node_image = "kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5"
+}
+
+resource "kind_cluster" "system" {
+  name            = var.name
+  node_image      = local.node_image
+  wait_for_ready  = true
+  kubeconfig_path = "${path.root}/${var.name}.kubeconfig"
+
+  kind_config {
+    kind        = "Cluster"
+    api_version = "kind.x-k8s.io/v1alpha4"
+
+    containerd_config_patches = var.restricted_host ? [
+      <<-TOML
+      [plugins."io.containerd.cri.v1.runtime"]
+        restrict_oom_score_adj = true
+      TOML
+    ] : []
+
+    node {
+      role = "control-plane"
+
+      kubeadm_config_patches = var.restricted_host ? [
+        <<-YAML
+        kind: KubeletConfiguration
+        failCgroupV1: false
+        YAML
+      ] : []
+
+      # The gateway listens on this port on every machine. Visitors come in through the one that is
+      # never switched off in a drill.
+      extra_port_mappings {
+        container_port = 30080
+        host_port      = var.port
+      }
+    }
+
+    dynamic "node" {
+      for_each = range(var.workers)
+      content {
+        role = "worker"
+      }
+    }
+  }
+}
+
+provider "helm" {
+  kubernetes = {
+    host                   = kind_cluster.system.endpoint
+    client_certificate     = kind_cluster.system.client_certificate
+    client_key             = kind_cluster.system.client_key
+    cluster_ca_certificate = kind_cluster.system.cluster_ca_certificate
+  }
+}
+
+# Terraform installs Argo CD and tells it where to look. Everything else in the cluster comes from Git.
+resource "helm_release" "argo_cd" {
+  name             = "argocd"
+  namespace        = "argocd"
+  create_namespace = true
+  chart            = "${path.root}/../parts/argo-cd"
+  timeout          = 600
+}
+
+resource "helm_release" "start" {
+  name      = "start"
+  namespace = "argocd"
+  chart     = "${path.root}/start"
+
+  values = [yamlencode({
+    system     = var.name
+    repository = var.repository
+    revision   = var.revision
+  })]
+
+  depends_on = [helm_release.argo_cd]
+}

@@ -1,0 +1,36 @@
+name: Release by hand
+# How a release was done before this project, measured for comparison.
+on:
+  push:
+    branches: [main]
+    paths: [measure/by_hand.sh, measure/offline.py, .github/workflows/by-hand.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: |
+          version=$(awk '/newTag:/ {print $2; exit}' website/live/kustomization.yaml)
+          git clone -q https://github.com/SRIDHARSHINI2030/field-service-platform.git website-code
+          git -C website-code checkout -q "$version"
+          docker build -q -t website website-code
+          docker build -q -t made-up-work -f measure/made-up-work.Dockerfile website-code/data
+          pip install -q -r website-code/load/requirements.txt
+          for round in 1 2 3; do
+            measure/by_hand.sh website made-up-work website-code/load "results/by_hand/round$round"
+          done
+      - run: measure/keep.sh results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

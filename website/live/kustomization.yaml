@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: website
+resources:
+  - ../base
+images:
+  # The version that should run in the live system.
+  - name: website
+    newName: ghcr.io/sridharshini2030/field-service-website
+    newTag: 60ca858
+  - name: made-up-work
+    newName: ghcr.io/sridharshini2030/field-service-made-up-work
+    newTag: 60ca858

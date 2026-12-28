@@ -1,0 +1,25 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: website
+resources:
+  - ../base
+images:
+  # The version that should run in the test system.
+  - name: website
+    newName: ghcr.io/sridharshini2030/field-service-website
+    newTag: 60ca858
+  - name: made-up-work
+    newName: ghcr.io/sridharshini2030/field-service-made-up-work
+    newTag: 60ca858
+# One copy of everything is enough here.
+patches:
+  - target: {kind: Deployment, name: website}
+    patch: |-
+      - {op: replace, path: /spec/replicas, value: 1}
+  - target: {kind: Cluster, name: database}
+    patch: |-
+      - {op: replace, path: /spec/instances, value: 1}
+      - {op: remove, path: /spec/postgresql/synchronous}
+  - target: {kind: EnvoyProxy, name: gateway}
+    patch: |-
+      - {op: replace, path: /spec/provider/kubernetes/envoyDeployment/replicas, value: 1}

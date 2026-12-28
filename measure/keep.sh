@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Keeps a folder with results in the branch "results", so that every number can be traced to its run.  keep.sh <folder>
+set -euo pipefail
+folder=$1
+name="$(date -u +%Y-%m-%d)_run$GITHUB_RUN_NUMBER"
+work=$(mktemp -d)
+address="https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY.git"
+if ! git clone -q --depth 1 --branch results "$address" "$work" 2>/dev/null; then
+  git init -q -b results "$work"
+  git -C "$work" remote add origin "$address"
+fi
+mkdir -p "$work/$name"
+cp -R "$folder"/. "$work/$name/"
+cd "$work"
+git config user.name "github-actions[bot]"
+git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+git add -A
+git commit -qm "Results of run $GITHUB_RUN_NUMBER, version ${GITHUB_SHA:0:7}"
+git push -q origin results

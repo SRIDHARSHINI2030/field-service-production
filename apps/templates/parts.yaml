@@ -1,0 +1,24 @@
+{{- range .Values.parts }}
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: {{ .name }}
+  namespace: argocd
+  finalizers: [resources-finalizer.argocd.argoproj.io]
+  annotations:
+    argocd.argoproj.io/sync-wave: {{ .step | quote }}
+spec:
+  project: default
+  source:
+    repoURL: {{ $.Values.repository }}
+    targetRevision: {{ $.Values.revision | quote }}
+    path: parts/{{ .name }}
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: {{ .name }}
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    # Some definitions are longer than what fits into the note that the other way of saving leaves behind.
+    syncOptions: [CreateNamespace=true, ServerSideApply=true]
+{{- end }}
