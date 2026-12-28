@@ -8,4 +8,5 @@ parts:
   - {name: database-operator, step: 1}
   - {name: rollouts, step: 1}
   - {name: monitoring, step: 1}
-  - {name: made-up-work, step: 3, path: made-up-work, namespace: website}
+  # Its job cannot be changed, only made anew, and the usual way of comparing stops at that.
+  - {name: made-up-work, step: 3, path: made-up-work, namespace: website, compare: ServerSideDiff=false}

@@ -8,6 +8,9 @@ metadata:
   finalizers: [resources-finalizer.argocd.argoproj.io]
   annotations:
     argocd.argoproj.io/sync-wave: {{ .step | quote }}
+    {{- with .compare }}
+    argocd.argoproj.io/compare-options: {{ . }}
+    {{- end }}
 spec:
   project: default
   source:
