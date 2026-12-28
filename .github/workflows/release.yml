@@ -1,8 +1,12 @@
 name: Release
 # Releases versions of the website in the live system while people work in it, and measures who noticed.
 #
-# Before anything is released: the images are built and scanned, and the version that is running until now has to
-# work with the tables of the new one. The live system is made from nothing for this run and deleted afterwards.
+# Before anything is released, a version has to pass these questions (measure/gate.sh): Have all its tests passed? Is there a
+# password in the history? Does its image have a known hole? Did we build it ourselves? And the version that is running
+# until now has to work with the tables of the new one (measure/side_by_side.sh). The live system is made from nothing
+# for this run and deleted afterwards.
+#
+# No password is stored for any of this. The run signs in to the cluster and signs the images with GitHub's identity for it.
 on:
   workflow_dispatch:
     inputs:
@@ -22,6 +26,11 @@ on:
 permissions:
   contents: read
 
+# With this a step fails when any command in a chain fails, not only the last one.
+defaults:
+  run:
+    shell: bash
+
 env:
   START: ${{ inputs.start }}
   VERSIONS: ${{ inputs.versions }}
@@ -35,17 +44,42 @@ jobs:
     permissions:
       contents: read
       packages: write
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ github.token }}
-      - name: Build
+      - run: measure/tools.sh tools
+      - name: Are the tests green, and is there no password in the history?
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          for version in $VERSIONS; do measure/gate.sh tests "$version"; done
+          measure/gate.sh passwords .
+          git clone -q https://github.com/SRIDHARSHINI2030/field-service-platform.git website-history
+          measure/gate.sh passwords website-history
+      - name: Build, sign, look for known holes
         run: |
           before=none
-          for version in $START $VERSIONS; do measure/images.sh push "$version" "$before"; before=$version; done
+          for version in $START $VERSIONS; do
+            image=$STORE/field-service-website:$version
+            measure/images.sh push "$version" "$before"
+            docker pull -q "$image" >/dev/null
+            tools/cosign sign --yes "$(docker inspect --format '{{index .RepoDigests 0}}' "$image")" >/dev/null
+            before=$version
+          done
+          for version in $VERSIONS; do
+            measure/gate.sh holes "$STORE/field-service-website:$version"
+            measure/gate.sh signature "$STORE/field-service-website:$version"
+          done
+      - name: Bad versions for the test
+        run: |
+          before=$(awk '{print $NF}' <<<"$START $VERSIONS")
           for kind in $BAD; do
             image=$STORE/field-service-website:$before-$kind
             docker build -q -t "$image" --build-arg "GOOD=$STORE/field-service-website:$before" --build-arg "KIND=$kind" measure/bad
@@ -87,10 +121,11 @@ jobs:
   live:
     needs: side-by-side
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 240
     permissions:
       contents: write
       packages: read
+      id-token: write
     env:
       BRANCH: live-${{ github.run_id }}
       TF_VAR_revision: live-${{ github.run_id }}
@@ -109,6 +144,7 @@ jobs:
           terraform_version: 1.17.3
           terraform_wrapper: false
       - uses: ./.github/actions/people
+      - run: mkdir -p results
       - name: A branch that this system follows
         env:
           TOKEN: ${{ github.token }}
@@ -124,6 +160,10 @@ jobs:
           git push -q origin "$BRANCH"
       - name: The live system from nothing
         run: systems/make.sh live && measure/works.sh live
+      - name: From here on the run may only look, and releases by writing into Git
+        run: |
+          systems/release_login.sh live
+          measure/rights.sh live | tee results/rights.txt
       - name: Release
         env:
           GIT_NAME: github-actions[bot]

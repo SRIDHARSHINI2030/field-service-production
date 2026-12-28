@@ -1,0 +1,69 @@
+name: Checks
+# Every change here is looked through before a system is made from it, and five changes that are bad on purpose show that
+# the gates of the release really close.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      image:
+        description: Version of the website for the five bad changes. Empty for only the quick checks
+        default: ""
+
+permissions:
+  contents: read
+
+# With this a step fails when any command in a chain fails, not only the last one.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  quick:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - run: measure/tools.sh tools
+      - run: measure/gate.sh passwords .
+      - name: Settings that we give to Kubernetes
+        run: |
+          mkdir settings
+          for system in test live; do kubectl kustomize "website/$system" >"settings/website_$system.yaml"; done
+          kubectl kustomize parts/backup-store >settings/backup_store.yaml
+          kubectl kustomize made-up-work >settings/made_up_work.yaml
+          helm template apps apps --set system=live,repository=x,revision=x >settings/apps.yaml
+          helm template monitoring parts/monitoring -s templates/phone.yaml >settings/phone.yaml
+          cp .trivyignore settings/
+          cd settings && TOOLS=$GITHUB_WORKSPACE/tools ../measure/gate.sh settings .
+
+  bad-changes:
+    if: inputs.image != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - uses: ./.github/actions/people
+      - env:
+          VERSION: ${{ inputs.image }}
+        run: |
+          measure/tools.sh tools
+          export TOOLS=$PWD/tools
+          mkdir -p results
+          measure/bad_changes.sh website-code "ghcr.io/sridharshini2030/field-service-website:$VERSION" | tee results/bad_changes.txt
+      - run: measure/keep.sh results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

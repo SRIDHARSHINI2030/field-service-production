@@ -12,6 +12,11 @@ on:
 permissions:
   contents: read
 
+# With this a step fails when any command in a chain fails, not only the last one.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   look:
     runs-on: ubuntu-24.04

@@ -1,0 +1,38 @@
+# Argo CD has to be able to install almost everything, so Kubernetes gives it almost all rights. This rule takes one away:
+# it cannot change its own. Whoever smuggles something into Git cannot use Argo CD to make themselves its master.
+# Terraform installs this rule together with Argo CD, so it does not come from the repository that Argo CD follows.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: argo-cd-not-its-own-rights
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [rbac.authorization.k8s.io]
+        apiVersions: ["*"]
+        operations: [CREATE, UPDATE, DELETE]
+        resources: [roles, rolebindings, clusterroles, clusterrolebindings]
+      - apiGroups: [admissionregistration.k8s.io]
+        apiVersions: ["*"]
+        operations: [CREATE, UPDATE, DELETE]
+        resources: [validatingadmissionpolicies, validatingadmissionpolicybindings]
+  matchConditions:
+    - name: argo-cd
+      expression: request.userInfo.username.startsWith("system:serviceaccount:argocd:")
+  variables:
+    - name: it
+      expression: "request.operation == 'DELETE' ? oldObject : object"
+  validations:
+    - expression: "!variables.it.metadata.name.startsWith('argocd') && !variables.it.metadata.name.startsWith('argo-cd')"
+      message: Argo CD cannot change its own rights
+    - expression: "!has(variables.it.subjects) || !variables.it.subjects.exists(s, has(s.namespace) && s.namespace == 'argocd' && s.kind == 'ServiceAccount')"
+      message: Argo CD cannot give itself more rights
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: argo-cd-not-its-own-rights
+spec:
+  policyName: argo-cd-not-its-own-rights
+  validationActions: [Deny]
