@@ -9,7 +9,7 @@ copies() { site get pods -l app=website -o json | jq -r '"\([.items[] | select(a
 
 now_it_happens "The password is wrong now"
 write "$wrong"
-phone_rings any 180
+phone_rings NewCopyCannotStart 180
 site delete pod "$(site get pods -l app=website -o jsonpath='{.items[0].metadata.name}')" --wait=false >/dev/null
 say "One copy is replaced, as after a release or a lost machine"
 sleep 45

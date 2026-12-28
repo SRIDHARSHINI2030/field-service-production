@@ -32,7 +32,14 @@ resource "kind_cluster" "system" {
         failCgroupV1: false
         YAML
         ] : [], [
-        # The cluster knows GitHub's signature. The first line is there anyway and would be lost without this one.
+        # A lost machine is noticed after 20 seconds and not after 50. The machines have to report twice as often for that.
+        <<-YAML
+        kind: KubeletConfiguration
+        nodeLeaseDurationSeconds: 20
+        YAML
+        ,
+        # The cluster knows GitHub's signature. runtime-config and enable-hostpath-provisioner are there anyway and would be
+        # lost if they did not stand here again.
         <<-YAML
         kind: ClusterConfiguration
         apiServer:
@@ -41,6 +48,10 @@ resource "kind_cluster" "system" {
             - {name: authentication-config, value: /etc/kubernetes/github/authentication.yaml}
           extraVolumes:
             - {name: github, hostPath: /etc/kubernetes/github, mountPath: /etc/kubernetes/github, readOnly: true, pathType: Directory}
+        controllerManager:
+          extraArgs:
+            - {name: enable-hostpath-provisioner, value: "true"}
+            - {name: node-monitor-grace-period, value: 20s}
         YAML
       ])
 
@@ -71,6 +82,14 @@ resource "kind_cluster" "system" {
       for_each = range(var.workers)
       content {
         role = "worker"
+
+        dynamic "extra_mounts" {
+          for_each = var.disks == "" ? [] : ["${abspath(var.disks)}/${node.value + 1}"]
+          content {
+            host_path      = extra_mounts.value
+            container_path = "/var/local-path-provisioner"
+          }
+        }
 
         dynamic "extra_mounts" {
           for_each = local.registry_login

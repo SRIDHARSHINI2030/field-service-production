@@ -47,3 +47,9 @@ variable "sign_in" {
   type        = string
   default     = "github"
 }
+
+variable "disks" {
+  description = "Folder with one small disk for each machine (disks.sh). Empty: the databases use the disk of this computer."
+  type        = string
+  default     = ""
+}

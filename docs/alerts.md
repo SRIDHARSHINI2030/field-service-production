@@ -65,8 +65,9 @@ New changes do not reach the backup store, or the nightly copy is missing. Until
 
 ## DiskFillsUp (now)
 
-Less than 15 % of the disk for the database is free. When it is full, nothing can be saved any more.
+Less than 25 % of the disk for the database is free. When it is full, nothing can be saved any more.
 
+0. If it is full already: delete the reserve, a file that only takes room, on the disks of both databases. Then there is time for the rest. `docker exec <machine> rm /var/local-path-provisioner/reserve`. In a real cloud the disk is made larger instead.
 1. What takes the room? `kubectl -n website exec database-a-1 -c postgres -- du -sh /var/lib/postgresql/data/pgdata/pg_wal /var/lib/postgresql/data/pgdata/base`
 2. If it is `pg_wal`, the backup store has not taken the changes for a while. Look at that first, and the room comes back by itself.
 3. If it is `base`, the data has grown, and the disk has to be larger.

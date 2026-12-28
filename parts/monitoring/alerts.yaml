@@ -61,8 +61,8 @@ groups:
         annotations: {summary: "The backup is behind"}
       - alert: DiskFillsUp
         expr: |
-          node_filesystem_avail_bytes{mountpoint=~"/var/local.*"} / node_filesystem_size_bytes{mountpoint=~"/var/local.*"} < 0.15
-        for: 30s
+          node_filesystem_avail_bytes{mountpoint=~"/var/local.*"} / node_filesystem_size_bytes{mountpoint=~"/var/local.*"} < 0.25
+        for: 10s
         labels: {level: now}
         annotations: {summary: "Only {{ $value | humanizePercentage }} of the disk for the database on {{ $labels.node }} is free"}
 

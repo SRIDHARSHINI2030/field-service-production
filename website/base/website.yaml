@@ -22,7 +22,7 @@ spec:
       trafficRouting:
         plugins:
           argoproj-labs/gatewayAPI:
-            httpRoute: website
+            httpRoutes: [{name: website}, {name: website-read}]
             namespace: website
       # The share of the visitors that the new version gets. The old one keeps all its copies until the end,
       # so that it can take everybody back at once.
@@ -41,6 +41,10 @@ spec:
       labels: {app: website, version: "now"}
     spec:
       automountServiceAccountToken: false
+      # When its machine does not answer any more, a copy is made somewhere else after 20 seconds and not after five minutes.
+      tolerations:
+        - {key: node.kubernetes.io/unreachable, operator: Exists, effect: NoExecute, tolerationSeconds: 20}
+        - {key: node.kubernetes.io/not-ready, operator: Exists, effect: NoExecute, tolerationSeconds: 20}
       # Time to finish what is open: 10 seconds in which the gateway hears about it, and the longest request.
       terminationGracePeriodSeconds: 45
       securityContext:

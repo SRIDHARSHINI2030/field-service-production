@@ -16,6 +16,11 @@ spec:
       labels: {app: store}
     spec:
       automountServiceAccountToken: false
+      # It stands for a store in another place, so it must not be lost together with a database. This is the one machine that
+      # no drill switches off. In the first try of the drill it stood beside the main database, and the second database waited
+      # half a minute for an answer from it before it took over.
+      nodeSelector: {node-role.kubernetes.io/control-plane: ""}
+      tolerations: [{key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}]
       securityContext: {runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, fsGroup: 1000, seccompProfile: {type: RuntimeDefault}}
       containers:
         - name: store
