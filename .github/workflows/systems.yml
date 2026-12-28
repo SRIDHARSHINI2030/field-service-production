@@ -27,7 +27,9 @@ jobs:
         with:
           terraform_version: 1.17.3
           terraform_wrapper: false
-      - run: terraform fmt -check -recursive systems
+      - run: terraform fmt -check -recursive systems azure
+      - name: The code for Azure, against a stand-in
+        run: terraform -chdir=azure init -backend=false -input=false && terraform -chdir=azure validate && terraform -chdir=azure test
       - run: terraform -chdir=systems init -backend=false -input=false && terraform -chdir=systems validate
       - run: for part in parts/*/; do helm template "$(basename "$part")" "$part" --include-crds >/dev/null; done
       - run: for system in test live; do kubectl kustomize "website/$system" >/dev/null; kubectl kustomize made-up-work >/dev/null; helm template apps --set "system=$system,repository=https://example.com,revision=main" >/dev/null; done

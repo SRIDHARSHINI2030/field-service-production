@@ -37,7 +37,9 @@ jobs:
           helm template apps apps --set system=live,repository=x,revision=x >settings/apps.yaml
           helm template monitoring parts/monitoring -s templates/phone.yaml >settings/phone.yaml
           cp .trivyignore settings/
-          cd settings && TOOLS=$GITHUB_WORKSPACE/tools ../measure/gate.sh settings .
+          export TOOLS=$GITHUB_WORKSPACE/tools
+          (cd settings && ../measure/gate.sh settings .)
+          (cd azure && ../measure/gate.sh settings .)
 
   bad-changes:
     if: inputs.image != ''
