@@ -1,0 +1,40 @@
+name: Follow
+# Looks every hour whether the website has a new version. If all its tests are green, the release starts by itself. Nobody has
+# to do anything between a finished change and its visitors, and no password connects the two repositories.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# With this a step fails when any command in a chain fails, not only the last one.
+defaults:
+  run:
+    shell: bash
+
+concurrency: follow
+
+jobs:
+  follow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          newest=$(git ls-remote https://github.com/SRIDHARSHINI2030/field-service-platform.git refs/heads/containers | cut -c1-7)
+          now=$(awk -F'"' '/^  now:/ {print $2}' website/live/versions.yaml)
+          if [ "$newest" = "$now" ]; then echo "$now is the newest version."; exit; fi
+          if [ "$(gh run list --workflow release.yml --json status --jq '[.[] | select(.status != "completed")] | length')" != 0 ]; then echo "A release is going on."; exit; fi
+          tried=$(gh run list --workflow release.yml --limit 50 --json displayTitle --jq "[.[] | select(.displayTitle | endswith(\"to $newest\"))] | length")
+          if [ "$tried" != 0 ]; then echo "$newest was tried already and is not running. Somebody has to look at it."; exit; fi
+          if ! measure/gate.sh tests "$newest"; then echo "$newest has no green tests (yet)."; exit; fi
+          gh workflow run release.yml -f start="$now" -f versions="$newest"
+          echo "The release from $now to $newest begins."
