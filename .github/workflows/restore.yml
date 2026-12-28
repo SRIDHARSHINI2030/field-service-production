@@ -2,7 +2,8 @@ name: Restore
 # Practises the restore every week, so that nobody has to hope that the backups are good. The newest backup is brought back
 # beside the running database, and every table is compared with the original, row by row.
 #
-# With "damaged" the backup is cut in half first. Then this run has to fail, or it would be worth nothing.
+# With "damaged" the backup is cut in half first. Then the restore has to fail, or it would be worth nothing, and this run is
+# green only if that was noticed.
 on:
   schedule:
     - cron: "41 2 * * 0"
@@ -59,12 +60,21 @@ jobs:
         if: inputs.damaged
         run: measure/damage.sh live
       - name: Bring it back and compare
+        id: back
+        continue-on-error: ${{ inputs.damaged == true }}
         env:
           PATIENCE: 900
         run: |
           mkdir -p results
           { time systems/restore.sh live make newest "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$BRANCH"; } 2>&1 | tee results/restore.txt
           measure/compare.sh live database-a database-b | tee results/compare.txt
+      - name: Was the damage noticed?
+        if: inputs.damaged
+        env:
+          OUTCOME: ${{ steps.back.outcome }}
+        run: |
+          echo "The restore from the damaged backup: $OUTCOME" | tee results/damaged.txt
+          [ "$OUTCOME" = failure ]
       - if: always()
         run: measure/state.sh live results/state
       - name: Delete

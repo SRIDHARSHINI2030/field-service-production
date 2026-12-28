@@ -16,4 +16,10 @@ git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 git add -A
 git commit -qm "Results of $GITHUB_WORKFLOW $GITHUB_RUN_NUMBER, version ${GITHUB_SHA:0:7}"
-git push -q origin results
+# Several runs may end at the same moment.
+for _ in 1 2 3 4 5 6 7 8; do
+  if git push -q origin results; then exit; fi
+  sleep $((RANDOM % 10 + 3))
+  git pull -q --rebase origin results
+done
+exit 1
