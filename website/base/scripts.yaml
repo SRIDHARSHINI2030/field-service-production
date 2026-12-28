@@ -1,0 +1,49 @@
+# The scripts of a page have to come from the same version as the page. Each version writes its number behind the
+# addresses of its scripts (?dpl=...). Without this, nine of ten visitors of a new version would ask the old
+# version for scripts that it does not have, and the page would do nothing.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: scripts
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  parentRefs:
+    - {name: gateway}
+  rules:
+    # The version in Git: the new one during a release.
+    - matches:
+        - path: {type: PathPrefix, value: /_next/static}
+          queryParams: [{name: dpl, value: "now"}]
+      backendRefs:
+        - {name: website-now, port: 80}
+    # Everything older: the version that is still running, or later the one that has brought these files along.
+    - matches:
+        - path: {type: PathPrefix, value: /_next/static}
+      backendRefs:
+        - {name: website, port: 80}
+---
+# The copies of one version, by its number. The number is in the name, so that the gateway goes from one version to
+# the next in a single step and never points to a service that is just being changed.
+apiVersion: v1
+kind: Service
+metadata:
+  name: website-now
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  selector: {app: website, version: "now"}
+  ports:
+    - {name: http, port: 80, targetPort: http}
+---
+# Stays until the next release. It is needed again when the new version is taken back.
+apiVersion: v1
+kind: Service
+metadata:
+  name: website-before
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  selector: {app: website, version: "before"}
+  ports:
+    - {name: http, port: 80, targetPort: http}

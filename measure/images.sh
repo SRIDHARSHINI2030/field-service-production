@@ -1,29 +1,55 @@
 #!/usr/bin/env bash
-# Builds the images that Git asks for, unless they are already in the store.  images.sh [push]
+# Builds the images that Git asks for, unless they are already in the store.
+#
+#   images.sh [push]                      the versions of both systems and of the made-up data
+#   images.sh [push] <version> <before>   one version of the website, and the version that is running until now
 set -euo pipefail
 cd "$(dirname "$0")/.."
 store=ghcr.io/sridharshini2030
-push=${1:-}
 code=https://github.com/SRIDHARSHINI2030/field-service-platform.git
+push=no
+if [ "${1:-}" = push ]; then push=yes; shift; fi
 
-# build <name of the image> <version>
-build() {
-  local image=$store/$1:$2 folder
-  if docker manifest inspect "$image" >/dev/null 2>&1; then
-    echo "$image is already in the store."
-    return
-  fi
+there() { docker manifest inspect "$store/$1:$2" >/dev/null 2>&1; }
+
+# source <version>: a folder with the code of that version
+source_of() {
+  local folder
   folder=$(mktemp -d)
   git clone -q "$code" "$folder"
-  git -C "$folder" checkout -q "$2"
-  case $1 in
-    field-service-website) docker build -t "$image" "$folder" ;;
-    field-service-made-up-work) docker build -t "$image" -f made-up-work/Dockerfile "$folder/data" ;;
-  esac
-  if [ "$push" = push ]; then docker push -q "$image"; fi
+  git -C "$folder" checkout -q "$1"
+  echo "$folder"
 }
 
-versions() { awk '/newTag:/ {print $2}' "$@" | sort -u; }
+finish() {
+  if [ "$push" = yes ]; then docker push -q "$1"; fi
+}
 
-for version in $(versions website/*/kustomization.yaml); do build field-service-website "$version"; done
-build field-service-made-up-work "$(versions made-up-work/kustomization.yaml)"
+# The new version brings along the scripts of the one before. That is only possible if its image is there.
+website() {
+  local version=$1 before=$2 image=$store/field-service-website:$1
+  if there field-service-website "$version"; then echo "$image is already in the store."; return; fi
+  local with=(--build-arg "VERSION=$version")
+  if there field-service-website "$before"; then with+=(--build-arg "BEFORE=$store/field-service-website:$before"); fi
+  docker build -q -t "$image" "${with[@]}" "$(source_of "$version")"
+  finish "$image"
+}
+
+made_up_work() {
+  local image=$store/field-service-made-up-work:$1
+  if there field-service-made-up-work "$1"; then echo "$image is already in the store."; return; fi
+  docker build -q -t "$image" -f made-up-work/Dockerfile "$(source_of "$1")/data"
+  finish "$image"
+}
+
+if [ $# = 2 ]; then
+  website "$1" "$2"
+  exit
+fi
+number() { awk -F'"' -v name="  $2:" 'index($0, name) == 1 {print $2}' "website/$1/versions.yaml"; }
+for system in test live; do
+  # The one before is needed first, because its scripts go into the next one.
+  website "$(number $system before)" none
+  website "$(number $system now)" "$(number $system before)"
+done
+made_up_work "$(awk '/newTag:/ {print $2}' made-up-work/kustomization.yaml)"

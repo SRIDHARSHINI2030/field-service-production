@@ -1,0 +1,37 @@
+# Writes the numbers from versions.yaml of a system to every place that needs them.
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+replacements:
+  - source: {kind: ConfigMap, name: versions, fieldPath: data.now}
+    targets:
+      - select: {kind: Rollout, name: website}
+        fieldPaths: ["spec.template.spec.containers.[name=website].image"]
+        options: {delimiter: ":", index: 1}
+      - select: {kind: Rollout, name: website}
+        fieldPaths: [spec.template.metadata.labels.version]
+      - select: {kind: Job, name: change-tables}
+        fieldPaths: ["spec.template.spec.containers.[name=change-tables].image"]
+        options: {delimiter: ":", index: 1}
+      - select: {kind: HTTPRoute, name: scripts}
+        fieldPaths: [spec.rules.0.matches.0.queryParams.0.value]
+      - select: {kind: HTTPRoute, name: scripts}
+        fieldPaths: [spec.rules.0.backendRefs.0.name]
+        options: {delimiter: "-", index: 1}
+      - select: {kind: Service, name: website-now}
+        fieldPaths: [spec.selector.version]
+      - select: {kind: Service, name: website-now}
+        fieldPaths: [metadata.name]
+        options: {delimiter: "-", index: 1}
+      - select: {kind: HTTPRoute, name: ask-for-a-version}
+        fieldPaths: [spec.rules.2.backendRefs.0.name]
+        options: {delimiter: "-", index: 1}
+  - source: {kind: ConfigMap, name: versions, fieldPath: data.before}
+    targets:
+      - select: {kind: HTTPRoute, name: ask-for-a-version}
+        fieldPaths: [spec.rules.3.backendRefs.0.name]
+        options: {delimiter: "-", index: 1}
+      - select: {kind: Service, name: website-before}
+        fieldPaths: [spec.selector.version]
+      - select: {kind: Service, name: website-before}
+        fieldPaths: [metadata.name]
+        options: {delimiter: "-", index: 1}

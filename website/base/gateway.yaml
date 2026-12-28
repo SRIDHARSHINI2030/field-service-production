@@ -10,6 +10,8 @@ kind: EnvoyProxy
 metadata:
   name: gateway
 spec:
+  # One entry for each service instead of one for each rule, see ask-for-a-version.
+  mergeBackends: {}
   provider:
     type: Kubernetes
     kubernetes:
@@ -51,22 +53,52 @@ spec:
     - {name: gateway}
   rules:
     - backendRefs:
-        # Argo Rollouts changes the two weights during a release. The headers say which version has answered. They are
-        # also the reason why the gateway counts the two versions separately, and that is how a bad one is noticed.
-        - name: website
-          port: 80
-          weight: 100
-          filters:
-            - type: ResponseHeaderModifier
-              responseHeaderModifier:
-                set: [{name: x-version, value: current}]
-        - name: website-new
-          port: 80
-          weight: 0
-          filters:
-            - type: ResponseHeaderModifier
-              responseHeaderModifier:
-                set: [{name: x-version, value: new}]
+        # Argo Rollouts changes the two weights during a release.
+        - {name: website, port: 80, weight: 100}
+        - {name: website-new, port: 80, weight: 0}
+---
+# Asks for one version by name, for example to look at the new one before anybody else has it: x-ask-for: new
+#
+# It has a second purpose. The gateway forgets a service as soon as no rule needs it, a moment before the rules
+# themselves change, and answers with an error in between. At the end of each release that was the case for some
+# hundredths of a second. These rules need all services all the time, so none is ever forgotten.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: ask-for-a-version
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  parentRefs:
+    - {name: gateway}
+  rules:
+    - matches: [{headers: [{name: x-ask-for, value: current}]}]
+      backendRefs: [{name: website, port: 80}]
+    - matches: [{headers: [{name: x-ask-for, value: new}]}]
+      backendRefs: [{name: website-new, port: 80}]
+    - matches: [{headers: [{name: x-ask-for, value: "now"}]}]
+      backendRefs: [{name: website-now, port: 80}]
+    - matches: [{headers: [{name: x-ask-for, value: before}]}]
+      backendRefs: [{name: website-before, port: 80}]
+---
+# How the gateway talks to the website.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: website
+spec:
+  targetRefs:
+    - {group: gateway.networking.k8s.io, kind: Gateway, name: gateway}
+  timeout:
+    http:
+      # Always the gateway closes a quiet connection, never the website (KEEP_ALIVE_TIMEOUT there). If the website did it,
+      # a request could already be on its way, and it would fail.
+      connectionIdleTimeout: 60s
+  retry:
+    numRetries: 2
+    retryOn:
+      # Only what has certainly not reached the website. A booking must never be sent twice.
+      triggers: [connect-failure, refused-stream, reset-before-request]
 ---
 # What the gateway counts: requests, errors and times for each version.
 apiVersion: monitoring.coreos.com/v1

@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: |
-          version=$(awk '/newTag:/ {print $2; exit}' website/live/kustomization.yaml)
+          version=$(awk -F'"' '/^  now:/ {print $2}' website/live/versions.yaml)
           git clone -q https://github.com/SRIDHARSHINI2030/field-service-platform.git website-code
           git -C website-code checkout -q "$version"
           docker build -q -t website website-code

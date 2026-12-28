@@ -38,7 +38,7 @@ spec:
           - templateName: new-version
   template:
     metadata:
-      labels: {app: website}
+      labels: {app: website, version: "now"}
     spec:
       automountServiceAccountToken: false
       # Time to finish what is open: 10 seconds in which the gateway hears about it, and the longest request.
@@ -55,12 +55,14 @@ spec:
             matchLabels: {app: website}
       containers:
         - name: website
-          image: website
+          image: ghcr.io/sridharshini2030/field-service-website:now
           ports:
             - {name: http, containerPort: 3000}
           env:
             - {name: SECURE_COOKIE, value: "no"}
             - {name: PROXIES, value: "1"}
+            # Longer than the gateway keeps a quiet connection, see gateway.yaml.
+            - {name: KEEP_ALIVE_TIMEOUT, value: "75000"}
             # Nobody pays here. The address leads nowhere on purpose.
             - {name: STRIPE_ADDRESS, value: "http://127.0.0.1:4242"}
             - {name: STRIPE_KEY, value: sk_test_stand_in}

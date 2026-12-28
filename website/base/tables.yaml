@@ -21,7 +21,7 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: change-tables
-          image: website
+          image: ghcr.io/sridharshini2030/field-service-website:now
           command: [node, scripts/migrate.ts]
           env:
             - name: DATABASE_ADMIN_URL

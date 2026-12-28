@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Releases a version. Only the number in Git is changed here, everything else happens in the system by itself.
-# When the system has taken the version back, the number in Git is set back too, so that both say the same.
+# Releases a version. Only two numbers in Git are changed here, everything else happens in the system by itself.
+# When the system has taken the version back, the numbers in Git are set back too, so that both say the same.
 #
 #   release.sh <system> <version> <Git repository> <branch the system follows> [file for the times]
 #
@@ -9,7 +9,7 @@ set -euo pipefail
 system=$1 version=$2 repository=$3 branch=$4 times=${5:-/dev/stdout}
 KUBECONFIG="$(cd "$(dirname "$0")" && pwd)/$system.kubeconfig"
 export KUBECONFIG
-file=website/$system/kustomization.yaml
+file=website/$system/versions.yaml
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 rollout() { kubectl -n website get rollout website -o json; }
@@ -24,12 +24,12 @@ git clone -q --depth 5 --branch "$branch" "$repository" "$work"
 cd "$work"
 git config user.name "${GIT_NAME:-$(git log -1 --format=%an)}"
 git config user.email "${GIT_EMAIL:-$(git log -1 --format=%ae)}"
-before=$(awk '/newTag:/ {print $2; exit}' "$file")
+before=$(awk -F'"' '/^  now:/ {print $2}' "$file")
 if [ "$before" = "$version" ]; then
   echo "$system already has version $version."
   exit 0
 fi
-sed -i "s/newTag: .*/newTag: $version/" "$file"
+sed -i -e "s/^  now: .*/  now: \"$version\"/" -e "s/^  before: .*/  before: \"$before\"/" "$file"
 git commit -qam "Release $version in the $system system"
 git push -q origin "$branch"
 start=$(now)
