@@ -1,4 +1,5 @@
 name: Release
+run-name: Release from ${{ inputs.start }} to ${{ inputs.versions }}
 # Releases versions of the website in the live system while people work in it, and measures who noticed.
 #
 # Before anything is released, a version has to pass these questions (measure/gate.sh): Have all its tests passed? Is there a
@@ -30,6 +31,8 @@ permissions:
 defaults:
   run:
     shell: bash
+
+concurrency: release
 
 env:
   START: ${{ inputs.start }}
@@ -194,6 +197,27 @@ jobs:
         with:
           name: live
           path: results
+
+  # Everybody has the new version, so this branch says so too. A system that is made from it later begins with that one.
+  write-down:
+    needs: live
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - run: |
+          read -r -a all <<<"$START $VERSIONS"
+          now=${all[-1]} before=${all[-2]}
+          for system in test live; do sed -i -e "s/^  now: .*/  now: \"$now\"/" -e "s/^  before: .*/  before: \"$before\"/" "website/$system/versions.yaml"; done
+          if git diff --quiet; then echo "Nothing to write down."; exit; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "Version $now runs in the live system"
+          git push -q origin main
 
   keep:
     needs: [side-by-side, live]
