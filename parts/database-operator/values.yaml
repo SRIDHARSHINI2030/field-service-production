@@ -6,5 +6,6 @@ cloudnative-pg:
     - maxSkew: 1
       topologyKey: kubernetes.io/hostname
       whenUnsatisfiable: DoNotSchedule
+      nodeTaintsPolicy: Honor
       labelSelector: {matchLabels: {app.kubernetes.io/name: cloudnative-pg}}
   resources: {requests: {cpu: 50m, memory: 128Mi}, limits: {memory: 256Mi}}

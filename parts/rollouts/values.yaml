@@ -6,6 +6,7 @@ argo-rollouts:
       - maxSkew: 1
         topologyKey: kubernetes.io/hostname
         whenUnsatisfiable: DoNotSchedule
+        nodeTaintsPolicy: Honor
         labelSelector: {matchLabels: {app.kubernetes.io/component: rollouts-controller}}
     resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {memory: 256Mi}}
     # This addition tells the gateway how many visitors the new version gets.
