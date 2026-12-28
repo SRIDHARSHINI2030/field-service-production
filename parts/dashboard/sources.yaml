@@ -1,0 +1,4 @@
+apiVersion: 1
+datasources:
+  - {name: Measurements, uid: prometheus, type: prometheus, url: "http://monitoring-prometheus.monitoring:9090", isDefault: true, jsonData: {timeInterval: 5s}}
+  - {name: Logs, uid: loki, type: loki, url: "http://store.logs:3100"}

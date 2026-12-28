@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: collect
+---
+# It may read the lines of every program, and nothing else. Above all no secrets.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: collect-logs
+rules:
+  - apiGroups: [""]
+    resources: [pods, pods/log, namespaces]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: collect-logs
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: collect-logs}
+subjects: [{kind: ServiceAccount, name: collect, namespace: logs}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: collect
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: collect}
+  template:
+    metadata:
+      labels: {app: collect}
+    spec:
+      serviceAccountName: collect
+      securityContext: {runAsNonRoot: true, runAsUser: 473, fsGroup: 473, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: collect
+          image: alloy
+          args: [run, /config/config.alloy, --storage.path=/data, --server.http.listen-addr=0.0.0.0:12345, --disable-reporting]
+          ports: [{name: http, containerPort: 12345}]
+          readinessProbe: {httpGet: {path: /-/ready, port: http}, periodSeconds: 5}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          resources: {requests: {cpu: 30m, memory: 128Mi}, limits: {memory: 512Mi}}
+          volumeMounts:
+            - {name: config, mountPath: /config}
+            - {name: data, mountPath: /data}
+      volumes:
+        - {name: config, configMap: {name: collect}}
+        - {name: data, emptyDir: {}}

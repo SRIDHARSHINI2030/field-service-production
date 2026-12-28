@@ -1,0 +1,14 @@
+# One page with everything that somebody wants to see when the phone rings. The page stands in website.json, so it is the same
+# in every system and nobody has to click it together.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: dashboard
+resources:
+  - grafana.yaml
+configMapGenerator:
+  - name: sources
+    files: [sources.yaml]
+  - name: pages
+    files: [pages.yaml, website.json]
+images:
+  - {name: grafana, newName: docker.io/grafana/grafana, newTag: 13.4.1}

@@ -1,0 +1,16 @@
+# Keeps the lines that every program writes, for a week. Without this they are gone together with a container, and that is
+# exactly when somebody wants to read them.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: logs
+resources:
+  - store.yaml
+  - collect.yaml
+configMapGenerator:
+  - name: store
+    files: [loki.yaml]
+  - name: collect
+    files: [config.alloy]
+images:
+  - {name: loki, newName: docker.io/grafana/loki, newTag: 3.7.11}
+  - {name: alloy, newName: docker.io/grafana/alloy, newTag: v1.23.0}
