@@ -26,7 +26,7 @@ jobs:
       - run: terraform -chdir=systems init -backend=false -input=false && terraform -chdir=systems validate
       - run: for part in parts/*/; do helm template "$(basename "$part")" "$part" --include-crds >/dev/null; done
       - run: for system in test live; do kubectl kustomize "website/$system" >/dev/null; kubectl kustomize made-up-work >/dev/null; helm template apps --set "system=$system,repository=https://example.com,revision=main" >/dev/null; done
-      - run: shellcheck systems/*.sh measure/*.sh
+      - run: shellcheck -x systems/*.sh measure/*.sh measure/drills/*.sh
 
   images:
     needs: look

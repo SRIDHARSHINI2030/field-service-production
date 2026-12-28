@@ -35,5 +35,5 @@ wait "$load" "$browsers" || true
 trap - EXIT
 jq -n --arg command "$*" --argjson seconds "$seconds" --argjson ended "$ended" --slurpfile people "$results/people.json" --slurpfile browsers "$results/browsers.json" \
   '{command: $command, "ended with": $ended, seconds: $seconds, people: $people[0], browsers: $browsers[0]}' >"$results/summary.json"
-jq -r '"Load test: \(.people.failed) of \(.people.requests) requests failed. Browsers: \(.browsers["rounds that went wrong"]) of \(.browsers.rounds) visits went wrong, \(.browsers["numbers lost"]) of \(.browsers["numbers written down"]) numbers lost."' "$results/summary.json"
+jq -r '"Load test: \(.people.failed) of \(.people.requests) requests failed. Browsers: \(.browsers["rounds that went wrong"]) of \(.browsers.rounds) visits went wrong, \(.browsers["numbers lost"]) of \(.browsers["numbers written down"]) numbers lost at once, \(.browsers["saved numbers missing at the end"]) of \(.browsers["customers looked at again at the end"]) missing at the end."' "$results/summary.json"
 exit "$ended"

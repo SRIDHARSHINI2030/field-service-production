@@ -18,9 +18,11 @@ const WORDS = ["laurel", "maple", "oak", "cole", "hughes", "garza", "singh", "we
 const BRANCHES = ["louisville", "nashville", "lexington", "evansville", "bowlinggreen"];
 let end = Date.now() + Number(minutes) * 60_000;
 process.on("SIGTERM", () => { end = 0; });
-const sum = { rounds: 0, "rounds that went wrong": 0, requests: 0, "requests that failed": 0, "numbers written down": 0, "numbers lost": 0, "had to click again": 0, "pages by version": {}, "what went wrong": {} };
+const sum = { rounds: 0, "rounds that went wrong": 0, requests: 0, "requests that failed": 0, "numbers written down": 0, "numbers lost": 0, "saved numbers missing at the end": 0, "had to click again": 0, "pages by version": {}, "what went wrong": {} };
 const wrong = (what) => { sum["what went wrong"][what] = (sum["what went wrong"][what] ?? 0) + 1; };
 const short = (url) => new URL(url).pathname.replace(/\d+/g, "N").replace(/\/_next\/static\/.*(\.\w+)$/, "/_next/static/*$1");
+
+const saved = new Map();
 
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 
@@ -62,6 +64,7 @@ async function visit(visitor, round, signedIn) {
       await page.getByRole("button", { name: "Save" }).click();
       await page.getByRole("button", { name: "Change" }).waitFor();
       sum["numbers written down"]++;
+      saved.set(new URL(page.url()).pathname, { number, signedIn });
       // A page that is older than its server opens itself anew, and then it is quicker than this.
       await page.reload().catch(() => page.waitForLoadState());
       if (!(await page.locator("main").innerText()).includes(number)) { sum["numbers lost"]++; note("a number was lost"); }
@@ -87,6 +90,14 @@ async function person(visitor) {
 }
 
 await Promise.all(Array.from({ length: VISITORS }, (_, visitor) => person(visitor)));
+// Everything that was saved has to be there at the end too, whatever happened to the database in the meantime.
+for (const [path, { number, signedIn }] of saved) {
+  const context = await browser.newContext({ baseURL: address, storageState: signedIn });
+  const text = await context.request.get(path).then((answer) => answer.text()).catch(() => "");
+  if (!text.includes(number)) sum["saved numbers missing at the end"]++;
+  await context.close();
+}
+sum["customers looked at again at the end"] = saved.size;
 await browser.close();
 console.log(JSON.stringify(sum, null, 2));
 if (file) writeFileSync(file, JSON.stringify(sum, null, 2));
