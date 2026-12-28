@@ -10,14 +10,14 @@ succeeded=0 tried=0
 refused() {
   local answer
   tried=$((tried + 1))
-  if answer=$(timeout 20 "${@:2}" 2>&1 </dev/null); then
+  if answer=$(timeout 20 "${@:2}" 2>&1); then
     echo "SUCCEEDED  $1"
     succeeded=$((succeeded + 1))
   else
     printf 'refused    %-72s %s\n' "$1" "$(grep -v '^\s*$\|Defaulted\|command terminated' <<<"$answer" | tail -1 | cut -c1-110)"
   fi
 }
-works() { if timeout 20 "${@:2}" >/dev/null 2>&1 </dev/null; then echo "works      $1"; else echo "DOES NOT WORK  $1"; succeeded=$((succeeded + 1)); fi; }
+works() { if timeout 20 "${@:2}" >/dev/null 2>&1; then echo "works      $1"; else echo "DOES NOT WORK  $1"; succeeded=$((succeeded + 1)); fi; }
 may_not() { refused "$1" kubectl auth can-i --as "$2" "${@:3}"; }
 
 release=$systems/$system.release.kubeconfig
@@ -63,10 +63,11 @@ database=$(kubectl -n website get configmap versions -o jsonpath='{.data.databas
 main=$(kubectl -n website get cluster "$database" -o jsonpath='{.status.currentPrimary}')
 key() { kubectl -n website get secret backup-store -o jsonpath="{.data.$1}" | base64 -d; }
 with_key() {
-  kubectl -n website exec "$main" -c plugin-barman-cloud -- env HOME=/tmp A="$(key accessKey)" S="$(key secretKey)" python3 -c "
-import os, boto3
+  { key accessKey; echo; key secretKey; } | kubectl -n website exec -i "$main" -c plugin-barman-cloud -- python3 -c "
+import sys, boto3
 from botocore.config import Config
-s = boto3.client('s3', endpoint_url='http://store.backup-store:8333', region_name='us-east-1', aws_access_key_id=os.environ['A'], aws_secret_access_key=os.environ['S'], config=Config(s3={'addressing_style': 'path'}))
+name, secret = sys.stdin.read().split()
+s = boto3.client('s3', endpoint_url='http://store.backup-store:8333', region_name='us-east-1', aws_access_key_id=name, aws_secret_access_key=secret, config=Config(s3={'addressing_style': 'path'}))
 $1"
 }
 export -f with_key key; export main

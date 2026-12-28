@@ -7,11 +7,12 @@ export KUBECONFIG
 database=$(kubectl -n website get configmap versions -o jsonpath='{.data.database}')
 main=$(kubectl -n website get cluster "$database" -o jsonpath='{.status.currentPrimary}')
 key() { kubectl -n website get secret backup-store -o jsonpath="{.data.$1}" | base64 -d; }
-kubectl -n website exec "$main" -c plugin-barman-cloud -- env HOME=/tmp A="$(key accessKey)" S="$(key secretKey)" D="$database" python3 -c "
-import os, boto3
+{ key accessKey; echo; key secretKey; echo; echo "$database"; } | kubectl -n website exec -i "$main" -c plugin-barman-cloud -- python3 -c "
+import sys, boto3
 from botocore.config import Config
-s = boto3.client('s3', endpoint_url='http://store.backup-store:8333', region_name='us-east-1', aws_access_key_id=os.environ['A'], aws_secret_access_key=os.environ['S'], config=Config(s3={'addressing_style': 'path'}))
-files = [f['Key'] for page in s.get_paginator('list_objects_v2').paginate(Bucket='backups', Prefix=os.environ['D'] + '/base/') for f in page.get('Contents', []) if 'data.tar' in f['Key']]
+name, secret, database = sys.stdin.read().split()
+s = boto3.client('s3', endpoint_url='http://store.backup-store:8333', region_name='us-east-1', aws_access_key_id=name, aws_secret_access_key=secret, config=Config(s3={'addressing_style': 'path'}))
+files = [f['Key'] for page in s.get_paginator('list_objects_v2').paginate(Bucket='backups', Prefix=database + '/base/') for f in page.get('Contents', []) if 'data.tar' in f['Key']]
 newest = max(files)
 whole = s.get_object(Bucket='backups', Key=newest)['Body'].read()
 s.put_object(Bucket='backups', Key=newest, Body=whole[:len(whole) // 2])

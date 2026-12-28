@@ -6,11 +6,12 @@ source "$(dirname "$0")/common.sh"
 repository=$2 branch=$3
 before=$(psql "select count(*) from booking")
 now_it_happens "The table with $before bookings is deleted"
-psql "drop table booking cascade" 2>/dev/null
+# Somebody may be booking at this very moment. Then the database refuses, and it is tried again.
+until psql "drop table if exists booking cascade" >/dev/null 2>&1; do sleep 0.2; done
 phone_rings RequestsFail 180
 database=$(site get configmap versions -o jsonpath='{.data.database}')
 line=$(site logs "$(site get cluster "$database" -o jsonpath='{.status.currentPrimary}')" -c postgres --since=10m |
-  jq -rc 'select(.record.message? // "" | test("^statement: drop table"; "i")) | "\(.record.log_time) \(.record.user_name) \(.record.message)"' | tail -1)
+  jq -rc 'select(.record.message? // "" | test("^statement: drop table (if exists )?booking"; "i")) | "\(.record.log_time) \(.record.user_name) \(.record.message)"' | tail -1)
 say "In the log of the database: $line"
 time=$(date -u -d "$(cut -d' ' -f1,2 <<<"$line") UTC - 1 second" '+%Y-%m-%d %H:%M:%S+00')
 say "Everything goes back to $time"
