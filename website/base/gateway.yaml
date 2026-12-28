@@ -86,6 +86,9 @@ apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: BackendTrafficPolicy
 metadata:
   name: website
+  annotations:
+    # Together with the gateway. Before that it has nothing to belong to and never becomes healthy.
+    argocd.argoproj.io/sync-wave: "3"
 spec:
   targetRefs:
     - {group: gateway.networking.k8s.io, kind: Gateway, name: gateway}
