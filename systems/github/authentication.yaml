@@ -1,0 +1,23 @@
+# Who may sign in to the cluster without a password: one workflow of one repository on one branch. GitHub signs a
+# statement about each run, and the cluster checks the signature with GitHub's public keys. The statement is good for
+# some minutes and is of no use anywhere else, because it names this cluster as the only one it is meant for.
+#
+# What the visitor may do then stands in apps/templates/release-rights.yaml.
+apiVersion: apiserver.config.k8s.io/v1
+kind: AuthenticationConfiguration
+jwt:
+  - issuer:
+      url: https://token.actions.githubusercontent.com
+      audiences: [field-service-production]
+    claimValidationRules:
+      - expression: claims.repository == "SRIDHARSHINI2030/field-service-production"
+        message: another repository
+      - expression: claims.job_workflow_ref == "SRIDHARSHINI2030/field-service-production/.github/workflows/release.yml@refs/heads/main"
+        message: another workflow or another branch
+      - expression: claims.event_name in ["workflow_dispatch", "schedule"]
+        message: another event
+    claimMappings:
+      username:
+        expression: '"github:release"'
+      uid:
+        expression: claims.run_id

@@ -41,3 +41,9 @@ variable "registry_login" {
   type        = string
   default     = ""
 }
+
+variable "sign_in" {
+  description = "Folder with authentication.yaml, which says who may sign in to the cluster without a password."
+  type        = string
+  default     = "github"
+}

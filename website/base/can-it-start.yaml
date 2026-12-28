@@ -22,7 +22,7 @@ spec:
       ttlSecondsAfterFinished: 90
       template:
         metadata:
-          labels: {app: can-it-start}
+          labels: {app: can-it-start, uses: database}
         spec:
           automountServiceAccountToken: false
           restartPolicy: Never

@@ -8,6 +8,8 @@
 set -euo pipefail
 system=$1 version=$2 repository=$3 branch=$4 times=${5:-/dev/stdout}
 KUBECONFIG="$(cd "$(dirname "$0")" && pwd)/$system.kubeconfig"
+# In GitHub Actions with the small rights of the release run, see release_login.sh.
+if [ -f "${KUBECONFIG%.kubeconfig}.release.kubeconfig" ]; then KUBECONFIG=${KUBECONFIG%.kubeconfig}.release.kubeconfig; fi
 export KUBECONFIG
 file=website/$system/versions.yaml
 work=$(mktemp -d)

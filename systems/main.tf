@@ -26,12 +26,29 @@ resource "kind_cluster" "system" {
     node {
       role = "control-plane"
 
-      kubeadm_config_patches = var.restricted_host ? [
+      kubeadm_config_patches = concat(var.restricted_host ? [
         <<-YAML
         kind: KubeletConfiguration
         failCgroupV1: false
         YAML
-      ] : []
+        ] : [], [
+        # The cluster knows GitHub's signature. The first line is there anyway and would be lost without this one.
+        <<-YAML
+        kind: ClusterConfiguration
+        apiServer:
+          extraArgs:
+            - {name: runtime-config, value: ""}
+            - {name: authentication-config, value: /etc/kubernetes/github/authentication.yaml}
+          extraVolumes:
+            - {name: github, hostPath: /etc/kubernetes/github, mountPath: /etc/kubernetes/github, readOnly: true, pathType: Directory}
+        YAML
+      ])
+
+      extra_mounts {
+        host_path      = abspath("${path.root}/${var.sign_in}")
+        container_path = "/etc/kubernetes/github"
+        read_only      = true
+      }
 
       # The gateway listens on this port on every machine. Visitors come in through the one that is
       # never switched off in a drill.

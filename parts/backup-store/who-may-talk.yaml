@@ -1,0 +1,54 @@
+# Only the databases may come here, and the store asks nobody.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: nobody
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: names
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}, podSelector: {matchLabels: {k8s-app: kube-dns}}}]
+      ports: [{port: 53, protocol: UDP}, {port: 53, protocol: TCP}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: store
+spec:
+  podSelector: {matchLabels: {app: store}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {batch.kubernetes.io/job-name: make-bucket}}
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: website}}
+          podSelector: {matchExpressions: [{key: cnpg.io/cluster, operator: Exists}]}
+      ports: [{port: 8333}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: make-keys
+spec:
+  podSelector: {matchLabels: {batch.kubernetes.io/job-name: make-keys}}
+  policyTypes: [Egress]
+  egress:
+    - ports: [{port: 6443}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: make-bucket
+spec:
+  podSelector: {matchLabels: {batch.kubernetes.io/job-name: make-bucket}}
+  policyTypes: [Egress]
+  egress:
+    - to: [{podSelector: {matchLabels: {app: store}}}]
+      ports: [{port: 8333}]

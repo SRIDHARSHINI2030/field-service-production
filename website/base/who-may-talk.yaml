@@ -1,0 +1,88 @@
+# Who may talk to whom here. Everything that is not on this list is refused.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: nobody
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+# Names have to be looked up by everybody.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: names
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: kube-system}}, podSelector: {matchLabels: {k8s-app: kube-dns}}}]
+      ports: [{port: 53, protocol: UDP}, {port: 53, protocol: TCP}]
+---
+# The website: visitors through the gateway, and its database. Nothing else, not even the internet.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: website
+spec:
+  podSelector: {matchLabels: {app: website}}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: gateway}}}]
+      ports: [{port: 3000}]
+  egress:
+    - to: [{podSelector: {matchLabels: {cnpg.io/podRole: instance}}}]
+      ports: [{port: 5432}]
+---
+# The jobs that change tables, fill in the made-up data and ask whether a copy could start: only the database.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: jobs
+spec:
+  podSelector:
+    matchExpressions: [{key: uses, operator: In, values: [database]}]
+  policyTypes: [Egress]
+  egress:
+    - to: [{podSelector: {matchLabels: {cnpg.io/podRole: instance}}}]
+      ports: [{port: 5432}]
+---
+# The job that makes the secrets: only Kubernetes.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: make-secrets
+spec:
+  podSelector: {matchLabels: {uses: kubernetes}}
+  policyTypes: [Egress]
+  egress:
+    - ports: [{port: 6443}]
+---
+# The database: asked by the website and the jobs, watched by its operator and the monitoring. It talks to its second
+# copy, to the backup store and to Kubernetes.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: database
+spec:
+  podSelector:
+    matchExpressions: [{key: cnpg.io/cluster, operator: Exists}]
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {app: website}}
+        - podSelector: {matchLabels: {uses: database}}
+        - podSelector: {matchExpressions: [{key: cnpg.io/cluster, operator: Exists}]}
+      ports: [{port: 5432}]
+    - from:
+        - podSelector: {matchExpressions: [{key: cnpg.io/cluster, operator: Exists}]}
+        - namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: database-operator}}
+      ports: [{port: 8000}, {port: 5432}]
+    - from: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: monitoring}}}]
+      ports: [{port: 9187}]
+  egress:
+    - to: [{podSelector: {matchExpressions: [{key: cnpg.io/cluster, operator: Exists}]}}]
+      ports: [{port: 5432}, {port: 8000}]
+    - to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: backup-store}}}]
+      ports: [{port: 8333}]
+    - ports: [{port: 6443}]
