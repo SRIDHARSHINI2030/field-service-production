@@ -1,0 +1,11 @@
+# Says how much processor time and memory each container uses. The website grows by these numbers.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - components.yaml
+patches:
+  - target: {kind: Deployment, name: metrics-server}
+    patch: |-
+      # The machines of these systems sign their own certificates. On a real cluster this line has to go.
+      - {op: add, path: /spec/template/spec/containers/0/args/-, value: --kubelet-insecure-tls}
+      - {op: replace, path: /spec/template/spec/containers/0/resources, value: {requests: {cpu: 20m, memory: 48Mi}, limits: {memory: 192Mi}}}

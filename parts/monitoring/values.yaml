@@ -41,6 +41,8 @@ kube-prometheus-stack:
     enabled: true
   kube-state-metrics:
     collectors: [nodes, pods, deployments, jobs]
+    # So that an alert can ask for the jobs of one kind.
+    metricLabelsAllowlist: ["jobs=[app]"]
     resources: {requests: {cpu: 10m, memory: 48Mi}, limits: {memory: 192Mi}}
   kubeApiServer: {enabled: false}
   kubelet: {enabled: false}

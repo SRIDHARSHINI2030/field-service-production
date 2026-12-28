@@ -12,6 +12,9 @@ replacements:
       - select: {kind: Job, name: change-tables}
         fieldPaths: ["spec.template.spec.containers.[name=change-tables].image"]
         options: {delimiter: ":", index: 1}
+      - select: {kind: CronJob, name: can-it-start}
+        fieldPaths: ["spec.jobTemplate.spec.template.spec.containers.[name=can-it-start].image"]
+        options: {delimiter: ":", index: 1}
       - select: {kind: Job, name: make-secrets}
         fieldPaths: ["spec.template.spec.containers.[name=make-secrets].image"]
         options: {delimiter: ":", index: 1}

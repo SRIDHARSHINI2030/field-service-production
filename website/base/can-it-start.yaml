@@ -1,0 +1,47 @@
+# Asks every minute whether a new copy of the website could start now: is its image there, and does its password for the
+# database work? The running copies keep their open connections and would not notice a wrong password for days. It would
+# come out in the worst moment, when a machine is lost or a new version is released.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: can-it-start
+  annotations:
+    argocd.argoproj.io/sync-wave: "4"
+spec:
+  schedule: "* * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    metadata:
+      labels: {app: can-it-start}
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 40
+      # A failed one is forgotten soon, so that the alert ends when the fault is repaired.
+      ttlSecondsAfterFinished: 90
+      template:
+        metadata:
+          labels: {app: can-it-start}
+        spec:
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          securityContext: {runAsNonRoot: true, runAsUser: 1000, seccompProfile: {type: RuntimeDefault}}
+          containers:
+            - name: can-it-start
+              image: ghcr.io/sridharshini2030/field-service-website:now
+              command:
+                - node
+                - --input-type=module
+                - -e
+                - |
+                  import pg from "/app/node_modules/pg/lib/index.js";
+                  const database = new pg.Client({ connectionString: process.env.DATABASE_URL, connectionTimeoutMillis: 20000 });
+                  await database.connect();
+                  await database.query("select 1");
+                  await database.end();
+                  console.log("A new copy could start.");
+              envFrom:
+                - secretRef: {name: website}
+              securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+              resources: {requests: {cpu: 10m, memory: 48Mi}, limits: {memory: 128Mi}}

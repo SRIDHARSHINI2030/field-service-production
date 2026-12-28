@@ -1,0 +1,21 @@
+# More visitors, more copies. The number of copies is not in Git for the live system, because it changes all the time.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: website
+  annotations:
+    argocd.argoproj.io/sync-wave: "4"
+spec:
+  scaleTargetRef: {apiVersion: argoproj.io/v1alpha1, kind: Rollout, name: website}
+  minReplicas: 3
+  # Each copy may open 10 connections to the database, which takes 120.
+  maxReplicas: 9
+  metrics:
+    - type: ContainerResource
+      containerResource: {name: cpu, container: website, target: {type: AverageValue, averageValue: 300m}}
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies: [{type: Percent, value: 100, periodSeconds: 15}]
+    scaleDown:
+      stabilizationWindowSeconds: 120

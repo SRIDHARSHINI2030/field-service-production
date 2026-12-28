@@ -90,7 +90,8 @@ spec:
             capabilities: {drop: [ALL]}
           resources:
             requests: {cpu: 150m, memory: 192Mi}
-            limits: {memory: 512Mi}
+            # Checking one password needs 128 MB on purpose, and four can be checked at the same time.
+            limits: {memory: 1Gi}
 ---
 apiVersion: v1
 kind: Service

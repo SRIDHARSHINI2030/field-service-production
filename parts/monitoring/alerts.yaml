@@ -29,6 +29,10 @@ groups:
         for: 30s
         labels: {level: today}
         annotations: {summary: "Only {{ $value }} copies of the website work"}
+      - alert: NewCopyCannotStart
+        expr: max(kube_job_status_failed{namespace="website", job_name=~"can-it-start.*"}) > 0
+        labels: {level: now}
+        annotations: {summary: "A new copy of the website could not start now. The running ones go on"}
       - alert: ReleaseTakenBack
         expr: rollout_info{namespace="website", phase=~"Degraded|Error|Timeout"} == 1
         labels: {level: today}
@@ -37,7 +41,8 @@ groups:
   - name: database
     rules:
       - alert: DatabaseGone
-        expr: absent(cnpg_pg_replication_in_recovery{namespace="website"} == 0)
+        # Only if there was one in the last hour, so that nobody is called while a system is being made.
+        expr: absent(cnpg_pg_replication_in_recovery{namespace="website"} == 0) and on() (max_over_time(cnpg_collector_up{namespace="website"}[1h]) == 1)
         for: 15s
         labels: {level: now}
         annotations: {summary: "No database takes changes"}
@@ -46,6 +51,14 @@ groups:
         for: 1m
         labels: {level: today}
         annotations: {summary: "The database has no second copy at the moment"}
+      - alert: ChangesAreNotBackedUp
+        # The oldest change that is not in the backup store yet is older than five minutes, or the nightly copy is missing.
+        expr: |
+          max(cnpg_collector_pg_wal_archive_status{namespace="website", value="ready"}) > 10
+            or time() - max(barman_cloud_cloudnative_pg_io_last_available_backup_timestamp{namespace="website"} > 0) > 26 * 3600
+        for: 2m
+        labels: {level: today}
+        annotations: {summary: "The backup is behind"}
       - alert: DiskFillsUp
         expr: |
           node_filesystem_avail_bytes{mountpoint=~"/var/local.*"} / node_filesystem_size_bytes{mountpoint=~"/var/local.*"} < 0.15

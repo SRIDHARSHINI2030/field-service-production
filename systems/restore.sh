@@ -26,6 +26,8 @@ save() {
   git add -A .
   git commit -qm "$1"
   git push -q origin HEAD
+  # Argo CD looks every 30 seconds by itself. Here every second counts.
+  kubectl -n argocd annotate application website argocd.argoproj.io/refresh=normal --overwrite >/dev/null
 }
 number() { awk -F'"' -v name="  $1:" 'index($0, name) == 1 {print $2}' versions.yaml; }
 next() { tr a-y b-z <<<"${1: -1}"; }
@@ -80,6 +82,11 @@ YAML
       if [ $((SECONDS - start)) -gt "${PATIENCE:-1200}" ]; then echo "$new is not ready."; exit 1; fi
       sleep 1
     done
+    if [ "$time" != newest ]; then
+      lost=$(DATABASE=$old "$here/psql.sh" "$system" "select string_agg(to_char(at at time zone 'utc', 'HH24:MI:SS') || ' ' || who || ': ' || what, E'\n') from (select * from job_event where at > '$time' order by at limit 50) late" 2>/dev/null || true)
+      echo "Saved after $time, and not in $new. Somebody has to do this again:"
+      echo "${lost:-nothing in the history of the jobs}"
+    fi
     echo "$old: $(count "$old")"
     echo "$new: $(count "$new")"
     echo "If this is what you expect:  systems/restore.sh $system use $2 $3"

@@ -9,6 +9,7 @@ parts:
   - {name: certificates, step: 1, namespace: cert-manager}
   - {name: rollouts, step: 1}
   - {name: monitoring, step: 1}
+  - {name: metrics-server, step: 1, namespace: kube-system}
   - {name: backup, step: 2, namespace: database-operator}
   - {name: backup-store, step: 2}
   # Its job cannot be changed, only made anew, and the usual way of comparing stops at that.

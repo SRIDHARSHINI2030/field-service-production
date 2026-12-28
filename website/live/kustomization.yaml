@@ -5,5 +5,10 @@ resources:
   - ../base
   - versions.yaml
   - database-a
+  - grow.yaml
 components:
   - ../version
+patches:
+  - target: {kind: Rollout, name: website}
+    patch: |-
+      - {op: remove, path: /spec/replicas}

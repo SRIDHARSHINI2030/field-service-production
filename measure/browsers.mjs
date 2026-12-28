@@ -24,7 +24,7 @@ const short = (url) => new URL(url).pathname.replace(/\d+/g, "N").replace(/\/_ne
 
 const saved = new Map();
 
-const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+const browser = await chromium.launch({ handleSIGTERM: false, ...(process.env.CHROME_PATH && { executablePath: process.env.CHROME_PATH }) });
 
 async function visit(visitor, round, signedIn) {
   const context = await browser.newContext({ baseURL: address, storageState: signedIn });

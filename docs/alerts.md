@@ -31,6 +31,14 @@ The gateway turns away more than half of all visitors itself, because it finds n
 
 One copy of the website does not work. The others take its visitors. Usually a new one is there within a minute. If not: `kubectl -n website describe pods -l app=website`, the reason is at the end.
 
+## NewCopyCannotStart (now)
+
+Customers notice nothing yet. But if a copy of the website stops now, or a machine is lost, no new one can replace it. Usually a password or key was changed, or the image store does not answer.
+
+1. The reason: `kubectl -n website logs -l app=can-it-start --tail=20`
+2. "password authentication failed": the secret `website` and the database do not agree. Run the job that sets the password again: `kubectl -n argocd annotate application website argocd.argoproj.io/refresh=hard`, then sync. If somebody has changed the secret by hand, delete it, and a new one is made.
+3. Do not restart the running copies. They are all that works.
+
 ## ReleaseTakenBack (today)
 
 A new version had errors, was slow or did not start. Everybody is back on the old one, and Git says so too. Nothing has to be repaired tonight. The reason: `kubectl -n website get rollout website -o jsonpath='{.status.message}'`
@@ -46,6 +54,14 @@ No database takes changes. Customers see the website's own message and cannot sa
 ## CopyOfTheDatabaseMissing (today)
 
 The database works, but only one copy is left. If this one is lost too, the backup is all there is. A new copy is made by itself as soon as a machine has room for it.
+
+## ChangesAreNotBackedUp (today)
+
+New changes do not reach the backup store, or the nightly copy is missing. Until this is repaired, a lost database means lost work, and the disk of the database fills up slowly.
+
+1. `kubectl -n website get backups --sort-by=.metadata.creationTimestamp | tail -3`
+2. `kubectl -n backup-store get pods`
+3. `kubectl -n website logs database-a-1 -c plugin-barman-cloud --tail=20`
 
 ## DiskFillsUp (now)
 
