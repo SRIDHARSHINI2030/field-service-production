@@ -13,10 +13,11 @@ file=website/$system/versions.yaml
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 rollout() { kubectl -n website get rollout website -o json; }
-# The change to the tables runs first. When it fails, the new version never starts.
-tables_failed() {
-  kubectl -n website get job change-tables -o json 2>/dev/null | jq -e --arg version ":$version" '
-    (.spec.template.spec.containers[0].image | endswith($version)) and any(.status.conditions[]?; .type == "Failed" and .status == "True")' >/dev/null
+# Two jobs run before the website: one looks after the secrets, one changes the tables. When one of them fails, the new
+# version never starts, and the old one goes on.
+failed_job() {
+  kubectl -n website get jobs -o json | jq -r --arg version ":$version" '
+    .items[] | select((.spec.template.spec.containers[0].image | endswith($version)) and any(.status.conditions[]?; .type == "Failed" and .status == "True")) | .metadata.name' | head -1
 }
 now() { date +%s; }
 
@@ -44,7 +45,10 @@ while true; do
       elif .status.abort == true then "taken back: \(.status.message // "")"
       elif (.status.phase == "Healthy") and (.status.stableRS == .status.currentPodHash) then "everybody"
       else "\(.status.canary.weights.canary.weight // 0) % have it, \(.status.phase)" end')
-  if [ "$state" = "waiting for Argo CD" ] && tables_failed; then state="taken back: the change to the tables failed"; fi
+  if [ "$state" = "waiting for Argo CD" ]; then
+    job=$(failed_job)
+    if [ -n "$job" ]; then state="taken back: $job failed"; fi
+  fi
   if [ "$state" != "$last" ]; then
     printf '%4ss  %s\n' "$(($(now) - start))" "$state"
     last=$state changed=$(now)

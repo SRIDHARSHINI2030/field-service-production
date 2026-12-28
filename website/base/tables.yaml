@@ -11,6 +11,7 @@ spec:
   # The script itself waits for tables that are in use. If it fails twice, the change is wrong and the release ends:
   # the website stays as it is, because its new version comes only after this.
   backoffLimit: 1
+  activeDeadlineSeconds: 600
   template:
     spec:
       automountServiceAccountToken: false
