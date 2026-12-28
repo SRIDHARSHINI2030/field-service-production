@@ -1,11 +1,47 @@
+phone:
+  image: docker.io/library/node:24.24.0-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+
 kube-prometheus-stack:
   fullnameOverride: monitoring
   # Only what is used here. Every measurement costs memory.
   defaultRules: {create: false}
-  alertmanager: {enabled: false}
+  alertmanager:
+    config:
+      route:
+        receiver: phone
+        group_by: [alertname]
+        group_wait: 5s
+        group_interval: 30s
+        repeat_interval: 4h
+        routes:
+          # A sign of life every five minutes.
+          - {matchers: ['alertname = "AlertsWork"'], receiver: phone, repeat_interval: 5m}
+      receivers:
+        - name: phone
+          webhook_configs:
+            - {url: "http://phone.monitoring", send_resolved: true}
+      # A lost machine or a dead database explains the rest. One call is enough.
+      inhibit_rules:
+        - {source_matchers: ['alertname = "DatabaseGone"'], target_matchers: ['alertname =~ "RequestsFail|PagesAreSlow|CopyOfTheDatabaseMissing"']}
+        - {source_matchers: ['alertname = "NobodyIsAnswered"'], target_matchers: ['alertname =~ "RequestsFail|CopyOfTheWebsiteMissing"']}
+    alertmanagerSpec:
+      resources: {requests: {cpu: 10m, memory: 32Mi}, limits: {memory: 128Mi}}
   grafana: {enabled: false}
-  nodeExporter: {enabled: false}
-  kubeStateMetrics: {enabled: false}
+  # Of the machines only the disks, of Kubernetes only what the alerts ask for.
+  nodeExporter:
+    enabled: true
+  prometheus-node-exporter:
+    extraArgs: ["--collector.disable-defaults", "--collector.filesystem", "--collector.meminfo", "--collector.cpu"]
+    prometheus:
+      monitor:
+        relabelings:
+          - {sourceLabels: [__meta_kubernetes_pod_node_name], targetLabel: node}
+    resources: {requests: {cpu: 10m, memory: 24Mi}, limits: {memory: 64Mi}}
+  kubeStateMetrics:
+    enabled: true
+  kube-state-metrics:
+    collectors: [nodes, pods, deployments, jobs]
+    resources: {requests: {cpu: 10m, memory: 48Mi}, limits: {memory: 192Mi}}
   kubeApiServer: {enabled: false}
   kubelet: {enabled: false}
   kubeControllerManager: {enabled: false}

@@ -1,0 +1,174 @@
+name: Release
+# Releases versions of the website in the live system while people work in it, and measures who noticed.
+#
+# Before anything is released: the images are built and scanned, and the version that is running until now has to
+# work with the tables of the new one. The live system is made from nothing for this run and deleted afterwards.
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: Version to begin with (commit of field-service-platform)
+        required: true
+      versions:
+        description: Versions to release one after the other
+        required: true
+      bad:
+        description: Bad versions to try at the end, from errors slow broken tables
+        default: ""
+      made_up_work:
+        description: Version of the made-up data. Empty for the one in Git
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  START: ${{ inputs.start }}
+  VERSIONS: ${{ inputs.versions }}
+  BAD: ${{ inputs.bad }}
+  STORE: ghcr.io/sridharshini2030
+
+jobs:
+  images:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: Build
+        run: |
+          before=none
+          for version in $START $VERSIONS; do measure/images.sh push "$version" "$before"; before=$version; done
+          for kind in $BAD; do
+            image=$STORE/field-service-website:$before-$kind
+            docker build -q -t "$image" --build-arg "GOOD=$STORE/field-service-website:$before" --build-arg "KIND=$kind" measure/bad
+            docker push -q "$image"
+          done
+
+  side-by-side:
+    needs: images
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - uses: ./.github/actions/people
+      - name: Each version with the tables of the next one
+        env:
+          DATA: ${{ inputs.made_up_work }}
+        run: |
+          data=${DATA:-$(awk '/newTag:/ {print $2}' made-up-work/kustomization.yaml)}
+          mkdir -p results
+          before=$START
+          for version in $VERSIONS; do
+            measure/side_by_side.sh "$before" "$version" "$data" website-code | tee -a results/side_by_side.txt
+            before=$version
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: side-by-side
+          path: results
+
+  live:
+    needs: side-by-side
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: write
+      packages: read
+    env:
+      BRANCH: live-${{ github.run_id }}
+      TF_VAR_revision: live-${{ github.run_id }}
+      TF_VAR_registry_login: /home/runner/.docker/config.json
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - uses: ./.github/actions/people
+      - name: A branch that this system follows
+        env:
+          TOKEN: ${{ github.token }}
+          DATA: ${{ inputs.made_up_work }}
+        run: |
+          git config --global "url.https://x-access-token:$TOKEN@github.com/.insteadOf" https://github.com/
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -q -c "$BRANCH"
+          sed -i -e "s/^  now: .*/  now: \"$START\"/" -e 's/^  before: .*/  before: "none"/' website/live/versions.yaml
+          if [ -n "$DATA" ]; then sed -i "s/newTag: .*/newTag: $DATA/" made-up-work/kustomization.yaml; fi
+          git commit -qam "Begin with $START" --allow-empty
+          git push -q origin "$BRANCH"
+      - name: The live system from nothing
+        run: systems/make.sh live && measure/works.sh live
+      - name: Release
+        env:
+          GIT_NAME: github-actions[bot]
+          GIT_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          repository=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git
+          number=1
+          for version in $VERSIONS; do
+            measure/under_load.sh live website-code "results/release_$number" systems/release.sh live "$version" "$repository" "$BRANCH" "results/release_$number/times.json"
+            systems/wait.sh live >/dev/null
+            number=$((number + 1)) last=$version
+          done
+          for kind in $BAD; do
+            code=0
+            measure/under_load.sh live website-code "results/bad_$kind" systems/release.sh live "${last:-$START}-$kind" "$repository" "$BRANCH" "results/bad_$kind/times.json" || code=$?
+            [ $code = 3 ] || { echo "The version with $kind was not taken back"; exit 1; }
+            systems/wait.sh live >/dev/null
+          done
+      - name: What it looks like at the end
+        if: always()
+        run: measure/state.sh live results/state
+      - run: systems/delete.sh live
+        if: always()
+      - run: git push -q origin --delete "$BRANCH"
+        if: always()
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: live
+          path: results
+
+  keep:
+    needs: [side-by-side, live]
+    if: always() && needs.side-by-side.result != 'skipped'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          for part in side-by-side live; do
+            gh run download "$GITHUB_RUN_ID" -n "$part" -D "results/$part" || true
+          done
+          measure/keep.sh results
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}

@@ -35,3 +35,9 @@ variable "restricted_host" {
   type        = bool
   default     = false
 }
+
+variable "registry_login" {
+  description = "File with a sign-in to the image store (~/.docker/config.json), for as long as the images are not public. In GitHub Actions it ends with the run."
+  type        = string
+  default     = ""
+}

@@ -1,0 +1,17 @@
+name: People
+description: Everything the made-up people need, the load test of the website and a real browser. Its code is then in website-code.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: "3.13"
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: "24"
+    - shell: bash
+      run: |
+        git clone -q --branch containers https://github.com/SRIDHARSHINI2030/field-service-platform.git website-code
+        pip install -q -r website-code/load/requirements.txt
+        npm --prefix website-code ci --no-audit --no-fund --silent
+        cd website-code && npx playwright install --with-deps chromium >/dev/null

@@ -1,0 +1,54 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: phone
+data:
+  phone.mjs: |
+    {{- .Files.Get "phone.mjs" | nindent 4 }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: phone
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: phone}
+  template:
+    metadata:
+      labels: {app: phone}
+      annotations: {script: {{ .Files.Get "phone.mjs" | sha256sum | trunc 12 | quote }}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 1000, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: phone
+          image: {{ .Values.phone.image }}
+          command: [node, /script/phone.mjs]
+          ports: [{name: http, containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /, port: http}, periodSeconds: 5}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          resources: {requests: {cpu: 5m, memory: 48Mi}, limits: {memory: 128Mi}}
+          volumeMounts: [{name: script, mountPath: /script}]
+      volumes: [{name: script, configMap: {name: phone}}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: phone
+spec:
+  selector: {app: phone}
+  ports: [{name: http, port: 80, targetPort: http}]
+---
+# What Argo CD, Argo Rollouts and the database say about themselves.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: others
+spec:
+  namespaceSelector: {matchNames: [argocd, rollouts, website]}
+  selector:
+    matchExpressions:
+      - {key: app.kubernetes.io/name, operator: In, values: [argocd-application-controller, argo-rollouts, postgresql]}
+  podMetricsEndpoints:
+    - port: metrics

@@ -48,6 +48,9 @@ jobs:
     needs: images
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    permissions:
+      contents: read
+      packages: read
     strategy:
       fail-fast: false
       matrix:
@@ -55,6 +58,7 @@ jobs:
     env:
       SYSTEM: ${{ matrix.system }}
       TF_VAR_revision: ${{ github.sha }}
+      TF_VAR_registry_login: /home/runner/.docker/config.json
       RESULTS: results/${{ matrix.system }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -62,6 +66,11 @@ jobs:
         with:
           terraform_version: 1.17.3
           terraform_wrapper: false
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
       - name: Make, look, delete
         run: |
           mkdir -p "$RESULTS"

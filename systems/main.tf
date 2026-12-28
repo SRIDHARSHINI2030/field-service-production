@@ -1,6 +1,9 @@
 locals {
   # Kubernetes 1.37.0, the version that belongs to kind 0.33.0
   node_image = "kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5"
+
+  # Empty, or the one file with the sign-in to the image store.
+  registry_login = var.registry_login == "" ? [] : [var.registry_login]
 }
 
 resource "kind_cluster" "system" {
@@ -36,12 +39,30 @@ resource "kind_cluster" "system" {
         container_port = 30080
         host_port      = var.port
       }
+
+      dynamic "extra_mounts" {
+        for_each = local.registry_login
+        content {
+          host_path      = extra_mounts.value
+          container_path = "/var/lib/kubelet/config.json"
+          read_only      = true
+        }
+      }
     }
 
     dynamic "node" {
       for_each = range(var.workers)
       content {
         role = "worker"
+
+        dynamic "extra_mounts" {
+          for_each = local.registry_login
+          content {
+            host_path      = extra_mounts.value
+            container_path = "/var/lib/kubelet/config.json"
+            read_only      = true
+          }
+        }
       }
     }
   }

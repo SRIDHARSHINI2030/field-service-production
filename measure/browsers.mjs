@@ -3,6 +3,8 @@
 //
 //   node browsers.mjs <folder with playwright> <address> <minutes> <file for the result>
 //
+// It ends earlier when it is asked to (SIGTERM), after the visits that have begun.
+//
 // Each round is a new visitor with an empty cache: opens the board, finds a customer, writes down a new phone number,
 // goes back and looks whether the number is still there. The password of the made-up staff is read from DEMO_PASSWORD.
 
@@ -14,8 +16,9 @@ const { chromium } = createRequire(`${folder}/package.json`)("@playwright/test")
 const VISITORS = Number(process.env.VISITORS ?? 3);
 const WORDS = ["laurel", "maple", "oak", "cole", "hughes", "garza", "singh", "webb", "reed", "abbott", "linden", "vega"];
 const BRANCHES = ["louisville", "nashville", "lexington", "evansville", "bowlinggreen"];
-const end = Date.now() + Number(minutes) * 60_000;
-const sum = { rounds: 0, "rounds that went wrong": 0, requests: 0, "requests that failed": 0, "numbers written down": 0, "numbers lost": 0, "pages by version": {}, "what went wrong": {} };
+let end = Date.now() + Number(minutes) * 60_000;
+process.on("SIGTERM", () => { end = 0; });
+const sum = { rounds: 0, "rounds that went wrong": 0, requests: 0, "requests that failed": 0, "numbers written down": 0, "numbers lost": 0, "had to click again": 0, "pages by version": {}, "what went wrong": {} };
 const wrong = (what) => { sum["what went wrong"][what] = (sum["what went wrong"][what] ?? 0) + 1; };
 const short = (url) => new URL(url).pathname.replace(/\d+/g, "N").replace(/\/_next\/static\/.*(\.\w+)$/, "/_next/static/*$1");
 
@@ -46,9 +49,16 @@ async function visit(visitor, round, signedIn) {
     const people = page.locator("main strong a");
     if (await people.count()) {
       await people.nth(round % (await people.count())).click();
-      await page.getByRole("button", { name: "Change" }).click();
+      // The button is there a moment before its script. Somebody that quick has to click again.
+      const phone = page.getByLabel("Phone", { exact: true });
+      for (let tries = 1; !(await phone.isVisible()); tries++) {
+        if (tries > 1) sum["had to click again"]++;
+        if (tries > 5) throw new Error("the form does not open");
+        await page.getByRole("button", { name: "Change" }).click();
+        await phone.waitFor({ timeout: 2000 }).catch(() => {});
+      }
       const number = `502 555 ${String(1000 + ((round * VISITORS + visitor) % 9000))}`;
-      await page.getByLabel("Phone", { exact: true }).fill(number);
+      await phone.fill(number);
       await page.getByRole("button", { name: "Save" }).click();
       await page.getByRole("button", { name: "Change" }).waitFor();
       sum["numbers written down"]++;

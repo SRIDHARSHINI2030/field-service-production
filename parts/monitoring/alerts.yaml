@@ -1,0 +1,73 @@
+# When somebody has to be told, and what to do then. Each alert has a paragraph with the same name in docs/alerts.md.
+#   now:   a person is called, because customers notice it or will soon
+#   today: it can wait until the morning
+groups:
+  - name: website
+    rules:
+      - alert: RequestsFail
+        # Without a failed request there is nothing to divide, so the empty answer is filled with 0.
+        expr: |
+          (sum(rate(envoy_cluster_upstream_rq_xx{envoy_cluster_name=~"service/website/website/.*", envoy_response_code_class="5"}[1m])) or vector(0))
+            / sum(rate(envoy_cluster_upstream_rq_xx{envoy_cluster_name=~"service/website/website/.*"}[1m])) > 0.02
+        for: 15s
+        labels: {level: now}
+        annotations: {summary: "{{ $value | humanizePercentage }} of the requests to the website fail"}
+      - alert: NobodyIsAnswered
+        # The gateway has no copy of the website to ask, or cannot reach any.
+        expr: sum(rate(envoy_http_downstream_rq_xx{envoy_response_code_class="5"}[1m])) / sum(rate(envoy_http_downstream_rq_xx[1m])) > 0.5
+        for: 15s
+        labels: {level: now}
+        annotations: {summary: "The gateway turns away {{ $value | humanizePercentage }} of all visitors"}
+      - alert: PagesAreSlow
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name=~"service/website/website/.*"}[1m]))) > 1000
+        for: 30s
+        labels: {level: now}
+        annotations: {summary: "5 of 100 requests take longer than {{ $value | humanize }} ms"}
+      - alert: CopyOfTheWebsiteMissing
+        expr: rollout_info_replicas_available{namespace="website"} < rollout_info_replicas_desired{namespace="website"}
+        for: 30s
+        labels: {level: today}
+        annotations: {summary: "Only {{ $value }} copies of the website work"}
+      - alert: ReleaseTakenBack
+        expr: rollout_info{namespace="website", phase=~"Degraded|Error|Timeout"} == 1
+        labels: {level: today}
+        annotations: {summary: "A new version of the website was taken back, the old one goes on"}
+
+  - name: database
+    rules:
+      - alert: DatabaseGone
+        expr: absent(cnpg_pg_replication_in_recovery{namespace="website"} == 0)
+        for: 15s
+        labels: {level: now}
+        annotations: {summary: "No database takes changes"}
+      - alert: CopyOfTheDatabaseMissing
+        expr: count(cnpg_collector_up{namespace="website"} == 1) < max(cnpg_collector_nodes_used{namespace="website"} > 1) or count(cnpg_collector_up{namespace="website"} == 1) < 2
+        for: 1m
+        labels: {level: today}
+        annotations: {summary: "The database has no second copy at the moment"}
+      - alert: DiskFillsUp
+        expr: |
+          node_filesystem_avail_bytes{mountpoint=~"/var/local.*"} / node_filesystem_size_bytes{mountpoint=~"/var/local.*"} < 0.15
+        for: 30s
+        labels: {level: now}
+        annotations: {summary: "Only {{ $value | humanizePercentage }} of the disk for the database on {{ $labels.node }} is free"}
+
+  - name: system
+    rules:
+      - alert: MachineLost
+        expr: kube_node_status_condition{condition="Ready", status="true"} == 0
+        for: 15s
+        labels: {level: today}
+        annotations: {summary: "The machine {{ $labels.node }} does not answer"}
+      - alert: NotAsInGit
+        # "Unknown" is the dangerous one: Argo CD cannot compare any more, and then nothing is put back.
+        expr: argocd_app_info{sync_status!="Synced"} == 1
+        for: 5m
+        labels: {level: today}
+        annotations: {summary: "{{ $labels.name }} has not been as in Git for 5 minutes ({{ $labels.sync_status }})"}
+      - alert: AlertsWork
+        # Always on. If this one stops coming, nobody watches any more.
+        expr: vector(1)
+        labels: {level: none}
+        annotations: {summary: "The alerts work"}
