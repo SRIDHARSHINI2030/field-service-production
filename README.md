@@ -28,6 +28,7 @@ The website is then at http://localhost:8080. The same commands with `test` make
 - `apps/`: what belongs to a system, and in which order it is installed.
 - `parts/`: programs by others, each with its exact version and our settings. The packages are kept here, so that a system can be made again when somebody else's server is down.
 - `website/`: the website, its database, the changes to the tables and the way in for visitors. The version that should run stands in `website/live/kustomization.yaml`.
-- `measure/`: scripts that measure, and the images they need.
+- `made-up-work/`: fills the empty database with 250,000 made-up jobs.
+- `measure/`: scripts that measure.
 
 Results of every run are in the branch `results`.

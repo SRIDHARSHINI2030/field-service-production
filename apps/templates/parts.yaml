@@ -13,10 +13,10 @@ spec:
   source:
     repoURL: {{ $.Values.repository }}
     targetRevision: {{ $.Values.revision | quote }}
-    path: parts/{{ .name }}
+    path: {{ .path | default (printf "parts/%s" .name) }}
   destination:
     server: https://kubernetes.default.svc
-    namespace: {{ .name }}
+    namespace: {{ .namespace | default .name }}
   syncPolicy:
     automated: {prune: true, selfHeal: true}
     # Some definitions are longer than what fits into the note that the other way of saving leaves behind.

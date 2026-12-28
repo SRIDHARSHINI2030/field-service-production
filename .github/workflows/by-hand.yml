@@ -25,7 +25,7 @@ jobs:
           git clone -q https://github.com/SRIDHARSHINI2030/field-service-platform.git website-code
           git -C website-code checkout -q "$version"
           docker build -q -t website website-code
-          docker build -q -t made-up-work -f measure/made-up-work.Dockerfile website-code/data
+          docker build -q -t made-up-work -f made-up-work/Dockerfile website-code/data
           pip install -q -r website-code/load/requirements.txt
           for round in 1 2 3; do
             measure/by_hand.sh website made-up-work website-code/load "results/by_hand/round$round"
