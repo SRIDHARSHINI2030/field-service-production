@@ -8,11 +8,13 @@ metadata:
     argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
     argocd.argoproj.io/sync-wave: "2"
 spec:
-  backoffLimit: 5
+  # The script itself waits for tables that are in use. If it fails twice, the change is wrong and the release ends:
+  # the website stays as it is, because its new version comes only after this.
+  backoffLimit: 1
   template:
     spec:
       automountServiceAccountToken: false
-      restartPolicy: OnFailure
+      restartPolicy: Never
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000

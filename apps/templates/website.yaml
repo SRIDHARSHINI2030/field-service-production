@@ -25,6 +25,8 @@ spec:
     retry:
       limit: 10
       backoff: {duration: 5s, factor: 1}
+      # A release that got stuck is not tried again and again when Git has moved on.
+      refresh: true
   # How many visitors each version gets is not decided in Git but by Argo Rollouts.
   ignoreDifferences:
     - group: gateway.networking.k8s.io

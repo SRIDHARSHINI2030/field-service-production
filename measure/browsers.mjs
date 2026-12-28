@@ -1,0 +1,81 @@
+// People with real browsers during a release. A load test only asks for pages and answers. A browser also loads the
+// scripts that belong to a page, and those must come from the version the page came from.
+//
+//   node browsers.mjs <folder with playwright> <address> <minutes> <file for the result>
+//
+// Each round is a new visitor with an empty cache: opens the board, finds a customer, writes down a new phone number,
+// goes back and looks whether the number is still there. The password of the made-up staff is read from DEMO_PASSWORD.
+
+import { writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+
+const [folder, address, minutes, file] = process.argv.slice(2);
+const { chromium } = createRequire(`${folder}/package.json`)("@playwright/test");
+const VISITORS = Number(process.env.VISITORS ?? 3);
+const WORDS = ["laurel", "maple", "oak", "cole", "hughes", "garza", "singh", "webb", "reed", "abbott", "linden", "vega"];
+const BRANCHES = ["louisville", "nashville", "lexington", "evansville", "bowlinggreen"];
+const end = Date.now() + Number(minutes) * 60_000;
+const sum = { rounds: 0, "rounds that went wrong": 0, requests: 0, "requests that failed": 0, "numbers written down": 0, "numbers lost": 0, "pages by version": {}, "what went wrong": {} };
+const wrong = (what) => { sum["what went wrong"][what] = (sum["what went wrong"][what] ?? 0) + 1; };
+const short = (url) => new URL(url).pathname.replace(/\d+/g, "N").replace(/\/_next\/static\/.*(\.\w+)$/, "/_next/static/*$1");
+
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+
+async function visit(visitor, round, signedIn) {
+  const context = await browser.newContext({ baseURL: address, storageState: signedIn });
+  const page = await context.newPage();
+  page.setDefaultTimeout(20_000);
+  let fine = true;
+  const note = (what) => { fine = false; wrong(what); };
+  page.on("response", (response) => {
+    sum.requests++;
+    const version = response.headers()["x-version"] ?? "?";
+    if (response.request().isNavigationRequest()) sum["pages by version"][version] = (sum["pages by version"][version] ?? 0) + 1;
+    if (response.status() >= 400) { sum["requests that failed"]++; note(`${response.status()} ${short(response.url())} from ${version}`); }
+  });
+  page.on("requestfailed", (request) => {
+    // A browser drops what it does not need any more when the next page is opened.
+    if (request.failure()?.errorText !== "net::ERR_ABORTED") { sum["requests that failed"]++; note(`${request.failure()?.errorText} ${short(request.url())}`); }
+  });
+  page.on("pageerror", (error) => note(`script: ${error.message.slice(0, 80)}`));
+  try {
+    await page.goto("/board");
+    await page.getByRole("searchbox").fill(WORDS[(round + visitor) % WORDS.length]);
+    await page.getByRole("button", { name: "Find" }).click();
+    await page.getByRole("heading", { name: /^Results for/ }).waitFor();
+    const people = page.locator("main strong a");
+    if (await people.count()) {
+      await people.nth(round % (await people.count())).click();
+      await page.getByRole("button", { name: "Change" }).click();
+      const number = `502 555 ${String(1000 + ((round * VISITORS + visitor) % 9000))}`;
+      await page.getByLabel("Phone", { exact: true }).fill(number);
+      await page.getByRole("button", { name: "Save" }).click();
+      await page.getByRole("button", { name: "Change" }).waitFor();
+      sum["numbers written down"]++;
+      await page.reload();
+      if (!(await page.locator("main").innerText()).includes(number)) { sum["numbers lost"]++; note("a number was lost"); }
+      await page.getByRole("link", { name: "New job" }).click();
+      await page.getByRole("button", { name: "Save job" }).waitFor();
+    }
+  } catch (error) {
+    note(`stuck: ${error.message.split("\n")[0].slice(0, 120)}`);
+  }
+  sum.rounds++;
+  if (!fine) sum["rounds that went wrong"]++;
+  await context.close();
+}
+
+async function person(visitor) {
+  const context = await browser.newContext({ baseURL: address });
+  const email = `dispatcher${1 + (visitor % 2)}.${BRANCHES[visitor % 5]}@example.com`;
+  const answer = await context.request.post("/api/sign-in", { data: { email, password: process.env.DEMO_PASSWORD }, headers: { Origin: address } });
+  if (!answer.ok()) throw new Error(`${email} cannot sign in: ${answer.status()}`);
+  const signedIn = await context.storageState();
+  await context.close();
+  for (let round = 0; Date.now() < end; round++) await visit(visitor, round, signedIn);
+}
+
+await Promise.all(Array.from({ length: VISITORS }, (_, visitor) => person(visitor)));
+await browser.close();
+console.log(JSON.stringify(sum, null, 2));
+if (file) writeFileSync(file, JSON.stringify(sum, null, 2));

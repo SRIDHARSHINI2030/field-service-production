@@ -13,6 +13,11 @@ file=website/$system/kustomization.yaml
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 rollout() { kubectl -n website get rollout website -o json; }
+# The change to the tables runs first. When it fails, the new version never starts.
+tables_failed() {
+  kubectl -n website get job change-tables -o json 2>/dev/null | jq -e --arg version ":$version" '
+    (.spec.template.spec.containers[0].image | endswith($version)) and any(.status.conditions[]?; .type == "Failed" and .status == "True")' >/dev/null
+}
 now() { date +%s; }
 
 git clone -q --depth 5 --branch "$branch" "$repository" "$work"
@@ -39,6 +44,7 @@ while true; do
       elif .status.abort == true then "taken back: \(.status.message // "")"
       elif (.status.phase == "Healthy") and (.status.stableRS == .status.currentPodHash) then "everybody"
       else "\(.status.canary.weights.canary.weight // 0) % have it, \(.status.phase)" end')
+  if [ "$state" = "waiting for Argo CD" ] && tables_failed; then state="taken back: the change to the tables failed"; fi
   if [ "$state" != "$last" ]; then
     printf '%4ss  %s\n' "$(($(now) - start))" "$state"
     last=$state changed=$(now)
@@ -57,7 +63,8 @@ while true; do
       git revert --no-edit HEAD >/dev/null
       git commit -q --amend -m "Take back $version in the $system system, $before runs again"
       git push -q origin "$branch"
-      until rollout | jq -e --arg version ":$before" '(.spec.template.spec.containers[0].image | endswith($version)) and .status.phase == "Healthy"' >/dev/null; do sleep 1; done
+      until rollout | jq -e --arg version ":$before" '(.spec.template.spec.containers[0].image | endswith($version)) and .status.phase == "Healthy"' >/dev/null &&
+        kubectl -n argocd get application website -o json | jq -e --arg commit "$(git rev-parse HEAD)" '.status.sync.status == "Synced" and .status.sync.revision == $commit' >/dev/null; do sleep 1; done
       printf '%4ss  Git says %s again, and the system is healthy\n' "$(($(now) - start))" "$before"
       printf '{"version": "%s", "result": "taken back", "reason": %s, "seconds until it was taken back": %s, "seconds until Git and the system said the same": %s}\n' \
         "$version" "$(jq -Rn --arg text "${state#taken back: }" '$text')" "$((back - start))" "$(($(now) - start))" >"$times"
