@@ -34,10 +34,10 @@ last="" seen=""
 while true; do
   state=$(rollout | jq -r --arg version ":$version" '
     (.spec.template.spec.containers[0].image | endswith($version)) as $told
-    | (.metadata.generation | tostring) == (.status.observedGeneration | tostring) as $read
+    | ((.metadata.generation | tostring) == (.status.observedGeneration | tostring)) as $read
     | if ($told and $read) | not then "waiting for Argo CD"
-      elif .status.abort then "taken back: \(.status.message // "")"
-      elif .status.phase == "Healthy" and .status.stableRS == .status.currentPodHash then "everybody"
+      elif .status.abort == true then "taken back: \(.status.message // "")"
+      elif (.status.phase == "Healthy") and (.status.stableRS == .status.currentPodHash) then "everybody"
       else "\(.status.canary.weights.canary.weight // 0) % have it, \(.status.phase)" end')
   if [ "$state" != "$last" ]; then
     printf '%4ss  %s\n' "$(($(now) - start))" "$state"

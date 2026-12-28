@@ -15,7 +15,7 @@ spec:
         prometheus:
           address: http://monitoring-prometheus.monitoring:9090
           query: |
-            sum(rate(envoy_cluster_upstream_rq_xx{envoy_cluster_name=~"httproute/website/website/.*backend/1", envoy_response_code_class="5"}[30s]))
+            (sum(rate(envoy_cluster_upstream_rq_xx{envoy_cluster_name=~"httproute/website/website/.*backend/1", envoy_response_code_class="5"}[30s])) or vector(0))
             /
             sum(rate(envoy_cluster_upstream_rq_xx{envoy_cluster_name=~"httproute/website/website/.*backend/1"}[30s]))
     - name: speed
