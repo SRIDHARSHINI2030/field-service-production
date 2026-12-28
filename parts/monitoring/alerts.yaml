@@ -47,7 +47,10 @@ groups:
         labels: {level: now}
         annotations: {summary: "No database takes changes"}
       - alert: CopyOfTheDatabaseMissing
-        expr: count(cnpg_collector_up{namespace="website"} == 1) < max(cnpg_collector_nodes_used{namespace="website"} > 1) or count(cnpg_collector_up{namespace="website"} == 1) < 2
+        # Fewer than there were in the last hours. So it also fits the test system, which has only one on purpose.
+        expr: |
+          count by (cluster) (cnpg_collector_up{namespace="website"} == 1)
+            < on (cluster) max_over_time(count by (cluster) (cnpg_collector_up{namespace="website"} == 1)[6h:1m])
         for: 1m
         labels: {level: today}
         annotations: {summary: "The database has no second copy at the moment"}
