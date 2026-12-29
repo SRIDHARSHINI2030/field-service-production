@@ -24,8 +24,11 @@ password=$(eval "$(commands 3)")
 export KUBECONFIG=$PWD/systems/live.kubeconfig
 cookies=$(mktemp)
 board() { curl -s -o /dev/null -w '%{http_code}' -b "$cookies" http://localhost:8080/board; }
-curl -sf -o /dev/null -c "$cookies" -H 'Origin: http://localhost:8080' -H 'Content-Type: application/json' \
-  -d "{\"email\":\"dispatcher1.louisville@example.com\",\"password\":\"$password\"}" http://localhost:8080/api/sign-in
+sign_in() {
+  curl -sf -o /dev/null -c "$cookies" -H 'Origin: http://localhost:8080' -H 'Content-Type: application/json' \
+    -d "{\"email\":\"dispatcher1.louisville@example.com\",\"password\":\"$password\"}" http://localhost:8080/api/sign-in
+}
+sign_in
 say "Signed in. The board answers with $(board)"
 
 say "2. Before it happens"
@@ -58,7 +61,12 @@ grep -qF "$time" <<<"$make"
 echo "        \$ $make"
 eval "$make"
 do_it 9
-until [ "$(board)" = 200 ]; do sleep 1; done
+# Whoever signed in just before the table was deleted has to do it again, as in the guide.
+for _ in $(seq 300); do
+  if sign_in && [ "$(board)" = 200 ]; then break; fi
+  sleep 1
+done
+[ "$(board)" = 200 ]
 after=$(systems/psql.sh live 'select count(*) from booking')
 say "The board works again. Bookings before: $before, now: $after"
 [ "$before" = "$after" ]

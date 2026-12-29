@@ -24,7 +24,7 @@ take() {
 }
 save() {
   git add -A .
-  git diff --cached --quiet || git commit -qm "$1"
+  git diff --cached --quiet >/dev/null || git commit -qm "$1"
   git push -q origin HEAD
   # Argo CD looks every 30 seconds by itself. Here every second counts.
   kubectl -n argocd annotate application website argocd.argoproj.io/refresh=normal --overwrite >/dev/null

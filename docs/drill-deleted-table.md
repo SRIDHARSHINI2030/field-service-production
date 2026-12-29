@@ -93,7 +93,7 @@ Only if the numbers are right:
 systems/restore.sh live use https://github.com/$GITHUB_REPOSITORY.git drill
 ```
 
-**Time 5:** when the board in the other window works again after loading it.
+**Time 5:** when the board in the other window works again after loading it. It may ask you to sign in once more: a sign-in from the last seconds before the deletion is not in the copy.
 
 ## 7. Clean up
 
