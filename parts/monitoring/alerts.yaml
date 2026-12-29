@@ -25,7 +25,7 @@ groups:
         labels: {level: now}
         annotations: {summary: "5 of 100 requests take longer than {{ $value | humanize }} ms"}
       - alert: CopyOfTheWebsiteMissing
-        expr: rollout_info_replicas_available{namespace="website"} < rollout_info_replicas_desired{namespace="website"}
+        expr: rollout_info_replicas_available{exported_namespace="website"} < rollout_info_replicas_desired{exported_namespace="website"}
         for: 30s
         labels: {level: today}
         annotations: {summary: "Only {{ $value }} copies of the website work"}
@@ -34,7 +34,7 @@ groups:
         labels: {level: now}
         annotations: {summary: "A new copy of the website could not start now. The running ones go on"}
       - alert: ReleaseTakenBack
-        expr: rollout_info{namespace="website", phase=~"Degraded|Error|Timeout"} == 1
+        expr: rollout_info{exported_namespace="website", phase=~"Degraded|Error|Timeout"} == 1
         labels: {level: today}
         annotations: {summary: "A new version of the website was taken back, the old one goes on"}
 

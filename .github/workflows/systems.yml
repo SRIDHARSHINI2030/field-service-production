@@ -87,6 +87,7 @@ jobs:
             made=$((SECONDS - start))
             if [ "$round" = 1 ]; then
               measure/state.sh "$SYSTEM" "$RESULTS/state"
+              python3 measure/alerts_see.py "$SYSTEM"
               for _ in 1 2 3; do
                 measure/by_hand_changes.sh "$SYSTEM" | tee -a "$RESULTS/changes_by_hand.txt"
                 systems/wait.sh "$SYSTEM" >/dev/null

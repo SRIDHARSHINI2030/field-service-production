@@ -168,7 +168,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "rollout_info_replicas_available{namespace=\"website\"}",
+          "expr": "rollout_info_replicas_available{exported_namespace=\"website\"}",
           "legendFormat": "working"
         },
         {
@@ -177,7 +177,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "rollout_info_replicas_desired{namespace=\"website\"}",
+          "expr": "rollout_info_replicas_desired{exported_namespace=\"website\"}",
           "legendFormat": "wanted"
         }
       ],
@@ -330,7 +330,7 @@
     {
       "id": 9,
       "title": "Alerts",
-      "type": "timeseries",
+      "type": "state-timeline",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -348,28 +348,38 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "ALERTS{alertstate=\"firing\",alertname!=\"AlertsWork\"}",
+          "expr": "max by (alertname) (ALERTS{alertstate=\"firing\",alertname!=\"AlertsWork\"})",
           "legendFormat": "{{alertname}}"
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
-          "min": 0,
-          "custom": {
-            "drawStyle": "bars",
-            "fillOpacity": 60,
-            "stacking": {
-              "mode": "normal"
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "red"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "1": {
+                  "text": "calls"
+                }
+              }
             }
+          ],
+          "custom": {
+            "fillOpacity": 70,
+            "lineWidth": 0
           }
         },
         "overrides": []
       },
       "options": {
+        "showValue": "never",
+        "rowHeight": 0.8,
         "legend": {
-          "displayMode": "table",
-          "placement": "right"
+          "showLegend": false
         }
       }
     },
