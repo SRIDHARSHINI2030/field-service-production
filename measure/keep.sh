@@ -13,13 +13,13 @@ fi
 mkdir -p "$work/$name"
 cp -R "$folder"/. "$work/$name/"
 # Without the colours of the terminal.
-find "$work/$name" -name log.txt -exec sed -i 's/\x1b\[[0-9;]*m//g' {} +
+find "$work/$name" -name "*.txt" -exec sed -i 's/\x1b\[[0-9;]*m//g' {} +
 # The key of this run ends with the run, but it has no business in a file that everybody can read.
 grep -rlF "$GITHUB_TOKEN" "$work/$name" | while read -r file; do sed -i "s|$GITHUB_TOKEN|***|g" "$file"; done || true
 # Whatever else looks like a password or key stays out, and then this step fails, so that somebody looks.
 found=0
 "$here/tools.sh" "$work.tools" gitleaks
-"$work.tools/gitleaks" dir --no-banner --redact --report-format json --report-path "$work.found" "$work/$name" || found=1
+"$work.tools/gitleaks" dir --no-banner --redact --config "$here/../.gitleaks.toml" --report-format json --report-path "$work.found" "$work/$name" || found=1
 jq -r '.[].File' "$work.found" | sort -u | while read -r file; do
   echo "Left out, something in it looks like a password or key." >"$file"
   echo "Left out: ${file#"$work/"}"

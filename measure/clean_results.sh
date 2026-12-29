@@ -10,7 +10,7 @@ cd "$work"
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch --tree-filter "
-  grep -rlE 'BEGIN [A-Z ]*PRIVATE KEY|client-key-data: LS0' . | while read -r file; do '$quiet' <\"\$file\" >/tmp/clean && cp /tmp/clean \"\$file\"; done || true" results
+  grep -rlE 'BEGIN [A-Z ]*PRIVATE KEY|client-key-data: LS0' . | while read -r file; do '$quiet' <\"\$file\" >$work.clean && cp $work.clean \"\$file\"; done || true" results
 if grep -rlE 'BEGIN [A-Z ]*PRIVATE KEY|client-key-data: LS0' . --exclude-dir=.git; then exit 1; fi
 git push -q --force-with-lease=results:origin/results origin results
 git log --oneline

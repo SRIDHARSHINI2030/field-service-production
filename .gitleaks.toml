@@ -4,3 +4,8 @@ useDefault = true
 [[allowlists]]
 description = "The plugin for backups keeps the name of its image in a Kubernetes secret. It is no secret."
 paths = ['''parts/backup/plugin\.yaml''']
+
+[[allowlists]]
+description = "The numbers of two containers that have the word secret in their names, in the log of the program that collects the logs."
+regexTarget = "line"
+regexes = ['''(argocd-redis-secret-init|make-secrets)-\w+:(secret-init|make-secrets):''']
