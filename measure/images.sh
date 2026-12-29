@@ -3,6 +3,7 @@
 #
 #   images.sh [push]                      the versions of both systems and of the made-up data
 #   images.sh [push] <version> <before>   one version of the website, and the version that is running until now
+#   images.sh [push] data <version>       the made-up data as it was in that version
 #
 # With REPAIR=yes an image that is already there is built again when a hole has become known in it for which there is a repair.
 set -euo pipefail
@@ -49,7 +50,7 @@ made_up_work() {
 }
 
 if [ $# = 2 ]; then
-  website "$1" "$2"
+  if [ "$1" = data ]; then made_up_work "$2"; else website "$1" "$2"; fi
   exit
 fi
 number() { awk -F'"' -v name="  $2:" 'index($0, name) == 1 {print $2}' "website/$1/versions.yaml"; }
