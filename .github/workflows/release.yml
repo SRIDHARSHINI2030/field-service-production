@@ -221,9 +221,10 @@ jobs:
             number=$((number + 1)) last=$version
           done
           for kind in $BAD; do
-            code=0
+            code=0 since=$(date -u +%Y-%m-%dT%H:%M:%S)
             measure/under_load.sh live website-code "results/bad_$kind" systems/release.sh live "${last:-$START}-$kind" "$repository" "$BRANCH" "results/bad_$kind/times.json" || code=$?
             [ $code = 3 ] || { echo "The version with $kind was not taken back"; exit 1; }
+            measure/was_called.sh live ReleaseTakenBack "$since" | tee "results/bad_$kind/call.txt"
             systems/wait.sh live >/dev/null
           done
       - name: What it looks like at the end

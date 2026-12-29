@@ -39,7 +39,10 @@ groups:
         labels: {level: now}
         annotations: {summary: "A new copy of the website could not start now. The running ones go on"}
       - alert: ReleaseTakenBack
-        expr: rollout_info{exported_namespace="website", phase=~"Degraded|Error|Timeout"} == 1
+        # Taken back while visitors used it, or never started because its change to the tables failed.
+        expr: |
+          rollout_info{exported_namespace="website", phase=~"Abort|Degraded|Error|Timeout"} == 1
+            or max(kube_job_status_failed{namespace="website", job_name="change-tables"}) > 0
         labels: {level: today}
         annotations: {summary: "A new version of the website was taken back, the old one goes on"}
 
