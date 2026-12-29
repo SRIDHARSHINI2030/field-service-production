@@ -1,0 +1,74 @@
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/locust/user/users.py:35: DeprecationWarning: geventhttpclient.useragent.ConnectionError is deprecated, use RequestError
+  from geventhttpclient.useragent import ConnectionError
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/locust/contrib/fasthttp.py:30: DeprecationWarning: geventhttpclient.useragent.ConnectionError is deprecated, use RequestError
+  from geventhttpclient.useragent import CompatRequest, CompatResponse, ConnectionError, UserAgent
+[2026-12-29 14:26:26,819] runnervmdxvd2/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-29 14:26:26,819] runnervmdxvd2/INFO/locust.main: No run time limit set, use CTRL+C to interrupt
+[2026-12-29 14:26:26,820] runnervmdxvd2/INFO/locust.runners: Ramping to 71 users at a rate of 1.00 per second
+[2026-12-29 14:27:36,900] runnervmdxvd2/INFO/locust.runners: All users spawned: {"Dispatcher": 10, "Owner": 1, "Technician": 60} (71 total users)
+[2026-12-29 14:27:36,900] runnervmdxvd2/INFO/locust.runners: Resetting stats
+
+[2026-12-29 14:31:34,135] runnervmdxvd2/INFO/locust.main: Got SIGTERM signal
+[2026-12-29 14:31:34,143] runnervmdxvd2/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      board: news                                                                      791  434(54.87%) |     39       7     389     26 |    3.33        1.83
+POST     move a booking                                                                    29   19(65.52%) |     41      14     113     34 |    0.12        0.08
+GET      overview                                                                          48   26(54.17%) |     61      14     272     43 |    0.20        0.11
+GET      page: board                                                                       20    7(35.00%) |     56      14     136     52 |    0.08        0.03
+GET      page: day                                                                        385  216(56.10%) |     37      12     240     28 |    1.62        0.91
+GET      page: day, job                                                                    68   22(32.35%) |     40      12     117     37 |    0.29        0.09
+GET      page: invoices                                                                    10     0(0.00%) |     79      33     194     74 |    0.04        0.00
+GET      page: job                                                                         21    7(33.33%) |     87      14     258     74 |    0.09        0.03
+GET      search                                                                            53     0(0.00%) |    112      46     305    100 |    0.22        0.00
+POST     sign in                                                                            1     0(0.00%) |    562     562     562    562 |    0.00        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      1426  731(51.26%) |     44       7     562     30 |    6.01        3.08
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      board: news                                                                            26     38     49     59     83    110    140    170    389    389    389    791
+POST     move a booking                                                                         34     47     56     64     83     91    110    110    110    110    110     29
+GET      overview                                                                               43     71     90     94    110    150    270    270    270    270    270     48
+GET      page: board                                                                            52     60     66     80    120    136    136    136    136    136    136     20
+GET      page: day                                                                              28     36     45     51     68     94    150    200    240    240    240    385
+GET      page: day, job                                                                         37     44     54     59     70     76    110    117    117    117    117     68
+GET      page: invoices                                                                         74     80    110    120    190    190    190    190    190    190    190     10
+GET      page: job                                                                              74    100    120    120    160    170    258    258    258    258    258     21
+GET      search                                                                                100    120    140    150    190    230    240    305    305    305    305     53
+POST     sign in                                                                               562    562    562    562    562    562    562    562    562    562    562      1
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             30     44     55     64     94    120    170    210    390    560    560   1426
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+22                 GET page: day, job: HTTPError('500 Server Error: Internal Server Error for url: page: day, job')    
+434                GET board: news: HTTPError('500 Server Error: Internal Server Error for url: board: news')          
+216                GET page: day: HTTPError('500 Server Error: Internal Server Error for url: page: day')              
+26                 GET overview: no overview                                                                           
+7                  GET page: board: HTTPError('500 Server Error: Internal Server Error for url: page: board')          
+19                 POST move a booking: HTTPError('500 Server Error: Internal Server Error for url: move a booking')   
+7                  GET page: job: HTTPError('500 Server Error: Internal Server Error for url: page: job')              
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
+
+People at work: 10 dispatchers, 60 technicians, 1 owner
+                      requests  failed   median     95 %     99 %  slowest
+board: news                791     434    26 ms   110 ms   170 ms   390 ms
+move a booking              29      19    34 ms    91 ms   110 ms   110 ms
+overview                    48      26    40 ms   150 ms   270 ms   270 ms
+page: board                 20       7    46 ms   120 ms   140 ms   140 ms
+page: day                  384     216    27 ms    86 ms   200 ms   240 ms
+page: day, job              68      22    37 ms    76 ms   120 ms   120 ms
+page: invoices              10       0    53 ms   190 ms   190 ms   190 ms
+page: job                   21       7    74 ms   170 ms   260 ms   260 ms
+search                      53       0   100 ms   230 ms   310 ms   310 ms
+sign in                      1       0   560 ms   560 ms   560 ms   560 ms
+
+board and search           864     441    29 ms   120 ms   210 ms   390 ms
+  95 of 100 within 300 ms: NO
+overview                    48      26    40 ms   150 ms   270 ms   270 ms
+  95 of 100 within 1000 ms: NO
+Requests per second: 6.0

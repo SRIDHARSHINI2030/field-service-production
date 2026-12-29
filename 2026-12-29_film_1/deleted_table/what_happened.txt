@@ -1,0 +1,20 @@
+    0s  The table with 250483 bookings is deleted
+   37s  The phone rings. RequestsFail (now): 7.413% of the requests to the website fail
+   37s  In the log of the database: 2026-12-29 14:28:08.315 UTC postgres statement: drop table if exists booking cascade
+   37s  Everything goes back to 2026-12-29 14:28:07+00
+  13s  Cluster cannot proceed to reconciliation due to an error while interacting with plugins
+  14s  Waiting for the instances to become active
+  69s  Cluster in healthy state
+Saved or changed after 2026-12-29 14:28:07+00, and not in database-b. Somebody has to enter this again:
+  customer: 1
+    (10262,1,,"Aaron Gibbs","111 Linden Lane",Louisville)
+  customer_phone: 1
+    (1,10262,1,"502 555 1082")
+database-a: customer 41663 job 250512 quote 14474 invoice 250014 payment 12046 
+database-b: customer 41663 job 250512 booking 250483 quote 14474 invoice 250014 payment 12046 
+If this is what you expect:  systems/restore.sh live use https://github.com/SRIDHARSHINI2030/field-service-production.git film-52536826175
+  112s  The copy is ready
+The website uses database-b since 22 s after the change in Git. database-a is deleted, its backups stay.
+  138s  The board works again
+  139s  Bookings before: 250483, now: 250483
+  140s  Calls: RequestsFail (now): 7.413% of the requests to the website fail;NobodyIsAnswered (now): The gateway turns away 80.14% of all visitors
