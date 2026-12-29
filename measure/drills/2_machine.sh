@@ -13,6 +13,8 @@ database_whole() { [ "$(site get cluster "$database" -o jsonpath='{.status.ready
 
 before=$(psql "select count(*) from booking")
 now_it_happens "$machine is switched off. On it: $(kubectl get pods -A --field-selector "spec.nodeName=$machine,status.phase=Running" --no-headers | awk '$1 != "kube-system" {print $2}' | paste -sd ' ')"
+# Whatever comes out of this, the next drill needs the machine.
+trap 'docker start "$machine" >/dev/null' EXIT
 docker kill "$machine" >/dev/null
 phone_rings DatabaseGone 180 &
 until_true "The second database has taken over" 300 another_main
