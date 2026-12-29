@@ -87,6 +87,8 @@ jobs:
           git clone -q https://github.com/SRIDHARSHINI2030/field-service-platform.git website-history
           measure/gate.sh passwords website-history
       - name: Build, sign, look for known holes
+        env:
+          REPAIR: "yes"
         run: |
           before=none
           for version in $START $VERSIONS; do

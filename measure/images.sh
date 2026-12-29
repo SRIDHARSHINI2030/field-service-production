@@ -3,6 +3,8 @@
 #
 #   images.sh [push]                      the versions of both systems and of the made-up data
 #   images.sh [push] <version> <before>   one version of the website, and the version that is running until now
+#
+# With REPAIR=yes an image that is already there is built again when a hole has become known in it for which there is a repair.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 store=ghcr.io/sridharshini2030
@@ -28,10 +30,14 @@ finish() {
 # The new version brings along the scripts of the one before. That is only possible if its image is there.
 website() {
   local version=$1 before=$2 image=$store/field-service-website:$1
-  if there field-service-website "$version"; then echo "$image is already in the store."; return; fi
+  if there field-service-website "$version"; then
+    if [ "${REPAIR:-no}" = no ] || measure/gate.sh holes "$image" >/dev/null 2>&1; then echo "$image is already in the store."; return; fi
+    echo "$image has a known hole and is built again."
+  fi
   local with=(--build-arg "VERSION=$version")
   if there field-service-website "$before"; then with+=(--build-arg "BEFORE=$store/field-service-website:$before"); fi
-  docker build -q -t "$image" "${with[@]}" "$(source_of "$version")"
+  docker build -q -t website-as-written "${with[@]}" "$(source_of "$version")"
+  docker build -q -t "$image" --no-cache --build-arg IMAGE=website-as-written measure/repaired
   finish "$image"
 }
 
