@@ -10,14 +10,31 @@ Self-directed work to a simulated client brief. The company is made up and all d
 - **Bad versions go back by themselves.** When a version has errors, is slow, does not start or cannot change the tables, everybody is back on the old one within minutes, and Git says so too.
 - **Backups that were tried.** Every minute of the last days can be brought back. A run each week brings the newest backup back and compares every row.
 - **Somebody is called before the customer calls.** 14 alerts, each with a paragraph that says what to do: [docs/alerts.md](docs/alerts.md).
-- **Six failures, caused on purpose and measured**, with what was slow and what was changed: `docs/reports/`.
+- **Six failures, caused on purpose and measured**, with what was slow and what was changed: [docs/reports](docs/reports).
 - **No stored passwords**, and every part may do only what it needs: [docs/security.md](docs/security.md).
 
 Why it is built like this, and what was wrong at first: [docs/decisions.md](docs/decisions.md).
 
-## State
+## Results
 
-Everything above is written and was tried out on a small computer. The official measurements on GitHub's machines are running now, their results come into the branch `results`. Nothing here has run on a real cloud.
+Measured on 29 December 2026 on GitHub's free machines (4 processor cores, 16 GB of memory), on which the cluster, the database, the monitoring and the made-up people run together. Nothing here has run on a real cloud. Every number has its run in the branch `results`.
+
+![Two parts of the dashboard during a release: the time for an answer stays the same while the requests move to the new version](docs/pictures/release.png)
+
+| What | Result |
+|---|---|
+| 14 releases while 71 people work, 4 of them with a change to the tables | 0 of 26,327 requests of the load test failed, 0 of 820,154 of real browsers |
+| From the change in Git until everybody has the version | 3 min 24 s in the middle, 4 min 02 s at most |
+| A version with errors, a slow one, one that does not start, one with a wrong table change | taken back after 122 s, 103 s, 206 s, 87 s |
+| Live system from nothing, with 250,000 jobs | 7 min 23 s in the middle of 12 times, 9 min 10 s at most |
+| Newest backup brought back and compared | 105 s, 1,680,048 rows, all equal |
+| Machine with the main database switched off | saving again after 50 s |
+| Table with all bookings deleted | everything back after 2 min 39 s |
+| 95 of 100 requests on a normal day | within 150 ms |
+| Ten times the people | 0% of the requests failed |
+| Forbidden things that parts of the system tried | 21 tried, 0 succeeded |
+
+The six failure drills with what was slow at first: [docs/reports](docs/reports).
 
 ## Run it
 
