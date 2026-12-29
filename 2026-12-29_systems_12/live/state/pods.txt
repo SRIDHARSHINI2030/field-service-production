@@ -1,0 +1,63 @@
+NAME                      STATUS   ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION             CONTAINER-RUNTIME
+node/live-control-plane   Ready    control-plane   8m23s   v1.37.0   172.18.0.2    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1020-azure (amd64)   containerd://2.3.4
+node/live-worker          Ready    <none>          8m7s    v1.37.0   172.18.0.3    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1020-azure (amd64)   containerd://2.3.4
+node/live-worker2         Ready    <none>          8m7s    v1.37.0   172.18.0.5    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1020-azure (amd64)   containerd://2.3.4
+node/live-worker3         Ready    <none>          8m7s    v1.37.0   172.18.0.4    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1020-azure (amd64)   containerd://2.3.4
+
+NAMESPACE            NAME                                                    READY   STATUS      RESTARTS   AGE     IP            NODE                 NOMINATED NODE   READINESS GATES
+argocd               pod/argocd-application-controller-0                     1/1     Running     0          7m39s   10.244.2.3    live-worker2         <none>           <none>
+argocd               pod/argocd-redis-54b875b68-fj2fj                        1/1     Running     0          7m40s   10.244.1.3    live-worker3         <none>           <none>
+argocd               pod/argocd-repo-server-857d6f94fd-9kwzc                 1/1     Running     0          7m40s   10.244.1.4    live-worker3         <none>           <none>
+argocd               pod/argocd-server-757cb6684d-h29kw                      1/1     Running     0          7m39s   10.244.2.2    live-worker2         <none>           <none>
+backup-store         pod/make-bucket-v6dhn                                   0/1     Completed   0          3m19s   10.244.1.14   live-worker3         <none>           <none>
+backup-store         pod/make-keys-xfwkb                                     0/1     Completed   0          3m51s   10.244.1.13   live-worker3         <none>           <none>
+backup-store         pod/store-0                                             1/1     Running     0          3m35s   10.244.0.9    live-control-plane   <none>           <none>
+cert-manager         pod/cert-manager-798996689-kx2dw                        1/1     Running     0          6m57s   10.244.3.4    live-worker          <none>           <none>
+cert-manager         pod/cert-manager-cainjector-7d97b8d879-pd4kh            1/1     Running     0          6m56s   10.244.1.8    live-worker3         <none>           <none>
+cert-manager         pod/cert-manager-webhook-7d46b4ff76-96tr6               1/1     Running     0          6m57s   10.244.3.5    live-worker          <none>           <none>
+dashboard            pod/grafana-58d967c48c-nzg4f                            1/1     Running     0          7m11s   10.244.3.2    live-worker          <none>           <none>
+database-operator    pod/barman-cloud-5699545794-szvsh                       1/1     Running     0          3m55s   10.244.1.12   live-worker3         <none>           <none>
+database-operator    pod/database-operator-cloudnative-pg-84dc5665d7-cpkhb   1/1     Running     0          6m55s   10.244.3.7    live-worker          <none>           <none>
+database-operator    pod/database-operator-cloudnative-pg-84dc5665d7-wwx99   1/1     Running     0          6m55s   10.244.2.5    live-worker2         <none>           <none>
+gateway              pod/envoy-gateway-6d6fc68b75-s5jvp                      1/1     Running     0          5m51s   10.244.2.9    live-worker2         <none>           <none>
+gateway              pod/envoy-gateway-6d6fc68b75-svvpj                      1/1     Running     0          5m51s   10.244.3.8    live-worker          <none>           <none>
+gateway              pod/envoy-website-gateway-6d460f88-795494d9bb-ljckm     2/2     Running     0          113s    10.244.1.17   live-worker3         <none>           <none>
+gateway              pod/envoy-website-gateway-6d460f88-795494d9bb-ncgjz     2/2     Running     0          113s    10.244.2.12   live-worker2         <none>           <none>
+kube-system          pod/coredns-559f6c778d-hgps7                            1/1     Running     0          8m12s   10.244.0.2    live-control-plane   <none>           <none>
+kube-system          pod/coredns-559f6c778d-qwwf6                            1/1     Running     0          8m12s   10.244.0.3    live-control-plane   <none>           <none>
+kube-system          pod/etcd-live-control-plane                             1/1     Running     0          8m21s   172.18.0.2    live-control-plane   <none>           <none>
+kube-system          pod/kindnet-4rfs5                                       1/1     Running     0          8m13s   172.18.0.2    live-control-plane   <none>           <none>
+kube-system          pod/kindnet-7khjs                                       1/1     Running     0          8m7s    172.18.0.4    live-worker3         <none>           <none>
+kube-system          pod/kindnet-g2jrl                                       1/1     Running     0          8m7s    172.18.0.3    live-worker          <none>           <none>
+kube-system          pod/kindnet-pt6nq                                       1/1     Running     0          8m7s    172.18.0.5    live-worker2         <none>           <none>
+kube-system          pod/kube-apiserver-live-control-plane                   1/1     Running     0          8m20s   172.18.0.2    live-control-plane   <none>           <none>
+kube-system          pod/kube-controller-manager-live-control-plane          1/1     Running     0          8m20s   172.18.0.2    live-control-plane   <none>           <none>
+kube-system          pod/kube-proxy-9svxv                                    1/1     Running     0          8m7s    172.18.0.4    live-worker3         <none>           <none>
+kube-system          pod/kube-proxy-g84vq                                    1/1     Running     0          8m7s    172.18.0.5    live-worker2         <none>           <none>
+kube-system          pod/kube-proxy-lsgp6                                    1/1     Running     0          8m7s    172.18.0.3    live-worker          <none>           <none>
+kube-system          pod/kube-proxy-pw2bk                                    1/1     Running     0          8m13s   172.18.0.2    live-control-plane   <none>           <none>
+kube-system          pod/kube-scheduler-live-control-plane                   1/1     Running     0          8m20s   172.18.0.2    live-control-plane   <none>           <none>
+kube-system          pod/metrics-server-cdffcff8c-bdqsd                      1/1     Running     0          7m10s   10.244.1.5    live-worker3         <none>           <none>
+local-path-storage   pod/local-path-provisioner-75f7fc7dc5-fjkc4             1/1     Running     0          8m12s   10.244.0.4    live-control-plane   <none>           <none>
+logs                 pod/collect-66c4ff68cb-27jrt                            1/1     Running     0          7m9s    10.244.1.6    live-worker3         <none>           <none>
+logs                 pod/store-0                                             1/1     Running     0          7m9s    10.244.3.6    live-worker          <none>           <none>
+monitoring           pod/alertmanager-monitoring-alertmanager-0              2/2     Running     0          6m      10.244.0.7    live-control-plane   <none>           <none>
+monitoring           pod/monitoring-kube-state-metrics-6689b7c79f-cgfc9      1/1     Running     0          6m9s    10.244.2.7    live-worker2         <none>           <none>
+monitoring           pod/monitoring-operator-cd5574fc7-rtd8l                 1/1     Running     0          6m9s    10.244.2.8    live-worker2         <none>           <none>
+monitoring           pod/monitoring-prometheus-node-exporter-2tm6t           1/1     Running     0          6m9s    172.18.0.4    live-worker3         <none>           <none>
+monitoring           pod/monitoring-prometheus-node-exporter-hdwtq           1/1     Running     0          6m9s    172.18.0.3    live-worker          <none>           <none>
+monitoring           pod/monitoring-prometheus-node-exporter-hpjlx           1/1     Running     0          6m9s    172.18.0.5    live-worker2         <none>           <none>
+monitoring           pod/monitoring-prometheus-node-exporter-jlb52           1/1     Running     0          6m9s    172.18.0.2    live-control-plane   <none>           <none>
+monitoring           pod/phone-8f7d99797-7rd5t                               1/1     Running     0          6m9s    10.244.0.5    live-control-plane   <none>           <none>
+monitoring           pod/prometheus-monitoring-prometheus-0                  2/2     Running     0          6m      10.244.0.6    live-control-plane   <none>           <none>
+rollouts             pod/rollouts-argo-rollouts-8466dbd444-2l94z             1/1     Running     0          6m58s   10.244.2.4    live-worker2         <none>           <none>
+rollouts             pod/rollouts-argo-rollouts-8466dbd444-4vrf8             1/1     Running     0          6m58s   10.244.1.7    live-worker3         <none>           <none>
+website              pod/can-it-start-29975620-chfcs                         0/1     Completed   0          31s     10.244.3.13   live-worker          <none>           <none>
+website              pod/change-tables-6xn52                                 0/1     Completed   0          2m1s    10.244.1.16   live-worker3         <none>           <none>
+website              pod/database-a-1                                        2/2     Running     0          2m58s   10.244.2.11   live-worker2         <none>           <none>
+website              pod/database-a-2                                        2/2     Running     0          2m33s   10.244.3.10   live-worker          <none>           <none>
+website              pod/made-up-work-a3fa0ff-t5gpx                          0/1     Completed   0          92s     10.244.1.19   live-worker3         <none>           <none>
+website              pod/make-secrets-bxmrc                                  0/1     Completed   0          3m11s   10.244.1.15   live-worker3         <none>           <none>
+website              pod/website-74fb55d98-6vmjn                             1/1     Running     0          102s    10.244.3.11   live-worker          <none>           <none>
+website              pod/website-74fb55d98-9gsrs                             1/1     Running     0          102s    10.244.2.13   live-worker2         <none>           <none>
+website              pod/website-74fb55d98-rbkj8                             1/1     Running     0          112s    10.244.1.18   live-worker3         <none>           <none>
