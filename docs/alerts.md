@@ -49,7 +49,7 @@ No database takes changes. Customers see the website's own message and cannot sa
 
 1. `kubectl -n website get clusters` and `kubectl -n website get pods -l cnpg.io/podRole=instance`
 2. If the main database is lost, the second copy takes over by itself within about a minute. Wait for that first.
-3. If both are gone: restore from the backup, see `docs/restore.md`.
+3. If both are gone: restore from the backup, see `docs/drill-deleted-table.md`, from step 6.
 
 ## CopyOfTheDatabaseMissing (today)
 
