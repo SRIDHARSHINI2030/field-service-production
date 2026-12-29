@@ -18,11 +18,13 @@ const WORDS = ["laurel", "maple", "oak", "cole", "hughes", "garza", "singh", "we
 const BRANCHES = ["louisville", "nashville", "lexington", "evansville", "bowlinggreen"];
 let end = Date.now() + Number(minutes) * 60_000;
 process.on("SIGTERM", () => { end = 0; });
-const sum = { rounds: 0, "rounds that went wrong": 0, requests: 0, "requests that failed": 0, "numbers written down": 0, "numbers lost": 0, "saved numbers missing at the end": 0, "had to click again": 0, "pages by version": {}, "what went wrong": {} };
+const sum = { rounds: 0, "rounds that went wrong": 0, requests: 0, "requests that failed": 0, "numbers written down": 0, "numbers lost": 0, "saved numbers missing at the end": 0, "saved although the answer was an error": 0, "had to click again": 0, "pages by version": {}, "what went wrong": {} };
 const wrong = (what) => { sum["what went wrong"][what] = (sum["what went wrong"][what] ?? 0) + 1; };
 const short = (url) => new URL(url).pathname.replace(/\d+/g, "N").replace(/\/_next\/static\/.*(\.\w+)$/, "/_next/static/*$1");
 
+// The last number of each customer that the website has confirmed, and the numbers after it that it has not confirmed.
 const saved = new Map();
+const unsure = new Map();
 
 const browser = await chromium.launch({ handleSIGTERM: false, ...(process.env.CHROME_PATH && { executablePath: process.env.CHROME_PATH }) });
 
@@ -61,10 +63,13 @@ async function visit(visitor, round, signedIn) {
       }
       const number = `502 555 ${String(1000 + ((round * VISITORS + visitor) % 9000))}`;
       await phone.fill(number);
+      const customer = new URL(page.url()).pathname;
+      unsure.set(customer, [...(unsure.get(customer) ?? []), number]);
       await page.getByRole("button", { name: "Save" }).click();
       await page.getByRole("button", { name: "Change" }).waitFor();
       sum["numbers written down"]++;
-      saved.set(new URL(page.url()).pathname, { number, signedIn });
+      saved.set(customer, { number, signedIn });
+      unsure.delete(customer);
       // A page that is older than its server opens itself anew, and then it is quicker than this.
       await page.reload().catch(() => page.waitForLoadState());
       if (!(await page.locator("main").innerText()).includes(number)) { sum["numbers lost"]++; note("a number was lost"); }
@@ -96,11 +101,16 @@ async function person(visitor) {
 }
 
 await Promise.all(Array.from({ length: VISITORS }, (_, visitor) => person(visitor)));
-// Everything that was saved has to be there at the end too, whatever happened to the database in the meantime.
+// Everything that was saved has to be there at the end too, whatever happened to the database in the meantime. When a
+// later change got an error or no answer, it may have been saved all the same. Then the later number is right.
 for (const [path, { number, signedIn }] of saved) {
   const context = await browser.newContext({ baseURL: address, storageState: signedIn });
-  const text = await context.request.get(path).then((answer) => answer.text()).catch(() => "");
-  if (!text.includes(number)) sum["saved numbers missing at the end"]++;
+  const text = await context.request.get(path).then((answer) => answer.text()).catch((error) => error.message);
+  if (!text.includes(number)) {
+    const later = (unsure.get(path) ?? []).find((other) => text.includes(other));
+    sum[later ? "saved although the answer was an error" : "saved numbers missing at the end"]++;
+    console.error(`${path}: ${number} was confirmed, ${later ? `the unconfirmed ${later}` : (text.match(/502 555 \d{4}/)?.[0] ?? text.slice(0, 80))} is there`);
+  }
   await context.close();
 }
 sum["customers looked at again at the end"] = saved.size;
