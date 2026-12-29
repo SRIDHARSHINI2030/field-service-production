@@ -27,10 +27,10 @@ on:
 permissions:
   contents: read
 
-# With this a step fails when any command in a chain fails, not only the last one.
+# A step fails when any command in a chain fails, not only the last one, and its log is kept with the results.
 defaults:
   run:
-    shell: bash
+    shell: bash measure/noted.sh {0}
 
 concurrency: release
 
@@ -88,6 +88,11 @@ jobs:
             docker build -q -t "$image" --build-arg "GOOD=$STORE/field-service-website:$before" --build-arg "KIND=$kind" measure/bad
             docker push -q "$image"
           done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: images
+          path: results
 
   side-by-side:
     needs: images
@@ -220,8 +225,8 @@ jobs:
           git push -q origin main
 
   keep:
-    needs: [side-by-side, live]
-    if: always() && needs.side-by-side.result != 'skipped'
+    needs: [images, side-by-side, live]
+    if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -229,7 +234,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: |
-          for part in side-by-side live; do
+          for part in images side-by-side live; do
             gh run download "$GITHUB_RUN_ID" -n "$part" -D "results/$part" || true
           done
           measure/keep.sh results

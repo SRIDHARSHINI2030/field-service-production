@@ -17,10 +17,10 @@ on:
 permissions:
   contents: read
 
-# With this a step fails when any command in a chain fails, not only the last one.
+# A step fails when any command in a chain fails, not only the last one, and its log is kept with the results.
 defaults:
   run:
-    shell: bash
+    shell: bash measure/noted.sh {0}
 
 jobs:
   restore:

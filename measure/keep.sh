@@ -11,6 +11,8 @@ if ! git clone -q --depth 1 --branch results "$address" "$work" 2>/dev/null; the
 fi
 mkdir -p "$work/$name"
 cp -R "$folder"/. "$work/$name/"
+# The key of this run ends with the run, but it has no business in a file that everybody can read.
+grep -rlF "$GITHUB_TOKEN" "$work/$name" | while read -r file; do sed -i "s|$GITHUB_TOKEN|***|g" "$file"; done || true
 cd "$work"
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
