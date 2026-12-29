@@ -1,0 +1,370 @@
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:44.248433       1 main.go:413] probe TCP address live-control-plane:6443
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:44.251886       1 main.go:114] connected to apiserver: https://live-control-plane:6443
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:44.252174       1 main.go:144] hostIP = 172.18.0.3
+[pod/kindnet-f5gzl/kindnet-cni] podIP = 172.18.0.3
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:44.252372       1 main.go:153] setting mtu 1500 for CNI 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:44.252449       1 main.go:183] kindnetd IP family: "ipv4"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:44.252542       1 main.go:187] noMask IPv4 subnets: [10.244.0.0/16]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:44.273816       1 controller.go:173] "Starting controller" name="kube-network-policies"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:44.273831       1 controller.go:178] "Waiting for the policy engine to become ready..."
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:44.775199       1 controller.go:185] "Policy engine is ready."
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:44.775218       1 metrics.go:72] Registering metrics
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:44.775283       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:44.778530       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="3.222988ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:54.273602       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:54.273669       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:54.273833       1 routes.go:62] Adding route {Ifindex: 0 Dst: 10.244.0.0/24 Src: <nil> Gw: 172.18.0.4 Flags: [] Table: 0 Realm: 0} 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:54.273896       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:54.273902       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:54.274517       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:54.274535       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:54.274608       1 routes.go:62] Adding route {Ifindex: 0 Dst: 10.244.3.0/24 Src: <nil> Gw: 172.18.0.2 Flags: [] Table: 0 Realm: 0} 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:54.274649       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:54.274653       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:10:54.274683       1 routes.go:62] Adding route {Ifindex: 0 Dst: 10.244.2.0/24 Src: <nil> Gw: 172.18.0.5 Flags: [] Table: 0 Realm: 0} 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:02.640895       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:02.647422       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="6.46297ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:03.648855       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:03.652550       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="3.551322ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:04.273528       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:04.273626       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:04.273804       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:04.273823       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:04.273839       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:04.273846       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:04.273920       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:04.273935       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:04.653075       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:04.657580       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="4.467263ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:07.889931       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:07.891624       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="1.656071ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:12.022232       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:12.028562       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="6.109211ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:13.029310       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:13.034532       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="5.178632ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:14.273730       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:14.273756       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:14.273957       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:14.273963       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:14.273973       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:14.273976       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:14.274025       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:14.274028       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:23.021001       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:23.026589       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="5.55352ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:24.027591       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:24.032572       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="4.947321ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:24.274244       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:24.274285       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:24.274498       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:24.274504       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:24.274542       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:24.274546       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:24.274569       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:24.274573       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:34.274027       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:34.274164       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:34.274515       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:34.274555       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:34.274693       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:34.274739       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:34.274832       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:34.274876       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:44.275586       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:44.275633       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:44.275786       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:44.275790       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:44.275802       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:44.275806       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:44.275839       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:44.275842       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:54.274670       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:54.274712       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:54.283789       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:54.283917       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:54.283967       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:54.284006       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:54.285592       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:11:54.285605       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:04.273885       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:04.273951       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:04.274242       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:04.274297       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:04.274382       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:04.274413       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:04.274471       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:04.274565       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:14.273738       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:14.273820       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:14.274139       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:14.274186       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:14.274200       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:14.274206       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:14.274292       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:14.274296       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:24.276097       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:24.276169       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:24.278942       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:24.279973       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:24.280035       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:24.280044       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:24.280146       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:24.280151       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:27.989030       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:27.991609       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="2.536213ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:34.274198       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:34.274239       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:34.274252       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:34.274255       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:34.274434       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:34.274438       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:34.274508       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:34.274511       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:44.273761       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:44.273797       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:44.273932       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:44.273937       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:44.273950       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:44.273953       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:44.273991       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:44.273994       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:54.273607       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:54.273646       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:54.273785       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:54.273789       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:54.273825       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:54.273830       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:54.273843       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:12:54.273846       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:04.273961       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:04.274013       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:04.275627       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:04.275647       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:04.275662       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:04.275666       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:04.278122       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:04.278142       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:14.273769       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:14.273813       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:14.275600       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:14.275675       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:14.277644       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:14.277749       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:14.279550       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:14.279581       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:24.274548       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:24.274585       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:24.274948       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:24.274980       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:24.274995       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:24.274999       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:24.275086       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:24.275090       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:34.273527       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:34.273555       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:34.273694       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:34.273699       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:34.273734       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:34.273738       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:34.273761       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:34.273764       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:44.274159       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:44.274201       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:44.274369       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:44.274376       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:44.274389       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:44.274393       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:44.274430       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:44.274433       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:54.276522       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:54.276549       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:54.276705       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:54.276716       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:54.276727       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:54.276730       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:54.276766       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:13:54.276769       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:04.273541       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:04.273580       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:04.273745       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:04.273754       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:04.273767       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:04.273770       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:04.273815       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:04.273818       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:14.273596       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:14.274096       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:14.274136       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:14.274150       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:14.274328       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:14.274358       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:14.274415       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:14.274445       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:24.274059       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:24.274089       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:24.274288       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:24.274295       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:24.274308       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:24.274310       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:24.274346       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:24.274351       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:34.273998       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:34.274035       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:34.274186       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:34.274197       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:34.274210       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:34.274212       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:34.274255       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:34.274260       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:36.866204       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:36.868623       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="2.351711ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:37.869263       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:37.871782       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="2.470362ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:40.250954       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:40.255573       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="4.573422ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:41.256205       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:41.260806       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="4.559287ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:42.261360       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:42.263585       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="2.18894ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:44.274316       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:44.274404       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:44.274654       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:44.274662       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:44.274674       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:44.274678       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:44.274743       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:44.274745       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:44.618354       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:44.624555       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="4.539332ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:45.626627       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:45.629650       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="2.987209ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:46.630086       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:46.633580       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="3.449384ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:47.633923       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:47.635981       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="2.025361ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:48.636531       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:48.640553       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="3.981034ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:54.274298       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:54.274326       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:54.274526       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:54.274535       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:54.274586       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:54.274590       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:54.274623       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:54.274629       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:57.595817       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:57.607596       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="11.73728ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:58.607862       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:58.612552       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="4.654255ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:59.612700       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:14:59.616568       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="3.835541ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:00.617217       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:00.619565       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="2.315145ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:02.102049       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:02.110568       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="8.478709ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:03.662844       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:03.666670       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="3.695351ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:04.273351       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:04.273381       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:04.273653       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:04.273664       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:04.273726       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:04.273733       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:04.273761       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:04.273764       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:04.667060       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:04.671571       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="4.465275ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:05.671882       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:05.674575       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="2.646856ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:07.943589       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:07.946564       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="2.931918ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:08.947586       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:08.953581       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="5.954309ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:14.273603       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:14.273627       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:14.273789       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:14.273797       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:14.273809       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:14.273813       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:14.273865       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:14.273871       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:24.273373       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:24.273406       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:24.273621       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:24.273631       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:24.273790       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:24.273801       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:24.273944       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:24.273955       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:34.274005       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:34.274045       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:34.275692       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:34.275790       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:34.275829       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:34.275861       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:34.276134       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:34.276151       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:44.275528       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:44.275567       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:44.275597       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:44.275614       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:44.275735       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:44.275755       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:44.275871       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:44.275875       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:45.104337       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:45.108966       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="4.19031ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:46.109266       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:46.124702       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="14.187234ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:47.125271       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:47.127594       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="2.281672ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:48.128452       1 controller.go:462] "Syncing nftables rules" logger="nftables-sync"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:48.132592       1 controller.go:465] "Syncing nftables rules" logger="nftables-sync" elapsed="4.067734ms"
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:54.273703       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:54.273747       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:54.273944       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:54.273951       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:54.273963       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:54.273965       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:54.274005       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:15:54.274016       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:04.273566       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:04.273599       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:04.274818       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:04.274834       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:04.274848       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:04.274852       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:04.274910       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:04.274916       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:14.273531       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:14.273563       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:14.273699       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:14.273703       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:14.273716       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:14.273719       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:14.273766       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:14.273769       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:24.274130       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:24.274169       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:24.274592       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:24.276970       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:24.277280       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:24.277410       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:24.278281       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:24.279544       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:34.274107       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:34.274216       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:34.274609       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:34.274676       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:34.274699       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:34.274711       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:34.274855       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:34.274879       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:44.274316       1 main.go:320] Handling node with IPs: map[172.18.0.4:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:44.274351       1 main.go:347] Node live-control-plane has CIDR [10.244.0.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:44.274558       1 main.go:320] Handling node with IPs: map[172.18.0.3:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:44.274566       1 main.go:324] handling current node
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:44.274578       1 main.go:320] Handling node with IPs: map[172.18.0.2:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:44.274581       1 main.go:347] Node live-worker2 has CIDR [10.244.3.0/24] 
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:44.274656       1 main.go:320] Handling node with IPs: map[172.18.0.5:{}]
+[pod/kindnet-f5gzl/kindnet-cni] I1229 07:16:44.274662       1 main.go:347] Node live-worker3 has CIDR [10.244.2.0/24] 

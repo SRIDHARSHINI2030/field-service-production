@@ -1,0 +1,170 @@
+[pod/store-0/store] I1229 07:14:25.963481 hugepage_linux.go:103 transparent huge pages: enabled=madvise defrag=madvise khugepaged.max_ptes_none=511 go_heap_thp=false; see https://go.dev/doc/gc-guide#Linux_transparent_huge_pages
+[pod/store-0/store] I1229 07:14:25.963658 weed.go:150 Go memory limit: 691 MiB; set GOMEMLIMIT, or AUTOMEMLIMIT to a ratio or off, to change it
+[pod/store-0/store] I1229 07:14:25.964263 s3.go:202 message queue broker beside the S3 gateway is off: grpc.msg_broker TLS is not configured; -mq.broker=true runs it without TLS
+[pod/store-0/store] I1229 07:14:25.964284 master.go:514 current: 127.0.0.1:9333 peers:
+[pod/store-0/store] I1229 07:14:25.964307 file_util.go:29 Folder /data Permission: -rwxrwxrwx
+[pod/store-0/store] I1229 07:14:25.964526 master.go:514 current: 127.0.0.1:9333 peers:
+[pod/store-0/store] I1229 07:14:25.964678 master_server.go:243 Volume Size Limit is 128 MB
+[pod/store-0/store] I1229 07:14:25.964716 collector.go:84 Reporting anonymous cluster statistics to https://telemetry.seaweedfs.com/api/collect every 24h0m0s once 10 GiB are stored, use -telemetry=false to opt out
+[pod/store-0/store] I1229 07:14:25.964880 file_util.go:29 Folder /data Permission: -rwxrwxrwx
+[pod/store-0/store] I1229 07:14:25.964985 master.go:238 Start Seaweed Master 30GB 4.59 60e76eee9 at 0.0.0.0:9333
+[pod/store-0/store] I1229 07:14:25.965203 raft_server.go:181 Starting RaftServer with 127.0.0.1:9333
+[pod/store-0/store] I1229 07:14:25.965891 volume_grpc_client_to_master.go:264 checkWithMaster 127.0.0.1:9333: get master 127.0.0.1:9333 configuration: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:19333: connect: connection refused"
+[pod/store-0/store] I1229 07:14:25.966289 raft_server.go:268 current cluster leader: 
+[pod/store-0/store] I1229 07:14:25.966305 master_server.go:414 [127.0.0.1:9333.19333]  - is the leader.
+[pod/store-0/store] I1229 07:14:25.966467 master.go:320 Start Seaweed Master 30GB 4.59 60e76eee9 grpc server at 0.0.0.0:19333
+[pod/store-0/store] I1229 07:14:25.966641 grpc_client_server.go:174 gRPC also listening on Unix socket /tmp/seaweedfs-master-grpc-19333.sock
+[pod/store-0/store] I1229 07:14:25.966692 master.go:341 bootstrap check in 1.636834167s (peer index 0 of 1)
+[pod/store-0/store] I1229 07:14:25.967779 masterclient.go:678 .master masterClient failed to receive from 127.0.0.1:9333: rpc error: code = Unknown desc = raft.Server: Not current leader
+[pod/store-0/store] I1229 07:14:26.965440 filer.go:500 Initialized credential manager: filer_etc
+[pod/store-0/store] W1229 07:14:26.966135 filer_server.go:321 skipping default store dir in /data/filerldb2
+[pod/store-0/store] I1229 07:14:26.966507 filer_server.go:327 max_file_name_length 255
+[pod/store-0/store] I1229 07:14:26.968565 masterclient.go:1088 .master masterClient reconnection attempt #1
+[pod/store-0/store] I1229 07:14:26.970788 masterclient.go:678 .master masterClient failed to receive from 127.0.0.1:9333: rpc error: code = Unknown desc = raft.Server: Not current leader
+[pod/store-0/store] I1229 07:14:26.970858 filer.go:207 system metadata logs will be stored in collection "_meta"
+[pod/store-0/store] I1229 07:14:26.971592 leveldb2_store.go:94 filer store leveldb2 dir: /data/filerldb2
+[pod/store-0/store] I1229 07:14:26.971684 file_util.go:29 Folder /data/filerldb2 Permission: -rwxr-xr-x
+[pod/store-0/store] I1229 07:14:26.987278 filer.go:521 create filer.store.id to 2096038965
+[pod/store-0/store] I1229 07:14:26.987347 configuration.go:29 configured filer store to leveldb2
+[pod/store-0/store] I1229 07:14:26.987514 filer_server_tus_session.go:637 TUS session cleanup started with interval 1h0m0s
+[pod/store-0/store] I1229 07:14:26.988045 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 07:14:26.988136 filer_server.go:446 127.0.0.1:8888 bootstrap from peers []
+[pod/store-0/store] I1229 07:14:26.988182 filer.go:355 127.0.0.1:8888 aggregate from peers []
+[pod/store-0/store] I1229 07:14:26.988430 filer_notification_webhooks.go:106 apply 0 webhook targets from /etc/seaweedfs/notification_webhooks.json
+[pod/store-0/store] I1229 07:14:26.988550 filer.go:586 Start Seaweed Filer 30GB 4.59 60e76eee9 at 127.0.0.1:8888
+[pod/store-0/store] I1229 07:14:26.988501 meta_aggregator.go:708 loopSubscribeToOneFiler read 127.0.0.1:8888 start from 2026-12-29 07:13:26.988128982 +0000 UTC 1798528406988128982
+[pod/store-0/store] W1229 07:14:26.988764 filer.go:623 IAM gRPC service on filer is UNAUTHENTICATED: anyone who can reach this port can create users and policies, and its OIDC provider and role RPCs are refused; set jwt.filer_signing.key in security.toml to require an admin Bearer token
+[pod/store-0/store] I1229 07:14:26.989096 grpc_client_server.go:174 gRPC also listening on Unix socket /tmp/seaweedfs-filer-grpc-18888.sock
+[pod/store-0/store] I1229 07:14:26.989556 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 07:14:26.990059 meta_aggregator.go:911 subscribing remote 127.0.0.1:8888 meta change: 2026-12-29 07:13:26.988128982 +0000 UTC, clientId:1123775208
+[pod/store-0/store] I1229 07:14:26.990728 filer_grpc_server_sub_meta.go:1894 + local listener filer:127.0.0.1:8888.18888@@ clientId -1123775208 clientEpoch 1
+[pod/store-0/store] I1229 07:14:26.990783 filer_grpc_server_sub_meta.go:1285  + filer:127.0.0.1:8888.18888@@ local subscribe / from {Time:2026-12-29 07:13:26.988128982 +0000 UTC Offset:-7 IsOffsetBased:false} clientId:-1123775208
+[pod/store-0/store] I1229 07:14:27.603816 masterclient.go:1121 No existing leader found!
+[pod/store-0/store] I1229 07:14:27.603836 raft_server.go:348 Initializing new cluster
+[pod/store-0/store] I1229 07:14:27.603871 master_server.go:378 leader change event:  => 127.0.0.1:9333.19333
+[pod/store-0/store] I1229 07:14:27.603888 master_server.go:381 [127.0.0.1:9333.19333] 127.0.0.1:9333.19333 becomes leader.
+[pod/store-0/store] I1229 07:14:27.605526 cluster_commands.go:61 TopologyId generated and applied on leader: cd40adf2-c54f-4894-8a5d-371d9df43ef0
+[pod/store-0/store] I1229 07:14:27.606198 raft_common.go:69 TopologyId generated: cd40adf2-c54f-4894-8a5d-371d9df43ef0
+[pod/store-0/store] I1229 07:14:27.606257 topology.go:2120 cluster StartedAt: 2026-12-29T07:14:27Z
+[pod/store-0/store] I1229 07:14:27.607543 master_server.go:488 snapshot taken to persist TopologyId cd40adf2-c54f-4894-8a5d-371d9df43ef0
+[pod/store-0/store] I1229 07:14:27.758099 volume_grpc_client_to_master.go:273 Volume server start with seed master nodes: [127.0.0.1:9333]
+[pod/store-0/store] I1229 07:14:27.758456 grpc_client_server.go:174 gRPC also listening on Unix socket /tmp/seaweedfs-volume-grpc-18080.sock
+[pod/store-0/store] I1229 07:14:27.758476 volume.go:711 Start Seaweed volume server 30GB 4.59 60e76eee9 at 0.0.0.0:8080
+[pod/store-0/store] I1229 07:14:27.758574 volume_grpc_client_to_master.go:469 Heartbeat to: 127.0.0.1:9333
+[pod/store-0/store] I1229 07:14:27.758876 node.go:567 topo adds child DefaultDataCenter
+[pod/store-0/store] I1229 07:14:27.758898 node.go:567 topo:DefaultDataCenter adds child DefaultRack
+[pod/store-0/store] I1229 07:14:27.758909 node.go:567 topo:DefaultDataCenter:DefaultRack adds child 127.0.0.1:8080
+[pod/store-0/store] I1229 07:14:27.758919 node.go:567 topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080 adds child 
+[pod/store-0/store] I1229 07:14:27.758938 master_grpc_server.go:85 found new uuid:127.0.0.1:8080 [57bccd19-ef21-4c66-908e-1e9e8dd128eb]
+[pod/store-0/store] I1229 07:14:27.758946 master_grpc_server.go:464 added volume server 1: 127.0.0.1:8080 (id=127.0.0.1:8080, ip=127.0.0.1:8080) [57bccd19-ef21-4c66-908e-1e9e8dd128eb]
+[pod/store-0/store] I1229 07:14:27.966359 s3.go:408 S3 read filer buckets dir: /buckets
+[pod/store-0/store] I1229 07:14:27.966373 s3.go:409 S3 read filer maxMB: 4
+[pod/store-0/store] I1229 07:14:27.966378 s3.go:411 S3 read master addresses for discovery: [127.0.0.1:9333]
+[pod/store-0/store] I1229 07:14:27.966386 s3.go:419 connected to filers [127.0.0.1:8888]
+[pod/store-0/store] I1229 07:14:27.966397 s3.go:443 Starting S3 API Server with standard IAM
+[pod/store-0/store] I1229 07:14:27.968333 filer_client.go:216 FilerClient: started filer discovery for group '' (refresh interval: 5m0s)
+[pod/store-0/store] W1229 07:14:27.968428 key_manager.go:578 SSE-S3 KeyManager: neither s3.sse.kek.passphrase nor WEED_S3_SSE_KEK_PASSPHRASE is set; the KEK will be stored on the filer in plaintext. Set one to enable encrypted-at-rest KEK storage.
+[pod/store-0/store] I1229 07:14:27.968672 key_manager.go:300 SSE-S3 KeyManager: No KEK configured. SSE-S3 encryption is disabled. Set s3.sse.kek or s3.sse.key in security.toml to enable it.
+[pod/store-0/store] I1229 07:14:27.968972 master_grpc_server.go:1047 + client .s3@127.0.0.1:18333
+[pod/store-0/store] I1229 07:14:27.969251 masterclient.go:741 + s3@127.0.0.1:18333 noticed .s3 127.0.0.1:18333
+[pod/store-0/store] I1229 07:14:27.970000 s3api_server.go:1562 Using the STS signing key stored on the filer at /etc/iam/sts_signing_key
+[pod/store-0/store] I1229 07:14:27.971484 masterclient.go:1088 .master masterClient reconnection attempt #2
+[pod/store-0/store] I1229 07:14:27.971939 master_grpc_server.go:1047 + client .master@127.0.0.1:9333.19333
+[pod/store-0/store] I1229 07:14:27.972046 masterclient.go:741 + s3@127.0.0.1:18333 noticed .master 127.0.0.1:9333.19333
+[pod/store-0/store] I1229 07:14:27.972064 masterclient.go:741 + master@127.0.0.1:9333 noticed .master 127.0.0.1:9333.19333
+[pod/store-0/store] I1229 07:14:27.973125 filer_grpc_server_sub_meta.go:1894 + local listener s3@@ clientId 656528524 clientEpoch 2
+[pod/store-0/store] I1229 07:14:27.973140 filer_grpc_server_sub_meta.go:1285  + s3@@ local subscribe /etc/ from {Time:2026-12-29 07:14:27.966476374 +0000 UTC Offset:-7 IsOffsetBased:false} clientId:656528524
+[pod/store-0/store] I1229 07:14:27.973567 s3api_bucket_owner_index.go:277 bucket owner index ready
+[pod/store-0/store] I1229 07:14:27.973917 s3.go:926 Start Iceberg REST Catalog Server at http://0.0.0.0:8181
+[pod/store-0/store] I1229 07:14:27.974653 s3.go:1001 Start Lance Namespace Server at http://0.0.0.0:9101
+[pod/store-0/store] I1229 07:14:27.975066 grpc_client_server.go:174 gRPC also listening on Unix socket /tmp/seaweedfs-s3-grpc-18333.sock
+[pod/store-0/store] I1229 07:14:27.975105 s3.go:644 Start Seaweed S3 API Server 30GB 4.59 60e76eee9 at http port 8333
+[pod/store-0/store] I1229 07:14:27.990134 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 07:14:28.093829 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 07:14:28.991272 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 07:14:29.992195 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 07:14:30.993256 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 07:14:30.993500 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 07:14:30.993677 filer_server.go:693 127.0.0.1:8888 embedded master minted a fresh topology id; shortening the empty-scan confirm
+[pod/store-0/store] I1229 07:14:31.994615 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 07:14:32.995337 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 07:14:33.996057 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 07:14:34.996659 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 07:14:34.996851 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 07:14:34.996927 master_grpc_server.go:1047 + client .filer@127.0.0.1:8888.18888
+[pod/store-0/store] I1229 07:14:34.997093 masterclient.go:741 + s3@127.0.0.1:18333 noticed .filer 127.0.0.1:8888.18888
+[pod/store-0/store] I1229 07:14:34.997135 masterclient.go:741 + master@127.0.0.1:9333 noticed .filer 127.0.0.1:8888.18888
+[pod/store-0/store] I1229 07:14:34.997164 masterclient.go:741 + filer@127.0.0.1:8888 noticed .filer 127.0.0.1:8888.18888
+[pod/store-0/store] I1229 07:14:34.997177 masterclient.go:741 + filer@127.0.0.1:8888 noticed .filer 127.0.0.1:8888.18888
+[pod/store-0/store] I1229 07:14:35.997586 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798528475997551334: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 07:14:35.998050 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798528475997551334: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 07:14:35.998202 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798528475997551334: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 07:14:35.998536 filer.go:377 LockRing: applying master ring update v1798528475997551334: [127.0.0.1:8888]
+[pod/store-0/store] I1229 07:15:05.997691 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798528505997656767: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 07:15:05.997917 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798528505997656767: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 07:15:05.997934 filer.go:377 LockRing: applying master ring update v1798528505997656767: [127.0.0.1:8888]
+[pod/store-0/store] I1229 07:15:05.997962 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798528505997656767: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 07:15:06.818021 master_grpc_server_volume.go:225 volume grow &{Option:{"collection":"backups","replication":{},"ttl":{"Count":0,"Unit":0},"version":3} Count:0 Force:false Reason:grpc assign}
+[pod/store-0/store] I1229 07:15:06.822392 store.go:492 In dir /data (disk ID 0) adds volume:1 collection:backups replicaPlacement:000 ttl:
+[pod/store-0/store] I1229 07:15:06.824150 store.go:497 add volume 1 on disk ID 0
+[pod/store-0/store] I1229 07:15:06.824299 volume_grpc_client_to_master.go:721 volume server 127.0.0.1:8080 adds volume 1
+[pod/store-0/store] I1229 07:15:06.824766 volume_growth.go:502 Created Volume 1 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 07:15:06.826391 volume_growth.go:515 Registered Volume 1 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 07:15:06.828234 store.go:492 In dir /data (disk ID 0) adds volume:2 collection:backups replicaPlacement:000 ttl:
+[pod/store-0/store] I1229 07:15:06.828918 store.go:497 add volume 2 on disk ID 0
+[pod/store-0/store] I1229 07:15:06.828970 volume_grpc_client_to_master.go:721 volume server 127.0.0.1:8080 adds volume 2
+[pod/store-0/store] I1229 07:15:06.830179 volume_growth.go:502 Created Volume 2 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 07:15:06.830322 volume_growth.go:515 Registered Volume 2 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 07:15:06.832453 store.go:492 In dir /data (disk ID 0) adds volume:3 collection:backups replicaPlacement:000 ttl:
+[pod/store-0/store] I1229 07:15:06.833089 store.go:497 add volume 3 on disk ID 0
+[pod/store-0/store] I1229 07:15:06.833185 volume_grpc_client_to_master.go:721 volume server 127.0.0.1:8080 adds volume 3
+[pod/store-0/store] I1229 07:15:06.833226 volume_growth.go:502 Created Volume 3 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 07:15:06.833257 volume_growth.go:515 Registered Volume 3 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 07:15:06.835208 store.go:492 In dir /data (disk ID 0) adds volume:4 collection:backups replicaPlacement:000 ttl:
+[pod/store-0/store] I1229 07:15:06.836237 store.go:497 add volume 4 on disk ID 0
+[pod/store-0/store] I1229 07:15:06.836325 volume_growth.go:502 Created Volume 4 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 07:15:06.836528 volume_growth.go:515 Registered Volume 4 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 07:15:06.836352 volume_grpc_client_to_master.go:721 volume server 127.0.0.1:8080 adds volume 4
+[pod/store-0/store] I1229 07:15:06.838368 store.go:492 In dir /data (disk ID 0) adds volume:5 collection:backups replicaPlacement:000 ttl:
+[pod/store-0/store] I1229 07:15:06.839553 store.go:497 add volume 5 on disk ID 0
+[pod/store-0/store] I1229 07:15:06.839612 volume_grpc_client_to_master.go:721 volume server 127.0.0.1:8080 adds volume 5
+[pod/store-0/store] I1229 07:15:06.839679 volume_growth.go:502 Created Volume 5 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 07:15:06.839698 volume_growth.go:515 Registered Volume 5 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 07:15:06.841730 store.go:492 In dir /data (disk ID 0) adds volume:6 collection:backups replicaPlacement:000 ttl:
+[pod/store-0/store] I1229 07:15:06.842329 store.go:497 add volume 6 on disk ID 0
+[pod/store-0/store] I1229 07:15:06.842433 volume_grpc_client_to_master.go:721 volume server 127.0.0.1:8080 adds volume 6
+[pod/store-0/store] I1229 07:15:06.842869 volume_growth.go:502 Created Volume 6 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 07:15:06.842901 volume_growth.go:515 Registered Volume 6 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 07:15:06.844516 store.go:492 In dir /data (disk ID 0) adds volume:7 collection:backups replicaPlacement:000 ttl:
+[pod/store-0/store] I1229 07:15:06.845267 store.go:497 add volume 7 on disk ID 0
+[pod/store-0/store] I1229 07:15:06.845496 volume_grpc_client_to_master.go:721 volume server 127.0.0.1:8080 adds volume 7
+[pod/store-0/store] I1229 07:15:06.845624 volume_growth.go:502 Created Volume 7 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 07:15:06.845687 volume_growth.go:515 Registered Volume 7 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 07:15:07.975590 lock_client.go:341 Lock owner changed from  to 127.0.0.1:8888.18888-s3-metrics
+[pod/store-0/store] I1229 07:15:26.974297 master_grpc_server_volume.go:225 volume grow &{Option:{"collection":"_meta","replication":{},"ttl":{"Count":0,"Unit":0},"version":3} Count:2 Force:false Reason:grpc assign}
+[pod/store-0/store] I1229 07:15:26.976794 store.go:492 In dir /data (disk ID 0) adds volume:8 collection:_meta replicaPlacement:000 ttl:
+[pod/store-0/store] I1229 07:15:26.977588 store.go:497 add volume 8 on disk ID 0
+[pod/store-0/store] I1229 07:15:26.977655 volume_grpc_client_to_master.go:721 volume server 127.0.0.1:8080 adds volume 8
+[pod/store-0/store] I1229 07:15:26.977946 volume_growth.go:502 Created Volume 8 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 07:15:26.978481 volume_growth.go:515 Registered Volume 8 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 07:15:26.981183 store.go:492 In dir /data (disk ID 0) adds volume:9 collection:_meta replicaPlacement:000 ttl:
+[pod/store-0/store] I1229 07:15:26.982551 store.go:497 add volume 9 on disk ID 0
+[pod/store-0/store] I1229 07:15:26.982621 volume_grpc_client_to_master.go:721 volume server 127.0.0.1:8080 adds volume 9
+[pod/store-0/store] I1229 07:15:26.982733 volume_growth.go:502 Created Volume 9 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 07:15:26.982754 volume_growth.go:515 Registered Volume 9 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 07:15:35.998634 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798528535998599280: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 07:15:35.998910 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798528535998599280: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 07:15:35.998967 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798528535998599280: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 07:15:35.999413 filer.go:377 LockRing: applying master ring update v1798528535998599280: [127.0.0.1:8888]
+[pod/store-0/store] I1229 07:16:05.999410 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798528565999376362: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 07:16:05.999600 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798528565999376362: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 07:16:05.999616 filer.go:377 LockRing: applying master ring update v1798528565999376362: [127.0.0.1:8888]
+[pod/store-0/store] I1229 07:16:05.999600 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798528565999376362: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 07:16:35.999452 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798528595999424926: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 07:16:35.999930 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798528595999424926: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 07:16:35.999936 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798528595999424926: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 07:16:35.999969 filer.go:377 LockRing: applying master ring update v1798528595999424926: [127.0.0.1:8888]
+[pod/store-0/store] I1229 07:17:06.000102 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798528626000080409: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 07:17:06.000327 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798528626000080409: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 07:17:06.000345 filer.go:377 LockRing: applying master ring update v1798528626000080409: [127.0.0.1:8888]
+[pod/store-0/store] I1229 07:17:06.000327 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798528626000080409: [127.0.0.1:8888.18888]
