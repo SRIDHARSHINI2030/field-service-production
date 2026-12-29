@@ -16,6 +16,19 @@ What it makes, for each system in a group of its own that can be deleted as a wh
 
 `parts/`, `website/` and `apps/` stay the same, with three differences: the folders `database-operator`, `backup` and `backup-store` are not needed, the gateway gets a public address with a certificate, and the restore is done with Azure's own command, which also makes a new server beside the old one.
 
+## Making it and deleting it
+
+```
+terraform -chdir=azure apply -var-file=...    makes one system
+azure/left_running.sh                         is anything of this project still on Azure?
+azure/delete.sh                               shows what would be deleted
+azure/delete.sh yes                           deletes all of it for good, also what Terraform has forgotten
+```
+
+The workflow "Azure in the evening" asks the same question every day and fails if anything is left. It needs an identity of its own that may only read, because the one that Terraform makes disappears together with the system. Made once by hand: an app registration without a password, the role Reader on the subscription, and a federated credential for `repo:<owner>/<repository>:ref:refs/heads/main`. Its three numbers go into the variables `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID` of the repository. They are no secrets. Until they are there, the job is skipped.
+
+Both commands were tried against a stand-in for the program `az` (`azure/tests/commands.sh`), not against Azure.
+
 ## What it costs
 
 Public prices of 28 December 2026, region East US 2, in dollars for a month: 812 for the live system, 58 for a test system that is only there in working hours. Together 869.

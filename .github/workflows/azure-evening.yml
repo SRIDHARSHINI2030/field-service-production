@@ -1,0 +1,27 @@
+name: Azure in the evening
+# Looks every evening whether something of this project was left running on Azure, because it would cost money every hour. The run
+# fails if there is anything, and GitHub sends an email then. Until somebody uses Azure, the job is skipped: see azure/README.md.
+on:
+  schedule:
+    - cron: "43 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  look:
+    if: vars.AZURE_CLIENT_ID != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: azure/login@d15488eb7f3005571fa6967c48811bf2fe576819 # v3.1.1
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - run: azure/left_running.sh
