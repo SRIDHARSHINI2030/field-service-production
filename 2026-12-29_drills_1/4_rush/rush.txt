@@ -1,0 +1,65 @@
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/locust/user/users.py:35: DeprecationWarning: geventhttpclient.useragent.ConnectionError is deprecated, use RequestError
+  from geventhttpclient.useragent import ConnectionError
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/locust/contrib/fasthttp.py:30: DeprecationWarning: geventhttpclient.useragent.ConnectionError is deprecated, use RequestError
+  from geventhttpclient.useragent import CompatRequest, CompatResponse, ConnectionError, UserAgent
+[2026-12-29 08:14:50,276] ip-10-0-143-43/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-29 08:14:50,276] ip-10-0-143-43/INFO/locust.main: Run time limit set to 240 seconds
+[2026-12-29 08:14:50,277] ip-10-0-143-43/INFO/locust.runners: Ramping to 639 users at a rate of 11.00 per second
+[2026-12-29 08:15:48,352] ip-10-0-143-43/INFO/locust.runners: All users spawned: {"Dispatcher": 90, "Technician": 549} (639 total users)
+[2026-12-29 08:18:50,033] ip-10-0-143-43/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-29 08:18:50,170] ip-10-0-143-43/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      board: news                                                                      695  311(44.75%) |     98       1    3848     10 |    2.90        1.30
+POST     move a booking                                                                    17     0(0.00%) |     52       8     210     15 |    0.07        0.00
+GET      page: board                                                                      102     0(0.00%) |   1509      10    3240   1700 |    0.43        0.00
+GET      page: day                                                                        462     0(0.00%) |   1384       8    3563   1500 |    1.93        0.00
+GET      page: day, job                                                                    16     0(0.00%) |     89      10     304     57 |    0.07        0.00
+GET      page: invoices                                                                     3     0(0.00%) |    316      22     869     56 |    0.01        0.00
+GET      page: job                                                                          6     0(0.00%) |     97      21     240     55 |    0.03        0.00
+GET      search                                                                            14     0(0.00%) |    156      32     349    140 |    0.06        0.00
+POST     sign in                                                                           70   14(20.00%) |   3210     289   15010    300 |    0.29        0.06
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      1385  325(23.47%) |    789       1   15010     52 |    5.77        1.35
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      board: news                                                                            10     16     34     64    200    570   1100   1500   3800   3800   3800    695
+POST     move a booking                                                                         15     34     83    110    170    210    210    210    210    210    210     17
+GET      page: board                                                                          1700   2000   2400   2500   2800   3100   3200   3200   3200   3200   3200    102
+GET      page: day                                                                            1500   1800   2200   2400   3000   3200   3200   3200   3563   3563   3563    462
+GET      page: day, job                                                                         57    120    180    180    230    300    300    300    300    300    300     16
+GET      page: invoices                                                                         56     56    869    869    869    869    869    869    869    869    869      3
+GET      page: job                                                                              55     55    200    200    240    240    240    240    240    240    240      6
+GET      search                                                                                140    270    280    300    300    349    349    349    349    349    349     14
+POST     sign in                                                                               300    310    330  12000  15000  15000  15000  15000  15000  15000  15000     70
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             52    460   1300   1600   2400   3000   3200  12000  15000  15000  15000   1385
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+13                 POST sign in: HTTPError('504 Server Error: Gateway Timeout for url: sign in')                       
+311                GET board: news: HTTPError('401 Client Error: Unauthorized for url: board: news')                   
+1                  POST sign in: HTTPError('429 Client Error: Too Many Requests for url: sign in')                     
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
+
+People at work: 90 dispatchers, 549 technicians, 1 owner
+                      requests  failed   median     95 %     99 %  slowest
+board: news                695     311    10 ms   570 ms  1500 ms  3800 ms
+move a booking              17       0    15 ms   210 ms   210 ms   210 ms
+page: board                102       0  1700 ms  3100 ms  3200 ms  3200 ms
+page: day                  462       0  1500 ms  3200 ms  3200 ms  3600 ms
+page: day, job              16       0    15 ms   300 ms   300 ms   300 ms
+page: invoices               3       0    56 ms   870 ms   870 ms   870 ms
+page: job                    6       0    45 ms   240 ms   240 ms   240 ms
+search                      14       0    50 ms   350 ms   350 ms   350 ms
+sign in                     70      14   300 ms 15000 ms 15000 ms 15000 ms
+
+board and search           811     311    11 ms  1900 ms  3100 ms  3800 ms
+  95 of 100 within 300 ms: NO
+overview                     0       0     0 ms     0 ms     0 ms     0 ms
+  95 of 100 within 1000 ms: NO
+Requests per second: 5.8

@@ -1,0 +1,23 @@
+    0s  The table with 250483 bookings is deleted
+   48s  The phone rings. RequestsFail (now): 7.99% of the requests to the website fail
+   48s  In the log of the database: 2026-12-29 08:26:13.092 UTC postgres statement: drop table if exists booking cascade
+   48s  Everything goes back to 2026-12-29 08:26:12+00
+  13s  Waiting for the instances to become active
+  71s  Cluster in healthy state
+Saved or changed after 2026-12-29 08:26:12+00, and not in database-b. Somebody has to enter this again:
+  customer: 3
+    (5029,1,,"Beth Vega","456 Spring Road",Louisville)
+    (21579,3,,"Andre Roy","1770 Maple Street",Lexington)
+    (21382,2,,"Amir Doyle","1748 Laurel Street",Nashville)
+  customer_phone: 3
+    (3,21579,1,"502 555 1143")
+    (2,21382,1,"502 555 1142")
+    (1,5029,1,"502 555 1141")
+database-a: customer 41663 job 250513 quote 14467 invoice 250000 payment 12046 
+database-b: customer 41663 job 250513 booking 250483 quote 14467 invoice 250000 payment 12046 
+If this is what you expect:  systems/restore.sh live use https://github.com/SRIDHARSHINI2030/field-service-production.git drills-52471998683
+  124s  The copy is ready
+The website uses database-b since 25 s after the change in Git. database-a is deleted, its backups stay.
+  152s  The board works again
+  152s  Bookings before: 250483, now: 250483
+  152s  Calls: RequestsFail (now): 7.99% of the requests to the website fail;NobodyIsAnswered (now): The gateway turns away 69.87% of all visitors

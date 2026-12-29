@@ -1,0 +1,62 @@
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/locust/user/users.py:35: DeprecationWarning: geventhttpclient.useragent.ConnectionError is deprecated, use RequestError
+  from geventhttpclient.useragent import ConnectionError
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/locust/contrib/fasthttp.py:30: DeprecationWarning: geventhttpclient.useragent.ConnectionError is deprecated, use RequestError
+  from geventhttpclient.useragent import CompatRequest, CompatResponse, ConnectionError, UserAgent
+[2026-12-29 07:28:37,066] ip-10-0-143-43/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-29 07:28:37,066] ip-10-0-143-43/INFO/locust.main: No run time limit set, use CTRL+C to interrupt
+[2026-12-29 07:28:37,068] ip-10-0-143-43/INFO/locust.runners: Ramping to 71 users at a rate of 1.00 per second
+[2026-12-29 07:29:47,241] ip-10-0-143-43/INFO/locust.runners: All users spawned: {"Dispatcher": 10, "Owner": 1, "Technician": 60} (71 total users)
+[2026-12-29 07:29:47,242] ip-10-0-143-43/INFO/locust.runners: Resetting stats
+
+[2026-12-29 08:00:26,301] ip-10-0-143-43/INFO/locust.main: Got SIGTERM signal
+[2026-12-29 08:00:26,302] ip-10-0-143-43/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      board: news                                                                     6131     0(0.00%) |     34       7     200     31 |    3.33        0.00
+POST     move a booking                                                                   173     0(0.00%) |     40      10      98     38 |    0.09        0.00
+GET      overview                                                                         368     0(0.00%) |    124      74     240    120 |    0.20        0.00
+GET      page: board                                                                      151     0(0.00%) |     39      15     122     35 |    0.08        0.00
+GET      page: day                                                                       2945     0(0.00%) |     28       8     223     25 |    1.60        0.00
+GET      page: day, job                                                                  1402     0(0.00%) |     34      10     150     31 |    0.76        0.00
+GET      page: invoices                                                                    73     0(0.00%) |     46      17     121     44 |    0.04        0.00
+GET      page: job                                                                        207     0(0.00%) |     76      38     188     72 |    0.11        0.00
+GET      search                                                                           305     0(0.00%) |     91      27     227     88 |    0.17        0.00
+POST     sign in                                                                            1     0(0.00%) |    626     626     626    626 |    0.00        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     11756     0(0.00%) |     38       7     626     31 |    6.39        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      board: news                                                                            31     36     40     43     53     62     81     97    160    200    200   6131
+POST     move a booking                                                                         38     43     46     49     65     73     88     95     98     98     98    173
+GET      overview                                                                              120    130    140    150    160    180    210    220    240    240    240    368
+GET      page: board                                                                            35     41     48     51     62     72     85     95    120    120    120    151
+GET      page: day                                                                              25     29     33     36     44     55     71     81    140    220    220   2945
+GET      page: day, job                                                                         31     36     40     42     53     62     76     96    150    150    150   1402
+GET      page: invoices                                                                         44     51     55     58     68     75     95    120    120    120    120     73
+GET      page: job                                                                              72     80     85     91    110    120    160    170    188    188    188    207
+GET      search                                                                                 88     96    110    110    130    150    180    200    227    227    227    305
+POST     sign in                                                                               626    626    626    626    626    626    626    626    626    626    626      1
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             31     37     42     47     66     94    120    140    210    240    626  11756
+
+
+People at work: 10 dispatchers, 60 technicians, 1 owner
+                      requests  failed   median     95 %     99 %  slowest
+board: news              6,131       0    31 ms    62 ms    97 ms   200 ms
+move a booking             173       0    38 ms    73 ms    95 ms    98 ms
+overview                   368       0   120 ms   180 ms   220 ms   240 ms
+page: board                151       0    35 ms    72 ms    95 ms   120 ms
+page: day                2,945       0    25 ms    55 ms    81 ms   220 ms
+page: day, job           1,401       0    31 ms    62 ms    94 ms   150 ms
+page: invoices              73       0    44 ms    75 ms   120 ms   120 ms
+page: job                  207       0    72 ms   120 ms   170 ms   190 ms
+search                     305       0    88 ms   150 ms   200 ms   230 ms
+sign in                      1       0   630 ms   630 ms   630 ms   630 ms
+
+board and search         6,587       0    31 ms    79 ms   120 ms   230 ms
+  95 of 100 within 300 ms: yes
+overview                   368       0   120 ms   180 ms   220 ms   240 ms
+  95 of 100 within 1000 ms: yes
+Requests per second: 6.4

@@ -1,0 +1,773 @@
+NAMESPACE            LAST SEEN   TYPE      REASON                        OBJECT                                                           MESSAGE
+default              23m         Normal    Starting                      node/live-worker2                                                
+argocd               60m         Normal    ResourceUpdated               application/made-up-work                                         Updated health status: Progressing -> Healthy
+website              60m         Normal    Completed                     job/made-up-work                                                 Job completed
+argocd               60m         Normal    ResourceUpdated               application/system                                               Updated health status: Progressing -> Healthy
+argocd               60m         Normal    ResourceUpdated               application/website                                              Updated health status: Healthy -> Progressing (Caused by argoproj.io/Rollout:website/website)
+website              60m         Normal    SuccessfulCreate              replicaset/website-74fb55d98                                     Created pod: website-74fb55d98-qcnt4
+website              60m         Normal    SuccessfulCreate              replicaset/website-74fb55d98                                     Created pod: website-74fb55d98-psntx
+website              60m         Normal    Scheduled                     pod/website-74fb55d98-psntx                                      Successfully assigned website/website-74fb55d98-psntx to live-worker3
+website              60m         Normal    Scheduled                     pod/website-74fb55d98-qcnt4                                      Successfully assigned website/website-74fb55d98-qcnt4 to live-worker
+website              60m         Warning   Unhealthy                     pod/website-74fb55d98-qcnt4                                      Startup probe failed: Get "http://10.244.1.15:3000/api/ready": dial tcp 10.244.1.15:3000: connect: connection refused
+website              60m         Normal    Pulled                        pod/website-74fb55d98-qcnt4                                      Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              60m         Normal    Created                       pod/website-74fb55d98-qcnt4                                      Container created
+website              60m         Normal    Pulled                        pod/website-74fb55d98-psntx                                      Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              60m         Normal    Started                       pod/website-74fb55d98-qcnt4                                      Container started
+argocd               60m         Normal    ResourceUpdated               application/system                                               Updated health status: Healthy -> Progressing (Caused by argoproj.io/Application:argocd/website)
+website              60m         Normal    Created                       pod/website-74fb55d98-psntx                                      Container created
+website              60m         Normal    Started                       pod/website-74fb55d98-psntx                                      Container started
+website              60m         Warning   Unhealthy                     pod/website-74fb55d98-psntx                                      Startup probe failed: Get "http://10.244.2.13:3000/api/ready": dial tcp 10.244.2.13:3000: connect: connection refused
+website              60m         Normal    SuccessfulCreate              cronjob/can-it-start                                             Created job can-it-start-29975489
+website              60m         Normal    SuccessfulCreate              job/can-it-start-29975489                                        Created pod: can-it-start-29975489-wrzvh
+website              60m         Normal    Scheduled                     pod/can-it-start-29975489-wrzvh                                  Successfully assigned website/can-it-start-29975489-wrzvh to live-worker3
+website              60m         Warning   Unhealthy                     pod/website-74fb55d98-psntx                                      Startup probe failed: Get "http://10.244.2.13:3000/api/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+website              60m         Normal    Pulled                        pod/can-it-start-29975489-wrzvh                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              60m         Normal    Created                       pod/can-it-start-29975489-wrzvh                                  Container created
+website              60m         Normal    Started                       pod/can-it-start-29975489-wrzvh                                  Container started
+argocd               60m         Normal    ResourceUpdated               application/system                                               Updated health status: Progressing -> Healthy
+argocd               60m         Normal    ResourceUpdated               application/website                                              Updated health status: Progressing -> Healthy
+website              60m         Normal    Completed                     job/can-it-start-29975489                                        Job completed
+website              60m         Normal    SuccessfulDelete              cronjob/can-it-start                                             Deleted job can-it-start-29975488
+website              60m         Normal    SawCompletedJob               cronjob/can-it-start                                             Saw completed job: can-it-start-29975489, condition: Complete
+website              59m         Normal    SuccessfulCreate              cronjob/can-it-start                                             Created job can-it-start-29975490
+website              59m         Normal    Started                       pod/can-it-start-29975490-kdlpr                                  Container started
+website              59m         Normal    SuccessfulCreate              job/can-it-start-29975490                                        Created pod: can-it-start-29975490-kdlpr
+website              59m         Normal    Created                       pod/can-it-start-29975490-kdlpr                                  Container created
+website              59m         Normal    Scheduled                     pod/can-it-start-29975490-kdlpr                                  Successfully assigned website/can-it-start-29975490-kdlpr to live-worker3
+website              59m         Normal    Pulled                        pod/can-it-start-29975490-kdlpr                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              59m         Normal    Completed                     job/can-it-start-29975490                                        Job completed
+website              59m         Normal    SuccessfulDelete              cronjob/can-it-start                                             Deleted job can-it-start-29975489
+website              59m         Normal    SawCompletedJob               cronjob/can-it-start                                             Saw completed job: can-it-start-29975490, condition: Complete
+website              58m         Normal    Started                       pod/can-it-start-29975491-4lzzm                                  Container started
+website              58m         Normal    Created                       pod/can-it-start-29975491-4lzzm                                  Container created
+website              58m         Normal    Pulled                        pod/can-it-start-29975491-4lzzm                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              58m         Normal    Scheduled                     pod/can-it-start-29975491-4lzzm                                  Successfully assigned website/can-it-start-29975491-4lzzm to live-worker3
+website              58m         Normal    SuccessfulCreate              job/can-it-start-29975491                                        Created pod: can-it-start-29975491-4lzzm
+website              58m         Normal    SuccessfulCreate              cronjob/can-it-start                                             Created job can-it-start-29975491
+website              58m         Normal    Completed                     job/can-it-start-29975491                                        Job completed
+website              58m         Normal    SawCompletedJob               cronjob/can-it-start                                             Saw completed job: can-it-start-29975491, condition: Complete
+website              58m         Normal    SuccessfulDelete              cronjob/can-it-start                                             Deleted job can-it-start-29975490
+argocd               57m         Normal    ResourceUpdated               application/system                                               Updated health status: Healthy -> Progressing (Caused by argoproj.io/Application:argocd/website)
+argocd               57m         Normal    ResourceUpdated               application/system                                               Updated health status: Progressing -> Healthy
+argocd               57m         Normal    ResourceUpdated               application/website                                              Updated health status: Progressing -> Healthy
+argocd               57m         Normal    ResourceUpdated               application/website                                              Updated health status: Healthy -> Progressing (Caused by argoproj.io/Rollout:website/website)
+website              57m         Normal    SuccessfulDelete              replicaset/website-74fb55d98                                     Deleted pod: website-74fb55d98-qcnt4
+website              57m         Normal    Killing                       pod/website-74fb55d98-qcnt4                                      Stopping container website
+argocd               57m         Normal    ResourceUpdated               application/website                                              Updated health status: Progressing -> Healthy
+argocd               57m         Normal    ResourceUpdated               application/system                                               Updated health status: Progressing -> Healthy
+argocd               57m         Normal    ResourceUpdated               application/system                                               Updated health status: Healthy -> Progressing (Caused by argoproj.io/Application:argocd/website)
+website              57m         Normal    SuccessfulDelete              replicaset/website-74fb55d98                                     Deleted pod: website-74fb55d98-psntx
+argocd               57m         Normal    ResourceUpdated               application/website                                              Updated health status: Healthy -> Progressing (Caused by argoproj.io/Rollout:website/website)
+website              57m         Normal    Killing                       pod/website-74fb55d98-psntx                                      Stopping container website
+website              57m         Normal    SuccessfulCreate              cronjob/can-it-start                                             Created job can-it-start-29975492
+website              57m         Normal    SuccessfulCreate              job/can-it-start-29975492                                        Created pod: can-it-start-29975492-htfkx
+website              57m         Normal    Scheduled                     pod/can-it-start-29975492-htfkx                                  Successfully assigned website/can-it-start-29975492-htfkx to live-worker3
+website              57m         Normal    Pulled                        pod/can-it-start-29975492-htfkx                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              57m         Normal    Created                       pod/can-it-start-29975492-htfkx                                  Container created
+website              57m         Normal    Started                       pod/can-it-start-29975492-htfkx                                  Container started
+website              57m         Normal    SawCompletedJob               cronjob/can-it-start                                             Saw completed job: can-it-start-29975492, condition: Complete
+website              57m         Normal    SuccessfulDelete              cronjob/can-it-start                                             Deleted job can-it-start-29975491
+website              57m         Normal    Completed                     job/can-it-start-29975492                                        Job completed
+website              56m         Normal    SuccessfulCreate              job/can-it-start-29975493                                        Created pod: can-it-start-29975493-dmfpq
+website              56m         Normal    Started                       pod/can-it-start-29975493-dmfpq                                  Container started
+website              56m         Normal    Created                       pod/can-it-start-29975493-dmfpq                                  Container created
+website              56m         Normal    Pulled                        pod/can-it-start-29975493-dmfpq                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              56m         Normal    Scheduled                     pod/can-it-start-29975493-dmfpq                                  Successfully assigned website/can-it-start-29975493-dmfpq to live-worker3
+website              56m         Normal    SuccessfulCreate              cronjob/can-it-start                                             Created job can-it-start-29975493
+website              56m         Normal    SawCompletedJob               cronjob/can-it-start                                             Saw completed job: can-it-start-29975493, condition: Complete
+website              56m         Normal    SuccessfulDelete              cronjob/can-it-start                                             Deleted job can-it-start-29975492
+website              56m         Normal    Completed                     job/can-it-start-29975493                                        Job completed
+website              55m         Normal    Created                       pod/can-it-start-29975494-z7l4w                                  Container created
+website              55m         Normal    SuccessfulCreate              job/can-it-start-29975494                                        Created pod: can-it-start-29975494-z7l4w
+website              55m         Normal    SuccessfulCreate              cronjob/can-it-start                                             Created job can-it-start-29975494
+website              55m         Normal    Scheduled                     pod/can-it-start-29975494-z7l4w                                  Successfully assigned website/can-it-start-29975494-z7l4w to live-worker3
+website              55m         Normal    Pulled                        pod/can-it-start-29975494-z7l4w                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              55m         Normal    Started                       pod/can-it-start-29975494-z7l4w                                  Container started
+website              55m         Normal    SawCompletedJob               cronjob/can-it-start                                             Saw completed job: can-it-start-29975494, condition: Complete
+website              55m         Normal    SuccessfulDelete              cronjob/can-it-start                                             Deleted job can-it-start-29975493
+website              55m         Normal    Completed                     job/can-it-start-29975494                                        Job completed
+website              54m         Normal    SuccessfulCreate              cronjob/can-it-start                                             Created job can-it-start-29975495
+website              54m         Normal    Pulled                        pod/can-it-start-29975495-s45wh                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              54m         Normal    Scheduled                     pod/can-it-start-29975495-s45wh                                  Successfully assigned website/can-it-start-29975495-s45wh to live-worker3
+website              54m         Normal    Created                       pod/can-it-start-29975495-s45wh                                  Container created
+website              54m         Normal    SuccessfulCreate              job/can-it-start-29975495                                        Created pod: can-it-start-29975495-s45wh
+website              54m         Normal    Started                       pod/can-it-start-29975495-s45wh                                  Container started
+website              54m         Normal    Completed                     job/can-it-start-29975495                                        Job completed
+website              54m         Normal    SawCompletedJob               cronjob/can-it-start                                             Saw completed job: can-it-start-29975495, condition: Complete
+website              54m         Normal    SuccessfulDelete              cronjob/can-it-start                                             Deleted job can-it-start-29975494
+website              53m         Normal    Scheduled                     pod/can-it-start-29975496-zdjmr                                  Successfully assigned website/can-it-start-29975496-zdjmr to live-worker3
+website              53m         Normal    Created                       pod/can-it-start-29975496-zdjmr                                  Container created
+website              53m         Normal    Started                       pod/can-it-start-29975496-zdjmr                                  Container started
+website              53m         Normal    SuccessfulCreate              job/can-it-start-29975496                                        Created pod: can-it-start-29975496-zdjmr
+website              53m         Normal    Pulled                        pod/can-it-start-29975496-zdjmr                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              53m         Normal    Completed                     job/can-it-start-29975496                                        Job completed
+website              52m         Normal    Pulled                        pod/can-it-start-29975497-vgpsb                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              52m         Normal    Created                       pod/can-it-start-29975497-vgpsb                                  Container created
+website              52m         Normal    Started                       pod/can-it-start-29975497-vgpsb                                  Container started
+website              52m         Normal    SuccessfulCreate              job/can-it-start-29975497                                        Created pod: can-it-start-29975497-vgpsb
+website              52m         Normal    Scheduled                     pod/can-it-start-29975497-vgpsb                                  Successfully assigned website/can-it-start-29975497-vgpsb to live-worker3
+website              52m         Normal    Completed                     job/can-it-start-29975497                                        Job completed
+website              51m         Normal    Scheduled                     pod/can-it-start-29975498-4djmq                                  Successfully assigned website/can-it-start-29975498-4djmq to live-worker3
+website              51m         Normal    Pulled                        pod/can-it-start-29975498-4djmq                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              51m         Normal    Created                       pod/can-it-start-29975498-4djmq                                  Container created
+website              51m         Normal    Started                       pod/can-it-start-29975498-4djmq                                  Container started
+website              51m         Normal    SuccessfulCreate              job/can-it-start-29975498                                        Created pod: can-it-start-29975498-4djmq
+website              51m         Normal    Completed                     job/can-it-start-29975498                                        Job completed
+website              50m         Normal    Started                       pod/can-it-start-29975499-l8vzx                                  Container started
+website              50m         Normal    Created                       pod/can-it-start-29975499-l8vzx                                  Container created
+website              50m         Normal    Scheduled                     pod/can-it-start-29975499-l8vzx                                  Successfully assigned website/can-it-start-29975499-l8vzx to live-worker3
+website              50m         Normal    SuccessfulCreate              job/can-it-start-29975499                                        Created pod: can-it-start-29975499-l8vzx
+website              50m         Normal    Pulled                        pod/can-it-start-29975499-l8vzx                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              50m         Normal    Completed                     job/can-it-start-29975499                                        Job completed
+website              49m         Normal    Started                       pod/can-it-start-29975500-54sgl                                  Container started
+website              49m         Normal    Pulled                        pod/can-it-start-29975500-54sgl                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              49m         Normal    Created                       pod/can-it-start-29975500-54sgl                                  Container created
+website              49m         Normal    Scheduled                     pod/can-it-start-29975500-54sgl                                  Successfully assigned website/can-it-start-29975500-54sgl to live-worker3
+website              49m         Normal    SuccessfulCreate              job/can-it-start-29975500                                        Created pod: can-it-start-29975500-54sgl
+website              49m         Normal    Completed                     job/can-it-start-29975500                                        Job completed
+website              48m         Normal    Scheduled                     pod/can-it-start-29975501-87l2j                                  Successfully assigned website/can-it-start-29975501-87l2j to live-worker3
+website              48m         Normal    Pulled                        pod/can-it-start-29975501-87l2j                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              48m         Normal    Created                       pod/can-it-start-29975501-87l2j                                  Container created
+website              48m         Normal    Started                       pod/can-it-start-29975501-87l2j                                  Container started
+website              48m         Normal    SuccessfulCreate              job/can-it-start-29975501                                        Created pod: can-it-start-29975501-87l2j
+website              48m         Normal    Completed                     job/can-it-start-29975501                                        Job completed
+website              47m         Normal    Scheduled                     pod/can-it-start-29975502-lq678                                  Successfully assigned website/can-it-start-29975502-lq678 to live-worker3
+website              47m         Normal    Pulled                        pod/can-it-start-29975502-lq678                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              47m         Normal    Created                       pod/can-it-start-29975502-lq678                                  Container created
+website              47m         Normal    Started                       pod/can-it-start-29975502-lq678                                  Container started
+website              47m         Normal    SuccessfulCreate              job/can-it-start-29975502                                        Created pod: can-it-start-29975502-lq678
+website              47m         Normal    Completed                     job/can-it-start-29975502                                        Job completed
+website              46m         Normal    Created                       pod/can-it-start-29975503-vwhtq                                  Container created
+website              46m         Normal    Pulled                        pod/can-it-start-29975503-vwhtq                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              46m         Normal    Scheduled                     pod/can-it-start-29975503-vwhtq                                  Successfully assigned website/can-it-start-29975503-vwhtq to live-worker3
+website              46m         Normal    Started                       pod/can-it-start-29975503-vwhtq                                  Container started
+website              46m         Normal    SuccessfulCreate              job/can-it-start-29975503                                        Created pod: can-it-start-29975503-vwhtq
+website              46m         Normal    Completed                     job/can-it-start-29975503                                        Job completed
+website              45m         Normal    Scheduled                     pod/can-it-start-29975504-rx74f                                  Successfully assigned website/can-it-start-29975504-rx74f to live-worker3
+website              45m         Normal    SuccessfulCreate              job/can-it-start-29975504                                        Created pod: can-it-start-29975504-rx74f
+website              45m         Normal    Started                       pod/can-it-start-29975504-rx74f                                  Container started
+website              45m         Normal    Created                       pod/can-it-start-29975504-rx74f                                  Container created
+website              45m         Normal    Pulled                        pod/can-it-start-29975504-rx74f                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              45m         Normal    Completed                     job/can-it-start-29975504                                        Job completed
+website              44m         Normal    Pulled                        pod/can-it-start-29975505-bgw2w                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              44m         Normal    Scheduled                     pod/can-it-start-29975505-bgw2w                                  Successfully assigned website/can-it-start-29975505-bgw2w to live-worker3
+website              44m         Normal    Created                       pod/can-it-start-29975505-bgw2w                                  Container created
+website              44m         Normal    Started                       pod/can-it-start-29975505-bgw2w                                  Container started
+website              44m         Normal    SuccessfulCreate              job/can-it-start-29975505                                        Created pod: can-it-start-29975505-bgw2w
+website              44m         Normal    Completed                     job/can-it-start-29975505                                        Job completed
+website              43m         Normal    Scheduled                     pod/can-it-start-29975506-x672x                                  Successfully assigned website/can-it-start-29975506-x672x to live-worker3
+website              43m         Normal    Pulled                        pod/can-it-start-29975506-x672x                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              43m         Normal    Created                       pod/can-it-start-29975506-x672x                                  Container created
+website              43m         Normal    Started                       pod/can-it-start-29975506-x672x                                  Container started
+website              43m         Normal    SuccessfulCreate              job/can-it-start-29975506                                        Created pod: can-it-start-29975506-x672x
+website              43m         Normal    Completed                     job/can-it-start-29975506                                        Job completed
+website              42m         Normal    Scheduled                     pod/can-it-start-29975507-82f8g                                  Successfully assigned website/can-it-start-29975507-82f8g to live-worker3
+website              42m         Normal    Pulled                        pod/can-it-start-29975507-82f8g                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              42m         Normal    Created                       pod/can-it-start-29975507-82f8g                                  Container created
+website              42m         Normal    Started                       pod/can-it-start-29975507-82f8g                                  Container started
+website              42m         Normal    SuccessfulCreate              job/can-it-start-29975507                                        Created pod: can-it-start-29975507-82f8g
+website              42m         Normal    Completed                     job/can-it-start-29975507                                        Job completed
+website              41m         Normal    Scheduled                     pod/can-it-start-29975508-xzlzw                                  Successfully assigned website/can-it-start-29975508-xzlzw to live-worker3
+website              41m         Normal    Pulled                        pod/can-it-start-29975508-xzlzw                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              41m         Normal    Created                       pod/can-it-start-29975508-xzlzw                                  Container created
+website              41m         Normal    Started                       pod/can-it-start-29975508-xzlzw                                  Container started
+website              41m         Normal    SuccessfulCreate              job/can-it-start-29975508                                        Created pod: can-it-start-29975508-xzlzw
+website              41m         Normal    Completed                     job/can-it-start-29975508                                        Job completed
+website              40m         Normal    Pulled                        pod/can-it-start-29975509-99dhp                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              40m         Normal    Scheduled                     pod/can-it-start-29975509-99dhp                                  Successfully assigned website/can-it-start-29975509-99dhp to live-worker3
+website              40m         Normal    Created                       pod/can-it-start-29975509-99dhp                                  Container created
+website              40m         Normal    Started                       pod/can-it-start-29975509-99dhp                                  Container started
+website              40m         Normal    SuccessfulCreate              job/can-it-start-29975509                                        Created pod: can-it-start-29975509-99dhp
+website              40m         Normal    Completed                     job/can-it-start-29975509                                        Job completed
+website              39m         Normal    Scheduled                     pod/can-it-start-29975510-pnhkm                                  Successfully assigned website/can-it-start-29975510-pnhkm to live-worker3
+website              39m         Normal    Pulled                        pod/can-it-start-29975510-pnhkm                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              39m         Normal    Created                       pod/can-it-start-29975510-pnhkm                                  Container created
+website              39m         Normal    Started                       pod/can-it-start-29975510-pnhkm                                  Container started
+website              39m         Normal    SuccessfulCreate              job/can-it-start-29975510                                        Created pod: can-it-start-29975510-pnhkm
+website              39m         Normal    Completed                     job/can-it-start-29975510                                        Job completed
+website              38m         Normal    Scheduled                     pod/can-it-start-29975511-c4cm6                                  Successfully assigned website/can-it-start-29975511-c4cm6 to live-worker3
+website              38m         Normal    Pulled                        pod/can-it-start-29975511-c4cm6                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              38m         Normal    Created                       pod/can-it-start-29975511-c4cm6                                  Container created
+website              38m         Normal    Started                       pod/can-it-start-29975511-c4cm6                                  Container started
+website              38m         Normal    SuccessfulCreate              job/can-it-start-29975511                                        Created pod: can-it-start-29975511-c4cm6
+website              38m         Normal    Completed                     job/can-it-start-29975511                                        Job completed
+website              37m         Normal    Scheduled                     pod/can-it-start-29975512-h5mr6                                  Successfully assigned website/can-it-start-29975512-h5mr6 to live-worker3
+website              37m         Normal    Pulled                        pod/can-it-start-29975512-h5mr6                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              37m         Normal    Created                       pod/can-it-start-29975512-h5mr6                                  Container created
+website              37m         Normal    Started                       pod/can-it-start-29975512-h5mr6                                  Container started
+website              37m         Normal    SuccessfulCreate              job/can-it-start-29975512                                        Created pod: can-it-start-29975512-h5mr6
+website              37m         Normal    Completed                     job/can-it-start-29975512                                        Job completed
+website              36m         Normal    Scheduled                     pod/can-it-start-29975513-87f5v                                  Successfully assigned website/can-it-start-29975513-87f5v to live-worker3
+website              36m         Normal    Pulled                        pod/can-it-start-29975513-87f5v                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              36m         Normal    Created                       pod/can-it-start-29975513-87f5v                                  Container created
+website              36m         Normal    Started                       pod/can-it-start-29975513-87f5v                                  Container started
+website              36m         Normal    SuccessfulCreate              job/can-it-start-29975513                                        Created pod: can-it-start-29975513-87f5v
+website              36m         Normal    Completed                     job/can-it-start-29975513                                        Job completed
+website              35m         Normal    Scheduled                     pod/can-it-start-29975514-hp99j                                  Successfully assigned website/can-it-start-29975514-hp99j to live-worker3
+website              35m         Normal    Pulled                        pod/can-it-start-29975514-hp99j                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              35m         Normal    Created                       pod/can-it-start-29975514-hp99j                                  Container created
+website              35m         Normal    Started                       pod/can-it-start-29975514-hp99j                                  Container started
+website              35m         Normal    SuccessfulCreate              job/can-it-start-29975514                                        Created pod: can-it-start-29975514-hp99j
+website              35m         Normal    Completed                     job/can-it-start-29975514                                        Job completed
+website              34m         Normal    Scheduled                     pod/can-it-start-29975515-lfqvp                                  Successfully assigned website/can-it-start-29975515-lfqvp to live-worker3
+website              34m         Normal    Pulled                        pod/can-it-start-29975515-lfqvp                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              34m         Normal    Created                       pod/can-it-start-29975515-lfqvp                                  Container created
+website              34m         Normal    Started                       pod/can-it-start-29975515-lfqvp                                  Container started
+website              34m         Normal    SuccessfulCreate              job/can-it-start-29975515                                        Created pod: can-it-start-29975515-lfqvp
+website              34m         Normal    Completed                     job/can-it-start-29975515                                        Job completed
+website              33m         Normal    Scheduled                     pod/can-it-start-29975516-fknpn                                  Successfully assigned website/can-it-start-29975516-fknpn to live-worker3
+website              33m         Normal    Pulled                        pod/can-it-start-29975516-fknpn                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              33m         Normal    Created                       pod/can-it-start-29975516-fknpn                                  Container created
+website              33m         Normal    Started                       pod/can-it-start-29975516-fknpn                                  Container started
+website              33m         Normal    SuccessfulCreate              job/can-it-start-29975516                                        Created pod: can-it-start-29975516-fknpn
+website              33m         Normal    Completed                     job/can-it-start-29975516                                        Job completed
+website              32m         Normal    Scheduled                     pod/can-it-start-29975517-dl84p                                  Successfully assigned website/can-it-start-29975517-dl84p to live-worker3
+website              32m         Normal    Pulled                        pod/can-it-start-29975517-dl84p                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              32m         Normal    Created                       pod/can-it-start-29975517-dl84p                                  Container created
+website              32m         Normal    Started                       pod/can-it-start-29975517-dl84p                                  Container started
+website              32m         Normal    SuccessfulCreate              job/can-it-start-29975517                                        Created pod: can-it-start-29975517-dl84p
+website              32m         Normal    Completed                     job/can-it-start-29975517                                        Job completed
+website              31m         Normal    Scheduled                     pod/can-it-start-29975518-dn5rq                                  Successfully assigned website/can-it-start-29975518-dn5rq to live-worker3
+website              31m         Normal    Pulled                        pod/can-it-start-29975518-dn5rq                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              31m         Normal    Created                       pod/can-it-start-29975518-dn5rq                                  Container created
+website              31m         Normal    Started                       pod/can-it-start-29975518-dn5rq                                  Container started
+website              31m         Normal    SuccessfulCreate              job/can-it-start-29975518                                        Created pod: can-it-start-29975518-dn5rq
+website              31m         Normal    Completed                     job/can-it-start-29975518                                        Job completed
+website              30m         Normal    Scheduled                     pod/can-it-start-29975519-kx2xk                                  Successfully assigned website/can-it-start-29975519-kx2xk to live-worker3
+website              30m         Normal    Pulled                        pod/can-it-start-29975519-kx2xk                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              30m         Normal    Created                       pod/can-it-start-29975519-kx2xk                                  Container created
+website              30m         Normal    Started                       pod/can-it-start-29975519-kx2xk                                  Container started
+website              30m         Normal    SuccessfulCreate              job/can-it-start-29975519                                        Created pod: can-it-start-29975519-kx2xk
+website              30m         Normal    Completed                     job/can-it-start-29975519                                        Job completed
+website              29m         Normal    Started                       pod/can-it-start-29975520-dnljg                                  Container started
+website              29m         Normal    Scheduled                     pod/can-it-start-29975520-dnljg                                  Successfully assigned website/can-it-start-29975520-dnljg to live-worker3
+website              29m         Normal    SuccessfulCreate              job/can-it-start-29975520                                        Created pod: can-it-start-29975520-dnljg
+website              29m         Normal    Created                       pod/can-it-start-29975520-dnljg                                  Container created
+website              29m         Normal    Pulled                        pod/can-it-start-29975520-dnljg                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              29m         Normal    Completed                     job/can-it-start-29975520                                        Job completed
+website              28m         Normal    SuccessfulCreate              job/can-it-start-29975521                                        Created pod: can-it-start-29975521-g9gjr
+website              28m         Normal    Started                       pod/can-it-start-29975521-g9gjr                                  Container started
+website              28m         Normal    Created                       pod/can-it-start-29975521-g9gjr                                  Container created
+website              28m         Normal    Pulled                        pod/can-it-start-29975521-g9gjr                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              28m         Normal    Scheduled                     pod/can-it-start-29975521-g9gjr                                  Successfully assigned website/can-it-start-29975521-g9gjr to live-worker3
+website              28m         Normal    Completed                     job/can-it-start-29975521                                        Job completed
+argocd               27m         Normal    ResourceUpdated               application/website                                              Updated health status: Healthy -> Progressing (Caused by argoproj.io/Rollout:website/website)
+website              27m         Normal    Scheduled                     pod/website-74fb55d98-k6dbw                                      Successfully assigned website/website-74fb55d98-k6dbw to live-worker3
+website              27m         Normal    Created                       pod/website-74fb55d98-k6dbw                                      Container created
+website              27m         Normal    Pulled                        pod/website-74fb55d98-k6dbw                                      Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+argocd               27m         Normal    ResourceUpdated               application/system                                               Updated health status: Healthy -> Progressing (Caused by argoproj.io/Application:argocd/website)
+website              27m         Normal    SuccessfulCreate              replicaset/website-74fb55d98                                     Created pod: website-74fb55d98-k6dbw
+website              27m         Normal    Started                       pod/website-74fb55d98-k6dbw                                      Container started
+website              27m         Warning   Unhealthy                     pod/website-74fb55d98-k6dbw                                      Startup probe failed: Get "http://10.244.2.47:3000/api/ready": dial tcp 10.244.2.47:3000: connect: connection refused
+argocd               27m         Normal    ResourceUpdated               application/website                                              Updated health status: Progressing -> Healthy
+argocd               27m         Normal    ResourceUpdated               application/system                                               Updated health status: Progressing -> Healthy
+website              27m         Normal    Pulled                        pod/website-74fb55d98-bpflt                                      Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              27m         Normal    Created                       pod/website-74fb55d98-bpflt                                      Container created
+argocd               27m         Normal    ResourceUpdated               application/website                                              Updated health status: Healthy -> Progressing (Caused by argoproj.io/Rollout:website/website)
+argocd               27m         Normal    ResourceUpdated               application/system                                               Updated health status: Healthy -> Progressing (Caused by argoproj.io/Application:argocd/website)
+website              27m         Normal    Started                       pod/website-74fb55d98-bpflt                                      Container started
+argocd               27m         Normal    ResourceUpdated               application/system                                               Updated health status: Progressing -> Healthy
+argocd               27m         Normal    ResourceUpdated               application/website                                              Updated health status: Progressing -> Healthy
+website              27m         Normal    SuccessfulCreate              job/can-it-start-29975522                                        Created pod: can-it-start-29975522-ns4wc
+website              27m         Normal    Started                       pod/can-it-start-29975522-ns4wc                                  Container started
+website              27m         Normal    Created                       pod/can-it-start-29975522-ns4wc                                  Container created
+website              27m         Normal    Pulled                        pod/can-it-start-29975522-ns4wc                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              27m         Normal    Scheduled                     pod/can-it-start-29975522-ns4wc                                  Successfully assigned website/can-it-start-29975522-ns4wc to live-worker3
+website              27m         Normal    Completed                     job/can-it-start-29975522                                        Job completed
+website              26m         Normal    Started                       pod/can-it-start-29975523-8x78k                                  Container started
+website              26m         Normal    Pulled                        pod/can-it-start-29975523-8x78k                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              26m         Normal    Created                       pod/can-it-start-29975523-8x78k                                  Container created
+website              26m         Normal    SuccessfulCreate              job/can-it-start-29975523                                        Created pod: can-it-start-29975523-8x78k
+website              26m         Normal    Scheduled                     pod/can-it-start-29975523-8x78k                                  Successfully assigned website/can-it-start-29975523-8x78k to live-worker3
+website              26m         Normal    Completed                     job/can-it-start-29975523                                        Job completed
+website              25m         Normal    Scheduled                     pod/can-it-start-29975524-tfrbs                                  Successfully assigned website/can-it-start-29975524-tfrbs to live-worker3
+website              25m         Normal    Pulled                        pod/can-it-start-29975524-tfrbs                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              25m         Normal    Created                       pod/can-it-start-29975524-tfrbs                                  Container created
+website              25m         Normal    Started                       pod/can-it-start-29975524-tfrbs                                  Container started
+website              25m         Normal    SuccessfulCreate              job/can-it-start-29975524                                        Created pod: can-it-start-29975524-tfrbs
+website              25m         Normal    Completed                     job/can-it-start-29975524                                        Job completed
+gateway              24m         Normal    LeaderElection                lease/5b9825d2.gateway.envoyproxy.io                             envoy-gateway-6d6fc68b75-ml7lg_3ab79f2c-defa-4ddc-81f6-4eb5c4bc945b became leader
+default              24m         Normal    NodeNotReady                  node/live-worker2                                                Node live-worker2 status is now: NodeNotReady
+website              24m         Warning   NodeNotReady                  pod/website-74fb55d98-dmq84                                      Node is not ready
+argocd               24m         Normal    ResourceUpdated               application/website                                              Updated health status: Healthy -> Progressing (Caused by argoproj.io/Rollout:website/website)
+argocd               24m         Normal    ResourceUpdated               application/system                                               Updated health status: Healthy -> Progressing (Caused by argoproj.io/Application:argocd/logs, argoproj.io/Application:argocd/dashboard, argoproj.io/Application:argocd/website)
+gateway              24m         Warning   NodeNotReady                  pod/envoy-gateway-6d6fc68b75-4mwh2                               Node is not ready
+website              24m         Warning   NodeNotReady                  pod/database-a-1                                                 Node is not ready
+argocd               24m         Normal    ResourceUpdated               application/database-operator                                    Updated health status: Healthy -> Progressing (Caused by apps/Deployment:database-operator/database-operator-cloudnative-pg)
+kube-system          24m         Warning   NodeNotReady                  pod/kube-proxy-w8l88                                             Node is not ready
+monitoring           24m         Warning   NodeNotReady                  pod/monitoring-operator-cd5574fc7-669sk                          Node is not ready
+cert-manager         24m         Warning   NodeNotReady                  pod/cert-manager-webhook-7d46b4ff76-ppsz5                        Node is not ready
+gateway              24m         Warning   NodeNotReady                  pod/envoy-website-gateway-6d460f88-795494d9bb-98dk8              Node is not ready
+dashboard            24m         Warning   NodeNotReady                  pod/grafana-856894d479-dpn7x                                     Node is not ready
+kube-system          24m         Warning   NodeNotReady                  pod/kindnet-tcw77                                                Node is not ready
+monitoring           24m         Warning   NodeNotReady                  pod/monitoring-prometheus-node-exporter-kx4jf                    Node is not ready
+monitoring           24m         Warning   NodeNotReady                  pod/monitoring-kube-state-metrics-6689b7c79f-dz2zv               Node is not ready
+logs                 24m         Warning   NodeNotReady                  pod/store-0                                                      Node is not ready
+argocd               24m         Normal    ResourceUpdated               application/dashboard                                            Updated health status: Healthy -> Progressing (Caused by apps/Deployment:dashboard/grafana)
+database-operator    24m         Warning   NodeNotReady                  pod/database-operator-cloudnative-pg-84dc5665d7-cgxsj            Node is not ready
+argocd               24m         Normal    ResourceUpdated               application/certificates                                         Updated health status: Healthy -> Progressing (Caused by apps/Deployment:cert-manager/cert-manager-webhook)
+argocd               24m         Normal    ResourceUpdated               application/logs                                                 Updated health status: Healthy -> Progressing (Caused by apps/StatefulSet:logs/store)
+argocd               24m         Normal    ResourceUpdated               application/monitoring                                           Updated health status: Healthy -> Progressing (Caused by apps/DaemonSet:monitoring/monitoring-prometheus-node-exporter, apps/Deployment:monitoring/monitoring-kube-state-metrics, apps/Deployment:monitoring/monitoring-operator)
+argocd               24m         Normal    ResourceUpdated               application/gateway                                              Updated health status: Healthy -> Progressing (Caused by apps/Deployment:gateway/envoy-gateway)
+argocd               24m         Normal    ResourceUpdated               application/website                                              Updated health status: Progressing -> Degraded (Caused by postgresql.cnpg.io/Cluster:website/database-a)
+website              24m         Normal    FailoverTarget                cluster/database-a                                               Failing over from database-a-1 to database-a-2
+website              24m         Normal    FailingOver                   cluster/database-a                                               Current primary isn't healthy, initiating a failover from database-a-1
+argocd               24m         Normal    ResourceUpdated               application/system                                               Updated health status: Progressing -> Degraded (Caused by argoproj.io/Application:argocd/website)
+website              24m         Normal    SuccessfulCreate              job/can-it-start-29975525                                        Created pod: can-it-start-29975525-rzhfk
+website              24m         Normal    Scheduled                     pod/can-it-start-29975525-rzhfk                                  Successfully assigned website/can-it-start-29975525-rzhfk to live-worker3
+website              24m         Normal    Pulled                        pod/can-it-start-29975525-rzhfk                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              24m         Normal    Created                       pod/can-it-start-29975525-rzhfk                                  Container created
+website              24m         Normal    Started                       pod/can-it-start-29975525-rzhfk                                  Container started
+website              24m         Warning   BackoffLimitExceeded          job/can-it-start-29975525                                        Job has reached the specified backoff limit
+website              24m         Normal    TaintManagerEviction          pod/database-a-1                                                 Marking for deletion Pod website/database-a-1
+dashboard            24m         Normal    TaintManagerEviction          pod/grafana-856894d479-dpn7x                                     Marking for deletion Pod dashboard/grafana-856894d479-dpn7x
+monitoring           24m         Normal    SuccessfulCreate              replicaset/monitoring-operator-cd5574fc7                         Created pod: monitoring-operator-cd5574fc7-j2vrm
+gateway              24m         Normal    TaintManagerEviction          pod/envoy-gateway-6d6fc68b75-4mwh2                               Marking for deletion Pod gateway/envoy-gateway-6d6fc68b75-4mwh2
+website              24m         Normal    TaintManagerEviction          pod/website-74fb55d98-dmq84                                      Marking for deletion Pod website/website-74fb55d98-dmq84
+website              24m         Normal    SuccessfulCreate              replicaset/website-74fb55d98                                     Created pod: website-74fb55d98-7zwn6
+backup-store         24m         Normal    TaintManagerEviction          pod/make-bucket-tbqtr                                            Marking for deletion Pod backup-store/make-bucket-tbqtr
+gateway              24m         Normal    SuccessfulCreate              replicaset/envoy-gateway-6d6fc68b75                              Created pod: envoy-gateway-6d6fc68b75-jrnzj
+gateway              24m         Normal    TaintManagerEviction          pod/envoy-website-gateway-6d460f88-795494d9bb-98dk8              Marking for deletion Pod gateway/envoy-website-gateway-6d460f88-795494d9bb-98dk8
+gateway              24m         Normal    Scheduled                     pod/envoy-website-gateway-6d460f88-795494d9bb-wh5sz              Successfully assigned gateway/envoy-website-gateway-6d460f88-795494d9bb-wh5sz to live-worker
+backup-store         24m         Normal    TaintManagerEviction          pod/make-bucket-tbqtr                                            Cancelling deletion of Pod backup-store/make-bucket-tbqtr
+gateway              24m         Normal    SuccessfulCreate              replicaset/envoy-website-gateway-6d460f88-795494d9bb             Created pod: envoy-website-gateway-6d460f88-795494d9bb-wh5sz
+backup-store         24m         Normal    TaintManagerEviction          pod/make-keys-kfmb9                                              Marking for deletion Pod backup-store/make-keys-kfmb9
+database-operator    24m         Normal    SuccessfulCreate              replicaset/database-operator-cloudnative-pg-84dc5665d7           Created pod: database-operator-cloudnative-pg-84dc5665d7-qn4w2
+cert-manager         24m         Normal    Scheduled                     pod/cert-manager-webhook-7d46b4ff76-fn26b                        Successfully assigned cert-manager/cert-manager-webhook-7d46b4ff76-fn26b to live-worker3
+monitoring           24m         Normal    Scheduled                     pod/monitoring-operator-cd5574fc7-j2vrm                          Successfully assigned monitoring/monitoring-operator-cd5574fc7-j2vrm to live-worker3
+cert-manager         24m         Normal    TaintManagerEviction          pod/cert-manager-webhook-7d46b4ff76-ppsz5                        Marking for deletion Pod cert-manager/cert-manager-webhook-7d46b4ff76-ppsz5
+database-operator    24m         Normal    Scheduled                     pod/database-operator-cloudnative-pg-84dc5665d7-qn4w2            Successfully assigned database-operator/database-operator-cloudnative-pg-84dc5665d7-qn4w2 to live-worker
+monitoring           24m         Normal    TaintManagerEviction          pod/monitoring-operator-cd5574fc7-669sk                          Marking for deletion Pod monitoring/monitoring-operator-cd5574fc7-669sk
+website              24m         Normal    Created                       pod/website-74fb55d98-7zwn6                                      Container created
+database-operator    24m         Normal    TaintManagerEviction          pod/database-operator-cloudnative-pg-84dc5665d7-cgxsj            Marking for deletion Pod database-operator/database-operator-cloudnative-pg-84dc5665d7-cgxsj
+website              24m         Normal    Pulled                        pod/website-74fb55d98-7zwn6                                      Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+dashboard            24m         Normal    SuccessfulCreate              replicaset/grafana-856894d479                                    Created pod: grafana-856894d479-dgb5n
+website              24m         Normal    Scheduled                     pod/website-74fb55d98-7zwn6                                      Successfully assigned website/website-74fb55d98-7zwn6 to live-worker
+website              24m         Normal    TaintManagerEviction          pod/make-secrets-zhw9s                                           Marking for deletion Pod website/make-secrets-zhw9s
+gateway              24m         Normal    Scheduled                     pod/envoy-gateway-6d6fc68b75-jrnzj                               Successfully assigned gateway/envoy-gateway-6d6fc68b75-jrnzj to live-worker
+logs                 24m         Normal    TaintManagerEviction          pod/store-0                                                      Marking for deletion Pod logs/store-0
+monitoring           24m         Normal    TaintManagerEviction          pod/monitoring-kube-state-metrics-6689b7c79f-dz2zv               Marking for deletion Pod monitoring/monitoring-kube-state-metrics-6689b7c79f-dz2zv
+monitoring           24m         Normal    Scheduled                     pod/monitoring-kube-state-metrics-6689b7c79f-m9925               Successfully assigned monitoring/monitoring-kube-state-metrics-6689b7c79f-m9925 to live-worker3
+cert-manager         24m         Normal    SuccessfulCreate              replicaset/cert-manager-webhook-7d46b4ff76                       Created pod: cert-manager-webhook-7d46b4ff76-fn26b
+monitoring           24m         Normal    SuccessfulCreate              replicaset/monitoring-kube-state-metrics-6689b7c79f              Created pod: monitoring-kube-state-metrics-6689b7c79f-m9925
+dashboard            24m         Normal    Scheduled                     pod/grafana-856894d479-dgb5n                                     Successfully assigned dashboard/grafana-856894d479-dgb5n to live-worker3
+cert-manager         24m         Normal    Pulling                       pod/cert-manager-webhook-7d46b4ff76-fn26b                        Pulling image "quay.io/jetstack/cert-manager-webhook:v1.22.0"
+website              24m         Warning   Unhealthy                     pod/website-74fb55d98-7zwn6                                      Startup probe failed: Get "http://10.244.1.16:3000/api/ready": dial tcp 10.244.1.16:3000: connect: connection refused
+website              24m         Normal    Started                       pod/website-74fb55d98-7zwn6                                      Container started
+database-operator    24m         Normal    Pulled                        pod/database-operator-cloudnative-pg-84dc5665d7-qn4w2            Container image "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0" already present on machine and can be accessed by the pod
+database-operator    24m         Normal    Created                       pod/database-operator-cloudnative-pg-84dc5665d7-qn4w2            Container created
+monitoring           24m         Normal    Pulling                       pod/monitoring-operator-cd5574fc7-j2vrm                          Pulling image "quay.io/prometheus-operator/prometheus-operator:v0.96.0"
+gateway              24m         Normal    Pulled                        pod/envoy-gateway-6d6fc68b75-jrnzj                               Container image "docker.io/envoyproxy/gateway:v1.10.1" already present on machine and can be accessed by the pod
+gateway              24m         Normal    Created                       pod/envoy-gateway-6d6fc68b75-jrnzj                               Container created
+monitoring           24m         Normal    Pulling                       pod/monitoring-kube-state-metrics-6689b7c79f-m9925               Pulling image "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0"
+dashboard            24m         Normal    Pulling                       pod/grafana-856894d479-dgb5n                                     Pulling image "docker.io/grafana/grafana:13.4.1"
+database-operator    24m         Normal    Started                       pod/database-operator-cloudnative-pg-84dc5665d7-qn4w2            Container started
+gateway              24m         Normal    Pulling                       pod/envoy-website-gateway-6d460f88-795494d9bb-wh5sz              Pulling image "docker.io/envoyproxy/envoy:distroless-v1.40.2@sha256:09ca6f2140a61ad8df11779a4a30d52b48433d444466328494f9188c9c35eded"
+gateway              24m         Normal    Started                       pod/envoy-gateway-6d6fc68b75-jrnzj                               Container started
+gateway              24m         Warning   Unhealthy                     pod/envoy-gateway-6d6fc68b75-jrnzj                               Startup probe failed: Get "http://10.244.1.19:8081/healthz": dial tcp 10.244.1.19:8081: connect: connection refused
+monitoring           24m         Normal    Started                       pod/monitoring-operator-cd5574fc7-j2vrm                          Container started
+monitoring           24m         Normal    Created                       pod/monitoring-operator-cd5574fc7-j2vrm                          Container created
+monitoring           24m         Warning   Unhealthy                     pod/monitoring-operator-cd5574fc7-j2vrm                          Readiness probe failed: Get "https://10.244.2.52:10250/healthz": dial tcp 10.244.2.52:10250: connect: connection refused
+monitoring           24m         Normal    Pulled                        pod/monitoring-operator-cd5574fc7-j2vrm                          Successfully pulled image "quay.io/prometheus-operator/prometheus-operator:v0.96.0" in 2.311s (2.311s including waiting). Image size: 22834764 bytes.
+gateway              24m         Normal    Created                       pod/envoy-website-gateway-6d460f88-795494d9bb-wh5sz              Container created
+gateway              24m         Normal    Created                       pod/envoy-website-gateway-6d460f88-795494d9bb-wh5sz              Container created
+argocd               24m         Normal    ResourceUpdated               application/gateway                                              Updated health status: Progressing -> Healthy
+website              24m         Warning   Unhealthy                     pod/website-74fb55d98-7zwn6                                      Startup probe failed: Get "http://10.244.1.16:3000/api/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+gateway              24m         Normal    Started                       pod/envoy-website-gateway-6d460f88-795494d9bb-wh5sz              Container started
+gateway              24m         Normal    Pulled                        pod/envoy-website-gateway-6d460f88-795494d9bb-wh5sz              Successfully pulled image "docker.io/envoyproxy/envoy:distroless-v1.40.2@sha256:09ca6f2140a61ad8df11779a4a30d52b48433d444466328494f9188c9c35eded" in 3.265s (3.265s including waiting). Image size: 44052228 bytes.
+gateway              24m         Normal    Pulled                        pod/envoy-website-gateway-6d460f88-795494d9bb-wh5sz              Container image "docker.io/envoyproxy/gateway:v1.10.1" already present on machine and can be accessed by the pod
+gateway              24m         Normal    Started                       pod/envoy-website-gateway-6d460f88-795494d9bb-wh5sz              Container started
+monitoring           24m         Normal    Pulled                        pod/monitoring-kube-state-metrics-6689b7c79f-m9925               Successfully pulled image "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0" in 1.591s (3.828s including waiting). Image size: 19898464 bytes.
+monitoring           24m         Normal    Started                       pod/monitoring-kube-state-metrics-6689b7c79f-m9925               Container started
+monitoring           24m         Normal    Created                       pod/monitoring-kube-state-metrics-6689b7c79f-m9925               Container created
+argocd               23m         Normal    ResourceUpdated               application/database-operator                                    Updated health status: Progressing -> Healthy
+default              23m         Normal    NodeReady                     node/live-worker2                                                Node live-worker2 status is now: NodeReady
+default              23m         Normal    Starting                      node/live-worker2                                                Starting kubelet.
+default              23m         Normal    NodeHasSufficientPID          node/live-worker2                                                Node live-worker2 status is now: NodeHasSufficientPID
+default              23m         Normal    NodeHasNoDiskPressure         node/live-worker2                                                Node live-worker2 status is now: NodeHasNoDiskPressure
+default              23m         Normal    NodeHasSufficientMemory       node/live-worker2                                                Node live-worker2 status is now: NodeHasSufficientMemory
+default              23m         Normal    NodeAllocatableEnforced       node/live-worker2                                                Updated Node Allocatable limit across pods
+gateway              23m         Warning   FailedMount                   pod/envoy-website-gateway-6d460f88-795494d9bb-98dk8              MountVolume.SetUp failed for volume "sds" : object "gateway"/"envoy-website-gateway-6d460f88" not registered
+cert-manager         23m         Warning   FailedMount                   pod/cert-manager-webhook-7d46b4ff76-ppsz5                        MountVolume.SetUp failed for volume "kube-api-access-7x9wg" : object "cert-manager"/"kube-root-ca.crt" not registered
+database-operator    23m         Warning   FailedMount                   pod/database-operator-cloudnative-pg-84dc5665d7-cgxsj            MountVolume.SetUp failed for volume "webhook-certificates" : object "database-operator"/"cnpg-webhook-cert" not registered
+dashboard            23m         Warning   FailedMount                   pod/grafana-856894d479-dpn7x                                     MountVolume.SetUp failed for volume "sources" : object "dashboard"/"sources-d79hcg7tkc" not registered
+dashboard            23m         Warning   FailedMount                   pod/grafana-856894d479-dpn7x                                     MountVolume.SetUp failed for volume "pages" : object "dashboard"/"pages-cbc82b7dtt" not registered
+monitoring           23m         Warning   FailedMount                   pod/monitoring-kube-state-metrics-6689b7c79f-dz2zv               MountVolume.SetUp failed for volume "kube-api-access-2gwkh" : object "monitoring"/"kube-root-ca.crt" not registered
+website              23m         Warning   FailedMount                   pod/database-a-1                                                 MountVolume.SetUp failed for volume "kube-api-access" : object "website"/"kube-root-ca.crt" not registered
+gateway              23m         Warning   FailedMount                   pod/envoy-gateway-6d6fc68b75-4mwh2                               MountVolume.SetUp failed for volume "envoy-gateway-config" : object "gateway"/"envoy-gateway-config" not registered
+gateway              23m         Warning   FailedMount                   pod/envoy-gateway-6d6fc68b75-4mwh2                               MountVolume.SetUp failed for volume "certs" : object "gateway"/"envoy-gateway" not registered
+gateway              23m         Warning   FailedMount                   pod/envoy-gateway-6d6fc68b75-4mwh2                               MountVolume.SetUp failed for volume "kube-api-access-f2ddx" : object "gateway"/"kube-root-ca.crt" not registered
+gateway              23m         Warning   FailedMount                   pod/envoy-website-gateway-6d460f88-795494d9bb-98dk8              MountVolume.SetUp failed for volume "certs" : object "gateway"/"envoy" not registered
+logs                 23m         Warning   FailedMount                   pod/store-0                                                      MountVolume.SetUp failed for volume "config" : object "logs"/"store-c964tm24gh" not registered
+database-operator    23m         Warning   FailedMount                   pod/database-operator-cloudnative-pg-84dc5665d7-cgxsj            MountVolume.SetUp failed for volume "kube-api-access-njdz2" : object "database-operator"/"kube-root-ca.crt" not registered
+monitoring           23m         Warning   FailedMount                   pod/monitoring-operator-cd5574fc7-669sk                          MountVolume.SetUp failed for volume "kube-api-access-kcs7l" : object "monitoring"/"kube-root-ca.crt" not registered
+monitoring           23m         Warning   FailedMount                   pod/monitoring-operator-cd5574fc7-669sk                          MountVolume.SetUp failed for volume "tls-secret" : object "monitoring"/"monitoring-admission" not registered
+kube-system          23m         Normal    SandboxChanged                pod/kindnet-tcw77                                                Pod sandbox changed, it will be killed and re-created.
+kube-system          23m         Normal    Started                       pod/kube-proxy-w8l88                                             Container started
+monitoring           23m         Normal    Started                       pod/monitoring-prometheus-node-exporter-kx4jf                    Container started
+cert-manager         23m         Normal    Created                       pod/cert-manager-webhook-7d46b4ff76-fn26b                        Container created
+monitoring           23m         Normal    Pulled                        pod/monitoring-prometheus-node-exporter-kx4jf                    Container image "quay.io/prometheus/node-exporter:v1.13.1-distroless" already present on machine and can be accessed by the pod
+kube-system          23m         Normal    Pulled                        pod/kindnet-tcw77                                                Container image "docker.io/kindest/kindnetd:v20260820-69b56db7" already present on machine and can be accessed by the pod
+kube-system          23m         Normal    Created                       pod/kindnet-tcw77                                                Container created
+kube-system          23m         Normal    Started                       pod/kindnet-tcw77                                                Container started
+kube-system          23m         Normal    SandboxChanged                pod/kube-proxy-w8l88                                             Pod sandbox changed, it will be killed and re-created.
+kube-system          23m         Normal    Pulled                        pod/kube-proxy-w8l88                                             Container image "registry.k8s.io/kube-proxy:v1.37.0" already present on machine and can be accessed by the pod
+kube-system          23m         Normal    Created                       pod/kube-proxy-w8l88                                             Container created
+monitoring           23m         Normal    Created                       pod/monitoring-prometheus-node-exporter-kx4jf                    Container created
+logs                 23m         Normal    SuccessfulCreate              statefulset/store                                                Create Pod store-0 in StatefulSet store successful
+cert-manager         23m         Normal    Pulled                        pod/cert-manager-webhook-7d46b4ff76-fn26b                        Successfully pulled image "quay.io/jetstack/cert-manager-webhook:v1.22.0" in 3.56s (7.311s including waiting). Image size: 21325400 bytes.
+monitoring           23m         Normal    SandboxChanged                pod/monitoring-prometheus-node-exporter-kx4jf                    Pod sandbox changed, it will be killed and re-created.
+logs                 23m         Normal    Scheduled                     pod/store-0                                                      Successfully assigned logs/store-0 to live-worker2
+logs                 23m         Normal    Pulled                        pod/store-0                                                      Container image "docker.io/grafana/loki:3.7.11" already present on machine and can be accessed by the pod
+logs                 23m         Normal    Created                       pod/store-0                                                      Container created
+logs                 23m         Normal    Started                       pod/store-0                                                      Container started
+cert-manager         23m         Normal    Started                       pod/cert-manager-webhook-7d46b4ff76-fn26b                        Container started
+website              23m         Normal    Scheduled                     pod/database-a-1                                                 Successfully assigned website/database-a-1 to live-worker2
+website              23m         Normal    Pulled                        pod/database-a-1                                                 Container image "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0" already present on machine and can be accessed by the pod
+website              23m         Normal    Created                       pod/database-a-1                                                 Container created
+website              23m         Normal    Started                       pod/database-a-1                                                 Container started
+website              23m         Normal    Pulled                        pod/database-a-1                                                 Container image "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.16.0" already present on machine and can be accessed by the pod
+logs                 23m         Normal    TaintManagerEviction          pod/store-0                                                      Cancelling deletion of Pod logs/store-0
+website              23m         Normal    TaintManagerEviction          pod/database-a-1                                                 Cancelling deletion of Pod website/database-a-1
+website              23m         Normal    Created                       pod/database-a-1                                                 Container created
+website              23m         Normal    Started                       pod/database-a-1                                                 Container started
+argocd               23m         Normal    ResourceUpdated               application/certificates                                         Updated health status: Progressing -> Healthy
+argocd               23m         Normal    ResourceUpdated               application/monitoring                                           Updated health status: Progressing -> Healthy
+dashboard            23m         Normal    Pulled                        pod/grafana-856894d479-dgb5n                                     Successfully pulled image "docker.io/grafana/grafana:13.4.1" in 12.547s (19.851s including waiting). Image size: 517205881 bytes.
+dashboard            23m         Normal    Created                       pod/grafana-856894d479-dgb5n                                     Container created
+dashboard            23m         Normal    Started                       pod/grafana-856894d479-dgb5n                                     Container started
+logs                 23m         Warning   Unhealthy                     pod/store-0                                                      Readiness probe failed: HTTP probe failed with statuscode: 503
+argocd               23m         Normal    ResourceUpdated               application/logs                                                 Updated health status: Progressing -> Healthy
+dashboard            23m         Warning   Unhealthy                     pod/grafana-856894d479-dgb5n                                     Readiness probe failed: Get "http://10.244.2.55:3000/api/health": dial tcp 10.244.2.55:3000: connect: connection refused
+argocd               23m         Normal    ResourceUpdated               application/dashboard                                            Updated health status: Progressing -> Healthy
+argocd               23m         Normal    ResourceUpdated               application/system                                               Updated health status: Degraded -> Healthy
+website              23m         Normal    Scheduled                     pod/can-it-start-29975526-ktm5z                                  Successfully assigned website/can-it-start-29975526-ktm5z to live-worker2
+website              23m         Normal    Pulled                        pod/can-it-start-29975526-ktm5z                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              23m         Normal    Created                       pod/can-it-start-29975526-ktm5z                                  Container created
+website              23m         Normal    Started                       pod/can-it-start-29975526-ktm5z                                  Container started
+website              23m         Normal    SuccessfulCreate              job/can-it-start-29975526                                        Created pod: can-it-start-29975526-ktm5z
+argocd               23m         Normal    ResourceUpdated               application/website                                              Updated health status: Degraded -> Healthy
+website              23m         Normal    Completed                     job/can-it-start-29975526                                        Job completed
+website              22m         Normal    Pulled                        pod/can-it-start-29975527-w8cbx                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              22m         Normal    Started                       pod/can-it-start-29975527-w8cbx                                  Container started
+website              22m         Normal    Created                       pod/can-it-start-29975527-w8cbx                                  Container created
+website              22m         Normal    SuccessfulCreate              job/can-it-start-29975527                                        Created pod: can-it-start-29975527-w8cbx
+website              22m         Normal    Scheduled                     pod/can-it-start-29975527-w8cbx                                  Successfully assigned website/can-it-start-29975527-w8cbx to live-worker2
+website              22m         Normal    Killing                       pod/website-74fb55d98-7zwn6                                      Stopping container website
+website              22m         Normal    SuccessfulDelete              replicaset/website-74fb55d98                                     Deleted pod: website-74fb55d98-7zwn6
+website              22m         Normal    Completed                     job/can-it-start-29975527                                        Job completed
+website              21m         Normal    SuccessfulCreate              replicaset/website-74fb55d98                                     Created pod: website-74fb55d98-fwr9s
+website              21m         Normal    Scheduled                     pod/website-74fb55d98-fwr9s                                      Successfully assigned website/website-74fb55d98-fwr9s to live-worker2
+argocd               21m         Normal    ResourceUpdated               application/system                                               Updated health status: Healthy -> Progressing (Caused by argoproj.io/Application:argocd/website)
+website              21m         Normal    Started                       pod/website-74fb55d98-fwr9s                                      Container started
+website              21m         Normal    Created                       pod/website-74fb55d98-fwr9s                                      Container created
+argocd               21m         Normal    ResourceUpdated               application/website                                              Updated health status: Healthy -> Progressing (Caused by argoproj.io/Rollout:website/website)
+website              21m         Normal    Pulled                        pod/website-74fb55d98-fwr9s                                      Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              21m         Warning   Unhealthy                     pod/website-74fb55d98-fwr9s                                      Startup probe failed: Get "http://10.244.3.6:3000/api/ready": dial tcp 10.244.3.6:3000: connect: connection refused
+argocd               21m         Normal    ResourceUpdated               application/system                                               Updated health status: Progressing -> Healthy
+argocd               21m         Normal    ResourceUpdated               application/website                                              Updated health status: Progressing -> Healthy
+website              21m         Normal    Pulled                        pod/can-it-start-29975528-4zvvw                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              21m         Normal    Scheduled                     pod/can-it-start-29975528-4zvvw                                  Successfully assigned website/can-it-start-29975528-4zvvw to live-worker2
+website              21m         Normal    Created                       pod/can-it-start-29975528-4zvvw                                  Container created
+website              21m         Normal    Started                       pod/can-it-start-29975528-4zvvw                                  Container started
+website              21m         Normal    SuccessfulCreate              job/can-it-start-29975528                                        Created pod: can-it-start-29975528-4zvvw
+website              21m         Normal    Completed                     job/can-it-start-29975528                                        Job completed
+website              20m         Normal    Pulled                        pod/can-it-start-29975529-wzjww                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              20m         Normal    Created                       pod/can-it-start-29975529-wzjww                                  Container created
+website              20m         Normal    Started                       pod/can-it-start-29975529-wzjww                                  Container started
+website              20m         Normal    Scheduled                     pod/can-it-start-29975529-wzjww                                  Successfully assigned website/can-it-start-29975529-wzjww to live-worker2
+website              20m         Normal    SuccessfulCreate              job/can-it-start-29975529                                        Created pod: can-it-start-29975529-wzjww
+website              20m         Normal    Completed                     job/can-it-start-29975529                                        Job completed
+website              19m         Normal    Started                       pod/can-it-start-29975530-f58h4                                  Container started
+website              19m         Normal    SuccessfulCreate              job/can-it-start-29975530                                        Created pod: can-it-start-29975530-f58h4
+website              19m         Normal    Created                       pod/can-it-start-29975530-f58h4                                  Container created
+website              19m         Normal    Pulled                        pod/can-it-start-29975530-f58h4                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              19m         Normal    Scheduled                     pod/can-it-start-29975530-f58h4                                  Successfully assigned website/can-it-start-29975530-f58h4 to live-worker2
+argocd               19m         Normal    ResourceUpdated               application/website                                              Updated health status: Healthy -> Unknown (Caused by postgresql.cnpg.io/Cluster:website/database-a)
+website              19m         Normal    Completed                     job/can-it-start-29975530                                        Job completed
+website              19m         Warning   Unhealthy                     pod/database-a-1                                                 Startup probe failed: Get "https://10.244.3.3:8000/startupz": dial tcp 10.244.3.3:8000: connect: connection refused
+website              18m         Normal    Killing                       pod/website-74fb55d98-bpflt                                      Stopping container website
+website              18m         Normal    SuccessfulDelete              replicaset/website-74fb55d98                                     Deleted pod: website-74fb55d98-bpflt
+website              18m         Warning   BackOff                       pod/database-a-1                                                 Back-off restarting failed container postgres in pod database-a-1_website(3354d482-cb0c-4302-91ee-7e5369da7f8b)
+website              18m         Normal    Scheduled                     pod/can-it-start-29975531-bmskn                                  Successfully assigned website/can-it-start-29975531-bmskn to live-worker2
+website              18m         Normal    Started                       pod/can-it-start-29975531-bmskn                                  Container started
+website              18m         Normal    SuccessfulCreate              job/can-it-start-29975531                                        Created pod: can-it-start-29975531-bmskn
+website              18m         Normal    Pulled                        pod/can-it-start-29975531-bmskn                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              18m         Normal    Created                       pod/can-it-start-29975531-bmskn                                  Container created
+website              18m         Normal    Completed                     job/can-it-start-29975531                                        Job completed
+website              17m         Normal    Pulled                        pod/database-a-1                                                 Container image "ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie" already present on machine and can be accessed by the pod
+website              17m         Normal    Created                       pod/database-a-1                                                 Container created
+website              17m         Normal    Started                       pod/database-a-1                                                 Container started
+website              17m         Normal    Scheduled                     pod/can-it-start-29975532-2vj2p                                  Successfully assigned website/can-it-start-29975532-2vj2p to live-worker2
+website              17m         Normal    Pulled                        pod/can-it-start-29975532-2vj2p                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              17m         Normal    SuccessfulCreate              job/can-it-start-29975532                                        Created pod: can-it-start-29975532-2vj2p
+website              17m         Normal    Started                       pod/can-it-start-29975532-2vj2p                                  Container started
+website              17m         Normal    Created                       pod/can-it-start-29975532-2vj2p                                  Container created
+website              17m         Normal    Completed                     job/can-it-start-29975532                                        Job completed
+website              17m         Warning   Unhealthy                     pod/database-a-1                                                 Readiness probe failed: HTTP probe failed with statuscode: 500
+argocd               17m         Normal    ResourceUpdated               application/website                                              Updated health status: Unknown -> Healthy
+website              16m         Normal    SuccessfulCreate              job/can-it-start-29975533                                        Created pod: can-it-start-29975533-t459g
+website              16m         Normal    Pulled                        pod/can-it-start-29975533-t459g                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              16m         Normal    Created                       pod/can-it-start-29975533-t459g                                  Container created
+website              16m         Normal    Started                       pod/can-it-start-29975533-t459g                                  Container started
+website              16m         Normal    Scheduled                     pod/can-it-start-29975533-t459g                                  Successfully assigned website/can-it-start-29975533-t459g to live-worker2
+website              16m         Normal    Completed                     job/can-it-start-29975533                                        Job completed
+website              15m         Normal    Scheduled                     pod/can-it-start-29975534-pq25f                                  Successfully assigned website/can-it-start-29975534-pq25f to live-worker2
+website              15m         Normal    Pulled                        pod/can-it-start-29975534-pq25f                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              15m         Normal    Created                       pod/can-it-start-29975534-pq25f                                  Container created
+website              15m         Normal    Started                       pod/can-it-start-29975534-pq25f                                  Container started
+website              15m         Normal    SuccessfulCreate              job/can-it-start-29975534                                        Created pod: can-it-start-29975534-pq25f
+website              15m         Normal    Completed                     job/can-it-start-29975534                                        Job completed
+website              14m         Normal    SuccessfulCreate              job/can-it-start-29975535                                        Created pod: can-it-start-29975535-t46wz
+website              14m         Normal    Started                       pod/can-it-start-29975535-t46wz                                  Container started
+website              14m         Normal    Created                       pod/can-it-start-29975535-t46wz                                  Container created
+website              14m         Normal    Pulled                        pod/can-it-start-29975535-t46wz                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              14m         Normal    Scheduled                     pod/can-it-start-29975535-t46wz                                  Successfully assigned website/can-it-start-29975535-t46wz to live-worker2
+website              14m         Normal    Completed                     job/can-it-start-29975535                                        Job completed
+website              13m         Normal    Scheduled                     pod/can-it-start-29975536-47csr                                  Successfully assigned website/can-it-start-29975536-47csr to live-worker2
+website              13m         Normal    SuccessfulCreate              job/can-it-start-29975536                                        Created pod: can-it-start-29975536-47csr
+website              13m         Normal    Started                       pod/can-it-start-29975536-47csr                                  Container started
+website              13m         Normal    Created                       pod/can-it-start-29975536-47csr                                  Container created
+website              13m         Normal    Pulled                        pod/can-it-start-29975536-47csr                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              13m         Normal    Completed                     job/can-it-start-29975536                                        Job completed
+website              12m         Normal    Created                       pod/can-it-start-29975537-msqgp                                  Container created
+website              12m         Normal    Scheduled                     pod/can-it-start-29975537-msqgp                                  Successfully assigned website/can-it-start-29975537-msqgp to live-worker2
+website              12m         Normal    SuccessfulCreate              job/can-it-start-29975537                                        Created pod: can-it-start-29975537-msqgp
+website              12m         Normal    Started                       pod/can-it-start-29975537-msqgp                                  Container started
+website              12m         Normal    Pulled                        pod/can-it-start-29975537-msqgp                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              12m         Normal    Completed                     job/can-it-start-29975537                                        Job completed
+website              11m         Normal    SuccessfulCreate              job/can-it-start-29975538                                        Created pod: can-it-start-29975538-x9lq6
+website              11m         Normal    Scheduled                     pod/can-it-start-29975538-x9lq6                                  Successfully assigned website/can-it-start-29975538-x9lq6 to live-worker2
+website              11m         Normal    Started                       pod/can-it-start-29975538-x9lq6                                  Container started
+website              11m         Normal    Created                       pod/can-it-start-29975538-x9lq6                                  Container created
+website              11m         Normal    Pulled                        pod/can-it-start-29975538-x9lq6                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              11m         Normal    Completed                     job/can-it-start-29975538                                        Job completed
+website              10m         Normal    Scheduled                     pod/website-74fb55d98-pfhzt                                      Successfully assigned website/website-74fb55d98-pfhzt to live-worker2
+website              10m         Normal    SuccessfulCreate              replicaset/website-74fb55d98                                     Created pod: website-74fb55d98-qxwb9
+website              10m         Normal    SuccessfulCreate              replicaset/website-74fb55d98                                     Created pod: website-74fb55d98-pfhzt
+website              10m         Normal    SuccessfulRescale             horizontalpodautoscaler/website                                  New size: 5; reason: cpu resource above target
+website              10m         Normal    ScalingReplicaSet             rollout/website                                                  Scaled up ReplicaSet website-74fb55d98 (revision 1) from 3 to 5
+website              10m         Normal    Scheduled                     pod/website-74fb55d98-qxwb9                                      Successfully assigned website/website-74fb55d98-qxwb9 to live-worker3
+website              10m         Normal    Started                       pod/website-74fb55d98-qxwb9                                      Container started
+website              10m         Normal    Pulled                        pod/website-74fb55d98-pfhzt                                      Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              10m         Normal    Started                       pod/website-74fb55d98-pfhzt                                      Container started
+website              10m         Warning   Unhealthy                     pod/website-74fb55d98-pfhzt                                      Startup probe failed: Get "http://10.244.3.18:3000/api/ready": dial tcp 10.244.3.18:3000: connect: connection refused
+argocd               10m         Normal    ResourceUpdated               application/website                                              Updated health status: Healthy -> Progressing (Caused by argoproj.io/Rollout:website/website)
+website              10m         Warning   Unhealthy                     pod/website-74fb55d98-qxwb9                                      Startup probe failed: Get "http://10.244.2.56:3000/api/ready": dial tcp 10.244.2.56:3000: connect: connection refused
+website              10m         Normal    Created                       pod/website-74fb55d98-pfhzt                                      Container created
+website              10m         Normal    Created                       pod/website-74fb55d98-qxwb9                                      Container created
+website              10m         Normal    Pulled                        pod/website-74fb55d98-qxwb9                                      Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+argocd               10m         Normal    ResourceUpdated               application/system                                               Updated health status: Healthy -> Progressing (Caused by argoproj.io/Application:argocd/website)
+argocd               10m         Normal    ResourceUpdated               application/system                                               Updated health status: Progressing -> Healthy
+argocd               10m         Normal    ResourceUpdated               application/website                                              Updated health status: Progressing -> Healthy
+website              10m         Normal    SuccessfulCreate              job/can-it-start-29975539                                        Created pod: can-it-start-29975539-87vln
+website              10m         Normal    Scheduled                     pod/can-it-start-29975539-87vln                                  Successfully assigned website/can-it-start-29975539-87vln to live-worker2
+website              10m         Normal    Started                       pod/can-it-start-29975539-87vln                                  Container started
+website              10m         Normal    Created                       pod/can-it-start-29975539-87vln                                  Container created
+website              10m         Normal    Pulled                        pod/can-it-start-29975539-87vln                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              10m         Normal    Completed                     job/can-it-start-29975539                                        Job completed
+website              9m17s       Normal    Started                       pod/can-it-start-29975540-pm762                                  Container started
+website              9m17s       Normal    Pulled                        pod/can-it-start-29975540-pm762                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              9m17s       Normal    SuccessfulCreate              job/can-it-start-29975540                                        Created pod: can-it-start-29975540-pm762
+website              9m17s       Normal    Created                       pod/can-it-start-29975540-pm762                                  Container created
+website              9m17s       Normal    Scheduled                     pod/can-it-start-29975540-pm762                                  Successfully assigned website/can-it-start-29975540-pm762 to live-worker2
+website              9m14s       Normal    Completed                     job/can-it-start-29975540                                        Job completed
+website              8m17s       Normal    Started                       pod/can-it-start-29975541-b2gd2                                  Container started
+website              8m17s       Normal    Scheduled                     pod/can-it-start-29975541-b2gd2                                  Successfully assigned website/can-it-start-29975541-b2gd2 to live-worker2
+website              8m17s       Normal    Pulled                        pod/can-it-start-29975541-b2gd2                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              8m17s       Normal    Created                       pod/can-it-start-29975541-b2gd2                                  Container created
+website              8m17s       Normal    SuccessfulCreate              job/can-it-start-29975541                                        Created pod: can-it-start-29975541-b2gd2
+website              8m14s       Normal    Completed                     job/can-it-start-29975541                                        Job completed
+website              7m17s       Normal    Created                       pod/can-it-start-29975542-758bg                                  Container created
+website              7m17s       Normal    SuccessfulCreate              job/can-it-start-29975542                                        Created pod: can-it-start-29975542-758bg
+website              7m17s       Normal    Started                       pod/can-it-start-29975542-758bg                                  Container started
+website              7m17s       Normal    Pulled                        pod/can-it-start-29975542-758bg                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              7m17s       Normal    Scheduled                     pod/can-it-start-29975542-758bg                                  Successfully assigned website/can-it-start-29975542-758bg to live-worker2
+website              7m14s       Warning   BackoffLimitExceeded          job/can-it-start-29975542                                        Job has reached the specified backoff limit
+argocd               7m14s       Normal    ResourceUpdated               application/system                                               Updated health status: Healthy -> Degraded (Caused by argoproj.io/Application:argocd/website)
+argocd               7m14s       Normal    ResourceUpdated               application/website                                              Updated health status: Healthy -> Degraded (Caused by batch/CronJob:website/can-it-start)
+website              7m3s        Normal    Killing                       pod/website-74fb55d98-fwr9s                                      Stopping container website
+website              7m3s        Normal    SuccessfulCreate              replicaset/website-74fb55d98                                     Created pod: website-74fb55d98-jwdwx
+website              7m3s        Normal    Scheduled                     pod/website-74fb55d98-jwdwx                                      Successfully assigned website/website-74fb55d98-jwdwx to live-worker2
+website              7m2s        Normal    Created                       pod/website-74fb55d98-jwdwx                                      Container created
+website              7m2s        Normal    Pulled                        pod/website-74fb55d98-jwdwx                                      Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              7m2s        Normal    Started                       pod/website-74fb55d98-jwdwx                                      Container started
+website              7m1s        Warning   Unhealthy                     pod/website-74fb55d98-jwdwx                                      Startup probe failed: Get "http://10.244.3.23:3000/api/ready": dial tcp 10.244.3.23:3000: connect: connection refused
+website              6m49s       Warning   Unhealthy                     pod/website-74fb55d98-fwr9s                                      Readiness probe failed: Get "http://10.244.3.6:3000/api/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+website              6m43s       Normal    SuccessfulDelete              replicaset/website-74fb55d98                                     Deleted pod: website-74fb55d98-jwdwx
+website              6m43s       Normal    Killing                       pod/website-74fb55d98-jwdwx                                      Stopping container website
+website              6m43s       Warning   Unhealthy                     pod/website-74fb55d98-jwdwx                                      Startup probe failed: HTTP probe failed with statuscode: 503
+website              6m43s       Normal    ScalingReplicaSet             rollout/website                                                  Scaled down ReplicaSet website-74fb55d98 (revision 1) from 5 to 4
+website              6m43s       Normal    SuccessfulRescale             horizontalpodautoscaler/website                                  New size: 4; reason: All metrics below target
+website              6m17s       Normal    Scheduled                     pod/can-it-start-29975543-m4dsn                                  Successfully assigned website/can-it-start-29975543-m4dsn to live-worker2
+website              6m17s       Normal    Pulled                        pod/can-it-start-29975543-m4dsn                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              6m17s       Normal    Created                       pod/can-it-start-29975543-m4dsn                                  Container created
+website              6m17s       Normal    Started                       pod/can-it-start-29975543-m4dsn                                  Container started
+website              6m17s       Normal    SuccessfulCreate              job/can-it-start-29975543                                        Created pod: can-it-start-29975543-m4dsn
+argocd               6m17s       Normal    ResourceUpdated               application/system                                               Updated health status: Degraded -> Healthy
+argocd               6m17s       Normal    ResourceUpdated               application/website                                              Updated health status: Degraded -> Healthy
+website              6m14s       Normal    Completed                     job/can-it-start-29975543                                        Job completed
+website              6m14s       Normal    SawCompletedJob               cronjob/can-it-start                                             (combined from similar events): Saw completed job: can-it-start-29975543, condition: Complete
+website              5m43s       Normal    Starting                      backup/now-20261229082334                                        Starting backup for cluster database-a
+website              5m43s       Normal    Starting                      backup/now-20261229082334                                        Backup started
+website              5m17s       Normal    Scheduled                     pod/can-it-start-29975544-m2vw8                                  Successfully assigned website/can-it-start-29975544-m2vw8 to live-worker2
+website              5m17s       Normal    Pulled                        pod/can-it-start-29975544-m2vw8                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              5m17s       Normal    Created                       pod/can-it-start-29975544-m2vw8                                  Container created
+website              5m17s       Normal    Started                       pod/can-it-start-29975544-m2vw8                                  Container started
+website              5m17s       Normal    SuccessfulCreate              job/can-it-start-29975544                                        Created pod: can-it-start-29975544-m2vw8
+website              5m14s       Normal    Completed                     job/can-it-start-29975544                                        Job completed
+website              4m58s       Normal    SuccessfulDelete              replicaset/website-74fb55d98                                     Deleted pod: website-74fb55d98-qxwb9
+website              4m58s       Normal    Killing                       pod/website-74fb55d98-qxwb9                                      Stopping container website
+website              4m28s       Normal    Completed                     backup/now-20261229082334                                        Backup completed
+website              4m17s       Normal    Scheduled                     pod/can-it-start-29975545-bld6w                                  Successfully assigned website/can-it-start-29975545-bld6w to live-worker2
+website              4m17s       Normal    Pulled                        pod/can-it-start-29975545-bld6w                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              4m17s       Normal    SuccessfulCreate              job/can-it-start-29975545                                        Created pod: can-it-start-29975545-bld6w
+website              4m17s       Normal    Started                       pod/can-it-start-29975545-bld6w                                  Container started
+website              4m17s       Normal    Created                       pod/can-it-start-29975545-bld6w                                  Container created
+website              4m14s       Normal    Completed                     job/can-it-start-29975545                                        Job completed
+argocd               3m43s       Normal    ResourceUpdated               application/website                                              Updated health status: Healthy -> Progressing (Caused by argoproj.io/Rollout:website/website)
+website              3m43s       Normal    Created                       pod/website-74fb55d98-s4vjs                                      Container created
+website              3m43s       Normal    Scheduled                     pod/website-74fb55d98-s4vjs                                      Successfully assigned website/website-74fb55d98-s4vjs to live-worker2
+website              3m43s       Normal    SuccessfulRescale             horizontalpodautoscaler/website                                  New size: 4; reason: cpu resource above target
+website              3m43s       Normal    ScalingReplicaSet             rollout/website                                                  Scaled up ReplicaSet website-74fb55d98 (revision 1) from 3 to 4
+website              3m43s       Normal    SuccessfulCreate              replicaset/website-74fb55d98                                     Created pod: website-74fb55d98-s4vjs
+argocd               3m43s       Normal    ResourceUpdated               application/system                                               Updated health status: Healthy -> Progressing (Caused by argoproj.io/Application:argocd/website)
+website              3m43s       Normal    Pulled                        pod/website-74fb55d98-s4vjs                                      Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              3m42s       Normal    Started                       pod/website-74fb55d98-s4vjs                                      Container started
+website              3m42s       Warning   Unhealthy                     pod/website-74fb55d98-s4vjs                                      Startup probe failed: Get "http://10.244.3.27:3000/api/ready": dial tcp 10.244.3.27:3000: connect: connection refused
+argocd               3m40s       Normal    ResourceUpdated               application/system                                               Updated health status: Progressing -> Healthy
+argocd               3m40s       Normal    ResourceUpdated               application/website                                              Updated health status: Progressing -> Healthy
+website              3m17s       Normal    Scheduled                     pod/can-it-start-29975546-ppr6k                                  Successfully assigned website/can-it-start-29975546-ppr6k to live-worker2
+website              3m17s       Normal    Pulled                        pod/can-it-start-29975546-ppr6k                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              3m17s       Normal    SuccessfulCreate              job/can-it-start-29975546                                        Created pod: can-it-start-29975546-ppr6k
+website              3m17s       Normal    Started                       pod/can-it-start-29975546-ppr6k                                  Container started
+website              3m17s       Normal    Created                       pod/can-it-start-29975546-ppr6k                                  Container created
+website              3m14s       Normal    Completed                     job/can-it-start-29975546                                        Job completed
+website              2m17s       Normal    SuccessfulCreate              job/can-it-start-29975547                                        Created pod: can-it-start-29975547-wfjxf
+website              2m17s       Normal    Started                       pod/can-it-start-29975547-wfjxf                                  Container started
+website              2m17s       Normal    Scheduled                     pod/can-it-start-29975547-wfjxf                                  Successfully assigned website/can-it-start-29975547-wfjxf to live-worker2
+website              2m17s       Normal    Pulled                        pod/can-it-start-29975547-wfjxf                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              2m17s       Normal    Created                       pod/can-it-start-29975547-wfjxf                                  Container created
+website              2m15s       Normal    Completed                     job/can-it-start-29975547                                        Job completed
+argocd               2m14s       Normal    ResourceUpdated               application/website                                              Updated sync status: Synced -> OutOfSync
+argocd               2m14s       Normal    ResourceUpdated               application/system                                               Updated health status: Healthy -> Progressing (Caused by argoproj.io/Application:argocd/website)
+argocd               2m14s       Normal    OperationStarted              application/website                                              Initiated automated sync to '29436ca6dfa6b5f078cc01e3fde96db325ae47f3'
+website              2m12s       Normal    SuccessfulCreate              job/make-secrets                                                 Created pod: make-secrets-hsl8f
+website              2m12s       Normal    Scheduled                     pod/make-secrets-hsl8f                                           Successfully assigned website/make-secrets-hsl8f to live-worker2
+website              2m11s       Normal    Started                       pod/make-secrets-hsl8f                                           Container started
+website              2m11s       Normal    Created                       pod/make-secrets-hsl8f                                           Container created
+website              2m11s       Normal    Pulled                        pod/make-secrets-hsl8f                                           Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              2m9s        Normal    Completed                     job/make-secrets                                                 Job completed
+argocd               2m3s        Normal    ResourceUpdated               application/website                                              Updated health status: Progressing -> Unknown (Caused by postgresql.cnpg.io/Cluster:website/database-b)
+website              2m3s        Normal    ExternalProvisioning          persistentvolumeclaim/database-b-1                               Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+website              2m3s        Normal    CreatingServiceAccount        cluster/database-b                                               Creating ServiceAccount
+website              2m3s        Normal    CreatingRole                  cluster/database-b                                               Creating Cluster Role
+website              2m3s        Normal    CreatingInstance              cluster/database-b                                               Primary instance (from backup)
+website              2m3s        Normal    CreatingPodDisruptionBudget   cluster/database-b                                               Creating PodDisruptionBudget database-b-primary
+website              2m3s        Normal    NoPods                        poddisruptionbudget/database-b-primary                           No matching pods found
+argocd               2m3s        Normal    ResourceUpdated               application/website                                              Updated health status: Healthy -> Progressing (Caused by postgresql.cnpg.io/Cluster:website/database-b)
+website              2m3s        Normal    WaitForFirstConsumer          persistentvolumeclaim/database-b-1                               waiting for first consumer to be created before binding
+website              2m3s        Normal    Provisioning                  persistentvolumeclaim/database-b-1                               External provisioner is provisioning volume for claim "website/database-b-1"
+argocd               2m3s        Normal    ResourceUpdated               application/website                                              Updated health status: Unknown -> Progressing (Caused by postgresql.cnpg.io/Cluster:website/database-b)
+local-path-storage   2m2s        Normal    Started                       pod/helper-pod-create-pvc-2ad2dcf1-ed02-4c12-9cfc-a81840220596   Container started
+local-path-storage   2m2s        Normal    Created                       pod/helper-pod-create-pvc-2ad2dcf1-ed02-4c12-9cfc-a81840220596   Container created
+local-path-storage   2m2s        Normal    Pulled                        pod/helper-pod-create-pvc-2ad2dcf1-ed02-4c12-9cfc-a81840220596   Container image "docker.io/kindest/local-path-helper:v20260131-7181c60a" already present on machine and can be accessed by the pod
+website              2m1s        Normal    ProvisioningSucceeded         persistentvolumeclaim/database-b-1                               Successfully provisioned volume pvc-2ad2dcf1-ed02-4c12-9cfc-a81840220596
+website              2m          Normal    Scheduled                     pod/database-b-1                                                 Successfully assigned website/database-b-1 to live-worker2
+website              119s        Normal    Started                       pod/database-b-1                                                 Container started
+website              119s        Normal    Pulled                        pod/database-b-1                                                 Container image "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0" already present on machine and can be accessed by the pod
+website              119s        Normal    Created                       pod/database-b-1                                                 Container created
+website              119s        Normal    Pulled                        pod/database-b-1                                                 Container image "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.16.0" already present on machine and can be accessed by the pod
+website              119s        Normal    Started                       pod/database-b-1                                                 Container started
+website              119s        Normal    Created                       pod/database-b-1                                                 Container created
+website              118s        Normal    Started                       pod/database-b-1                                                 Container started
+website              118s        Normal    Pulled                        pod/database-b-1                                                 Container image "ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie" already present on machine and can be accessed by the pod
+website              118s        Normal    Created                       pod/database-b-1                                                 Container created
+website              100s        Normal    Created                       pod/database-b-1                                                 Container created
+website              100s        Normal    Started                       pod/database-b-1                                                 Container started
+website              100s        Normal    Pulled                        pod/database-b-1                                                 Container image "ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie" already present on machine and can be accessed by the pod
+website              99s         Warning   Unhealthy                     pod/database-b-1                                                 Startup probe failed: Get "https://10.244.3.32:8000/startupz": dial tcp 10.244.3.32:8000: connect: connection refused
+local-path-storage   89s         Normal    Created                       pod/helper-pod-create-pvc-7e55d178-1e52-4213-bb8b-4bc85772366e   Container created
+website              89s         Normal    CreatingInstance              cluster/database-b                                               Creating instance database-b-2
+local-path-storage   89s         Normal    Pulled                        pod/helper-pod-create-pvc-7e55d178-1e52-4213-bb8b-4bc85772366e   Container image "docker.io/kindest/local-path-helper:v20260131-7181c60a" already present on machine and can be accessed by the pod
+website              89s         Normal    ExternalProvisioning          persistentvolumeclaim/database-b-2                               Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+website              89s         Normal    WaitForFirstConsumer          persistentvolumeclaim/database-b-2                               waiting for first consumer to be created before binding
+local-path-storage   89s         Normal    Started                       pod/helper-pod-create-pvc-7e55d178-1e52-4213-bb8b-4bc85772366e   Container started
+local-path-storage   86s         Normal    Started                       pod/helper-pod-create-pvc-7e55d178-1e52-4213-bb8b-4bc85772366e   Container started
+website              86s         Normal    Provisioning                  persistentvolumeclaim/database-b-2                               External provisioner is provisioning volume for claim "website/database-b-2"
+local-path-storage   86s         Normal    Pulled                        pod/helper-pod-create-pvc-7e55d178-1e52-4213-bb8b-4bc85772366e   Container image "docker.io/kindest/local-path-helper:v20260131-7181c60a" already present on machine and can be accessed by the pod
+local-path-storage   86s         Normal    Created                       pod/helper-pod-create-pvc-7e55d178-1e52-4213-bb8b-4bc85772366e   Container created
+website              85s         Normal    Created                       pod/database-b-2                                                 Container created
+website              85s         Normal    Scheduled                     pod/database-b-2                                                 Successfully assigned website/database-b-2 to live-worker3
+website              85s         Normal    Pulled                        pod/database-b-2                                                 Container image "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0" already present on machine and can be accessed by the pod
+website              85s         Normal    Started                       pod/database-b-2                                                 Container started
+website              84s         Normal    Pulling                       pod/database-b-2                                                 Pulling image "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.16.0"
+website              83s         Normal    ProvisioningSucceeded         persistentvolumeclaim/database-b-2                               Successfully provisioned volume pvc-7e55d178-1e52-4213-bb8b-4bc85772366e
+website              80s         Normal    Pulling                       pod/database-b-2                                                 Pulling image "ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie"
+website              80s         Normal    Pulled                        pod/database-b-2                                                 Successfully pulled image "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.16.0" in 3.449s (3.449s including waiting). Image size: 107433915 bytes.
+website              80s         Normal    Created                       pod/database-b-2                                                 Container created
+website              80s         Normal    Started                       pod/database-b-2                                                 Container started
+website              78s         Normal    Started                       pod/database-b-2                                                 Container started
+website              78s         Normal    Created                       pod/database-b-2                                                 Container created
+website              78s         Normal    Pulled                        pod/database-b-2                                                 Successfully pulled image "ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie" in 2.151s (2.151s including waiting). Image size: 82925698 bytes.
+website              77s         Normal    Created                       pod/can-it-start-29975548-hxr7k                                  Container created
+website              77s         Normal    Scheduled                     pod/can-it-start-29975548-hxr7k                                  Successfully assigned website/can-it-start-29975548-hxr7k to live-worker2
+website              77s         Normal    Pulled                        pod/can-it-start-29975548-hxr7k                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              77s         Normal    Started                       pod/can-it-start-29975548-hxr7k                                  Container started
+website              77s         Normal    SuccessfulCreate              job/can-it-start-29975548                                        Created pod: can-it-start-29975548-hxr7k
+website              74s         Normal    Completed                     job/can-it-start-29975548                                        Job completed
+website              74s         Normal    Pulled                        pod/database-b-2                                                 Container image "ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie" already present on machine and can be accessed by the pod
+website              74s         Normal    Created                       pod/database-b-2                                                 Container created
+website              74s         Normal    Started                       pod/database-b-2                                                 Container started
+website              74s         Normal    SuccessfulDelete              cronjob/can-it-start                                             (combined from similar events): Deleted job can-it-start-29975547
+argocd               64s         Normal    ResourceUpdated               application/website                                              Updated health status: Progressing -> Healthy
+website              62s         Normal    Scheduled                     pod/change-tables-qkrdf                                          Successfully assigned website/change-tables-qkrdf to live-worker2
+website              62s         Normal    Pulled                        pod/change-tables-qkrdf                                          Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              62s         Normal    Started                       pod/change-tables-qkrdf                                          Container started
+website              62s         Normal    Created                       pod/change-tables-qkrdf                                          Container created
+website              62s         Normal    SuccessfulCreate              job/change-tables                                                Created pod: change-tables-qkrdf
+website              59s         Normal    Completed                     job/change-tables                                                Job completed
+website              58s         Normal    ScalingReplicaSet             rollout/website                                                  Scaled down ReplicaSet website-74fb55d98 (revision 1) from 4 to 3
+website              58s         Normal    SuccessfulRescale             horizontalpodautoscaler/website                                  New size: 3; reason: All metrics below target
+website              58s         Normal    SuccessfulDelete              replicaset/website-74fb55d98                                     Deleted pod: website-74fb55d98-s4vjs
+website              58s         Normal    Killing                       pod/website-74fb55d98-s4vjs                                      Stopping container website
+argocd               54s         Normal    OperationCompleted            application/website                                              Sync operation to 29436ca6dfa6b5f078cc01e3fde96db325ae47f3 succeeded
+website              54s         Normal    BackupSchedule                scheduledbackup/nightly-b                                        Scheduled immediate backup now: 2026-12-29 08:28:23.521879921 +0000 UTC m=+3852.841292467
+argocd               54s         Normal    OperationStarted              application/website                                              Initiated automated sync to '114ff0e64567e6eb1476328e5b5417ffe6a46cb0'
+website              54s         Normal    Starting                      backup/nightly-b-20261229082823                                  Backup started
+website              54s         Normal    Starting                      backup/nightly-b-20261229082823                                  Starting backup for cluster database-b
+website              54s         Normal    BackupSchedule                scheduledbackup/nightly-b                                        Next backup scheduled by 2026-12-30 03:00:00 +0000 UTC
+website              51s         Normal    Created                       pod/make-secrets-8pdk6                                           Container created
+website              51s         Normal    Started                       pod/make-secrets-8pdk6                                           Container started
+website              51s         Normal    Pulled                        pod/make-secrets-8pdk6                                           Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              51s         Normal    SuccessfulCreate              job/make-secrets                                                 Created pod: make-secrets-8pdk6
+website              51s         Normal    Scheduled                     pod/make-secrets-8pdk6                                           Successfully assigned website/make-secrets-8pdk6 to live-worker2
+website              48s         Normal    Completed                     job/make-secrets                                                 Job completed
+website              42s         Normal    Killing                       pod/database-a-1                                                 Stopping container postgres
+website              42s         Normal    Killing                       pod/database-a-1                                                 Stopping container plugin-barman-cloud
+argocd               42s         Normal    ResourceUpdated               application/website                                              Updated health status: Healthy -> Progressing (Caused by postgresql.cnpg.io/Cluster:website/database-a)
+website              41s         Warning   Unhealthy                     pod/database-a-2                                                 Readiness probe failed: HTTP probe failed with statuscode: 500
+website              41s         Normal    Killing                       pod/database-a-2                                                 Stopping container plugin-barman-cloud
+website              41s         Normal    Killing                       pod/database-a-2                                                 Stopping container postgres
+local-path-storage   40s         Normal    Started                       pod/helper-pod-delete-pvc-56c44af3-beeb-436d-8261-d3a5ee0290e1   Container started
+local-path-storage   40s         Normal    Created                       pod/helper-pod-delete-pvc-56c44af3-beeb-436d-8261-d3a5ee0290e1   Container created
+local-path-storage   40s         Normal    Pulled                        pod/helper-pod-delete-pvc-56c44af3-beeb-436d-8261-d3a5ee0290e1   Container image "docker.io/kindest/local-path-helper:v20260131-7181c60a" already present on machine and can be accessed by the pod
+argocd               36s         Normal    ResourceUpdated               application/website                                              Updated health status: Progressing -> Healthy
+argocd               36s         Normal    ResourceUpdated               application/website                                              Updated sync status: OutOfSync -> Synced
+local-path-storage   35s         Normal    Started                       pod/helper-pod-delete-pvc-385d70ab-2381-45b6-ad10-59015979b5fb   Container started
+website              35s         Normal    Created                       pod/change-tables-8xt5t                                          Container created
+website              35s         Normal    SuccessfulCreate              job/change-tables                                                Created pod: change-tables-8xt5t
+website              35s         Normal    Started                       pod/change-tables-8xt5t                                          Container started
+local-path-storage   35s         Normal    Created                       pod/helper-pod-delete-pvc-385d70ab-2381-45b6-ad10-59015979b5fb   Container created
+website              35s         Normal    Pulled                        pod/change-tables-8xt5t                                          Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              35s         Normal    Scheduled                     pod/change-tables-8xt5t                                          Successfully assigned website/change-tables-8xt5t to live-worker2
+argocd               35s         Normal    ResourceUpdated               application/system                                               Updated health status: Progressing -> Healthy
+local-path-storage   35s         Normal    Pulled                        pod/helper-pod-delete-pvc-385d70ab-2381-45b6-ad10-59015979b5fb   Container image "docker.io/kindest/local-path-helper:v20260131-7181c60a" already present on machine and can be accessed by the pod
+website              33s         Normal    Completed                     job/change-tables                                                Job completed
+argocd               27s         Normal    OperationCompleted            application/website                                              Sync operation to 114ff0e64567e6eb1476328e5b5417ffe6a46cb0 succeeded
+website              17s         Normal    Scheduled                     pod/can-it-start-29975549-f6d8l                                  Successfully assigned website/can-it-start-29975549-f6d8l to live-worker2
+website              17s         Normal    SuccessfulCreate              job/can-it-start-29975549                                        Created pod: can-it-start-29975549-f6d8l
+website              17s         Normal    Started                       pod/can-it-start-29975549-f6d8l                                  Container started
+website              17s         Normal    Created                       pod/can-it-start-29975549-f6d8l                                  Container created
+website              17s         Normal    Pulled                        pod/can-it-start-29975549-f6d8l                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              14s         Normal    Completed                     job/can-it-start-29975549                                        Job completed
