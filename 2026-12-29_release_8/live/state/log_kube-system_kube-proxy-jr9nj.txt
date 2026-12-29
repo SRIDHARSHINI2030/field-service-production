@@ -1,0 +1,23 @@
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:28.810797       1 shared_informer.go:524] "Waiting for caches to sync"
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:28.911937       1 shared_informer.go:531] "Caches are synced"
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:28.912679       1 server.go:228] "Successfully retrieved NodeIPs" NodeIPs=["172.18.0.2"]
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:28.913216       1 sysctls.go:192] "Set sysctl" entry="net/netfilter/nf_conntrack_tcp_timeout_established" value=86400
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:28.913369       1 sysctls.go:192] "Set sysctl" entry="net/netfilter/nf_conntrack_tcp_timeout_close_wait" value=3600
+[pod/kube-proxy-jr9nj/kube-proxy] E1229 11:07:28.913413       1 server.go:256] "Kube-proxy configuration may be incomplete or incorrect" err="nodePortAddresses is unset; NodePort connections will be accepted on all local IPs. Consider using `--nodeport-addresses primary`"
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:28.990159       1 server.go:265] "kube-proxy running in dual-stack mode" primary ipFamily="IPv4"
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:28.990220       1 server_linux.go:144] "Using iptables Proxier"
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:28.995660       1 proxier.go:231] "Setting route_localnet=1 to allow node-ports on localhost; to change this either disable iptables.localhostNodePorts (--iptables-localhost-nodeports) or set nodePortAddresses (--nodeport-addresses) to filter loopback addresses" ipFamily="IPv4"
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:28.996409       1 server.go:530] "Version info" version="v1.37.0"
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:28.996677       1 server.go:532] "Golang settings" GOGC="" GOMAXPROCS="" GOTRACEBACK=""
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:28.999501       1 config.go:200] "Starting service config controller"
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:29.007792       1 shared_informer.go:503] "Waiting for caches to sync" controller="service config"
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:29.002721       1 config.go:106] "Starting endpoint slice config controller"
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:29.007821       1 shared_informer.go:503] "Waiting for caches to sync" controller="endpoint slice config"
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:29.002801       1 config.go:403] "Starting serviceCIDR config controller"
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:29.007830       1 shared_informer.go:503] "Waiting for caches to sync" controller="serviceCIDR config"
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:29.003041       1 config.go:309] "Starting node config controller"
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:29.007839       1 shared_informer.go:503] "Waiting for caches to sync" controller="node config"
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:29.007844       1 shared_informer.go:510] "Caches are synced" controller="node config"
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:29.107997       1 shared_informer.go:510] "Caches are synced" controller="service config"
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:29.107977       1 shared_informer.go:510] "Caches are synced" controller="serviceCIDR config"
+[pod/kube-proxy-jr9nj/kube-proxy] I1229 11:07:29.108084       1 shared_informer.go:510] "Caches are synced" controller="endpoint slice config"
