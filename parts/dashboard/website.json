@@ -329,7 +329,7 @@
     },
     {
       "id": 9,
-      "title": "Alerts",
+      "title": "Calls",
       "type": "state-timeline",
       "datasource": {
         "type": "prometheus",
@@ -348,26 +348,28 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "max by (alertname) (ALERTS{alertstate=\"firing\",alertname!=\"AlertsWork\"})",
+          "expr": "max by (alertname) (ALERTS{alertstate=\"firing\",alertname!=\"AlertsWork\"}) or on() label_replace(vector(0), \"alertname\", \"none\", \"\", \"\")",
           "legendFormat": "{{alertname}}"
         }
       ],
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "fixed",
-            "fixedColor": "red"
+            "mode": "thresholds"
           },
-          "mappings": [
-            {
-              "type": "value",
-              "options": {
-                "1": {
-                  "text": "calls"
-                }
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "green"
+              },
+              {
+                "value": 1,
+                "color": "red"
               }
-            }
-          ],
+            ]
+          },
           "custom": {
             "fillOpacity": 70,
             "lineWidth": 0
