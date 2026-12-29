@@ -1,0 +1,57 @@
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/locust/user/users.py:35: DeprecationWarning: geventhttpclient.useragent.ConnectionError is deprecated, use RequestError
+  from geventhttpclient.useragent import ConnectionError
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/locust/contrib/fasthttp.py:30: DeprecationWarning: geventhttpclient.useragent.ConnectionError is deprecated, use RequestError
+  from geventhttpclient.useragent import CompatRequest, CompatResponse, ConnectionError, UserAgent
+[2026-12-29 12:46:01,875] runnervmdxvd2/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-29 12:46:01,878] runnervmdxvd2/INFO/locust.main: Run time limit set to 300 seconds
+[2026-12-29 12:46:01,878] runnervmdxvd2/INFO/locust.runners: Ramping to 639 users at a rate of 11.00 per second
+[2026-12-29 12:47:00,123] runnervmdxvd2/INFO/locust.runners: All users spawned: {"Dispatcher": 90, "Technician": 549} (639 total users)
+[2026-12-29 12:51:00,232] runnervmdxvd2/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-29 12:51:00,506] runnervmdxvd2/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      board: news                                                                     7062     0(0.00%) |    252      10    4259    140 |   23.66        0.00
+POST     move a booking                                                                   230     0(0.00%) |    292      28    2374    160 |    0.77        0.00
+GET      page: board                                                                      251     0(0.00%) |   1331      23    5679    280 |    0.84        0.00
+GET      page: day                                                                       3668     0(0.00%) |    471      13    5768    120 |   12.29        0.00
+GET      page: day, job                                                                  1488     0(0.00%) |    222      18    2914    140 |    4.98        0.00
+GET      page: invoices                                                                    80     0(0.00%) |    257      47    1204    170 |    0.27        0.00
+GET      page: job                                                                        235     0(0.00%) |    417      60    2158    280 |    0.79        0.00
+GET      search                                                                           294     0(0.00%) |    522      96    3038    370 |    0.98        0.00
+POST     sign in                                                                           70     0(0.00%) |    940     687    1615    900 |    0.23        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     13378     0(0.00%) |    342      10    5768    140 |   44.81        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      board: news                                                                           140    220    290    340    550    850   1300   1800   3200   4259   4259   7062
+POST     move a booking                                                                        160    230    310    370    660   1300   1900   2200   2374   2374   2374    230
+GET      page: board                                                                           280    740   3100   3300   4100   4600   5300   5500   5679   5679   5679    251
+GET      page: day                                                                             120    190    270    340    960   3300   4000   4600   5400   5768   5768   3668
+GET      page: day, job                                                                        140    210    260    300    470    680   1000   1300   2700   2900   2900   1488
+GET      page: invoices                                                                        170    240    350    400    570    800    940   1200   1200   1200   1200     80
+GET      page: job                                                                             280    430    520    600    860   1300   1900   2000   2158   2158   2158    235
+GET      search                                                                                370    520    640    700   1100   1600   2000   2500   3000   3000   3000    294
+POST     sign in                                                                               900    960   1000   1000   1100   1300   1500   1600   1600   1600   1600     70
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            140    230    300    370    660   1200   3300   3900   5300   5700   5768  13378
+
+
+People at work: 90 dispatchers, 549 technicians, 1 owner
+                      requests  failed   median     95 %     99 %  slowest
+board: news              7,062       0   140 ms   850 ms  1800 ms  4300 ms
+move a booking             230       0   160 ms  1300 ms  2200 ms  2400 ms
+page: board                251       0   280 ms  4600 ms  5500 ms  5700 ms
+page: day                3,668       0   120 ms  3300 ms  4600 ms  5800 ms
+page: day, job           1,488       0   140 ms   680 ms  1300 ms  2900 ms
+page: invoices              80       0   160 ms   740 ms  1200 ms  1200 ms
+page: job                  235       0   280 ms  1300 ms  2000 ms  2200 ms
+search                     294       0   370 ms  1600 ms  2500 ms  3000 ms
+sign in                     70       0   900 ms  1300 ms  1600 ms  1600 ms
+
+board and search         7,607       0   150 ms  1000 ms  3000 ms  5700 ms
+  95 of 100 within 300 ms: NO
+overview                     0       0     0 ms     0 ms     0 ms     0 ms
+  95 of 100 within 1000 ms: NO
+Requests per second: 44.8
