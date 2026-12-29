@@ -1,0 +1,696 @@
+Tests of abe3923: missing 
+
+> field-service-platform@0.1.0 lint
+> eslint .
+
+
+> field-service-platform@0.1.0 types
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+> field-service-platform@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /home/runner/work/field-service-production/field-service-production/website-code
+
+ ✓ tests/accounts.test.ts (20 tests) 4975ms
+   ✓ passwords (2)
+     ✓ a password fits only itself, to the letter, and an account without one opens to nothing 2761ms
+   ✓ staff (3)
+     ✓ turning a technician off while somebody books them, 200 rounds: never both 1210ms
+ ✓ tests/payment.test.ts (11 tests) 13454ms
+   ✓ five messages in every possible order, each of them three times 2179ms
+   ✓ fifteen messages at the same moment 3865ms
+   ✓ the office cancels an invoice while the payment for it comes in 3639ms
+   ✓ the office writes down a check while the customer pays by card 3169ms
+ ✓ tests/lending.test.ts (9 tests) 5822ms
+   ✓ two branches, one technician (3)
+     ✓ Louisville and Nashville book at the same moment, 1,000 rounds: one booking saved in each 3746ms
+   ✓ the days of a loan (5)
+     ✓ ending a loan and booking on it at the same moment, 200 rounds: never both 1380ms
+ ✓ tests/quote.test.ts (11 tests) 12141ms
+   ✓ the customer accepts version 1 while the office sends version 2 5904ms
+   ✓ the customer accepts while the technician finishes the job 3448ms
+   ✓ one dispatcher sends a draft while another one is changing it 2066ms
+ ✓ tests/rows.test.ts (15 tests) 4261ms
+   ✓ between branches (5)
+     ✓ rights as delivered: every table, every branch, every role 959ms
+     ✓ every right given to every role: every table, every branch, every role 1537ms
+     ✓ the test notices when a rule is missing 360ms
+ ✓ tests/booking.test.ts (8 tests) 15067ms
+   ✓ in the same second (4)
+     ✓ two dispatchers, round after round: one booking saved in each 5284ms
+     ✓ 50 saves at once: one booking 387ms
+     ✓ one job, two technicians: the job is booked once 412ms
+     ✓ for comparison: looking first and then saving, without the rule 7949ms
+ ✓ tests/invoice.test.ts (25 tests) 1824ms
+ ✓ tests/moving.test.ts (6 tests) 17095ms
+   ✓ two dispatchers move the same booking: the second is told, nothing is overwritten 5431ms
+   ✓ two dispatchers swap two bookings at the same moment: no deadlock, no overlap 5001ms
+   ✓ the technician starts while the dispatcher gives the job to someone else: never both 3538ms
+   ✓ the technician starts while the dispatcher cancels: never both 2472ms
+ ✓ tests/clock.test.ts (16 tests) 1071ms
+ ✓ tests/overview.test.ts (4 tests) 754ms
+ ✓ tests/phones.test.ts (3 tests) 4816ms
+   ✓ the table is filled while the website goes on writing, and no change is lost 2612ms
+   ✓ both versions change the same few customers at the same moment 924ms
+ ✓ tests/pdf.test.ts (3 tests) 425ms
+ ✓ tests/migrate.test.ts (4 tests) 7074ms
+   ✓ a change steps aside for a long query, so that nobody waits behind it for more than two seconds 6024ms
+
+ Test Files  13 passed (13)
+      Tests  135 passed (135)
+   Start at  07:46:08
+   Duration  92.78s (tests 98%, import 2%)
+
+
+> field-service-platform@0.1.0 test:browser
+> next build && playwright test
+
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 36ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.5s
+  Running TypeScript ...
+  Finished TypeScript in 5.0s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/32) ...
+  Generating static pages using 3 workers (8/32) 
+  Generating static pages using 3 workers (16/32) 
+  Generating static pages using 3 workers (24/32) 
+✓ Generating static pages using 3 workers (32/32) in 159ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /account
+├ ƒ /api/account
+├ ƒ /api/alive
+├ ƒ /api/board
+├ ƒ /api/bookings
+├ ƒ /api/card-messages
+├ ƒ /api/customers
+├ ƒ /api/customers/[id]
+├ ƒ /api/customers/[id]/jobs
+├ ƒ /api/customers/[id]/link
+├ ƒ /api/invoices/[id]/lines
+├ ƒ /api/invoices/[id]/not-paid
+├ ƒ /api/invoices/[id]/pay
+├ ƒ /api/invoices/[id]/pdf
+├ ƒ /api/invoices/[id]/received
+├ ƒ /api/invoices/[id]/replace
+├ ƒ /api/invoices/[id]/send
+├ ƒ /api/jobs/[id]/cancel
+├ ƒ /api/jobs/[id]/finish
+├ ƒ /api/jobs/[id]/move
+├ ƒ /api/jobs/[id]/quote
+├ ƒ /api/jobs/[id]/reopen
+├ ƒ /api/jobs/[id]/start
+├ ƒ /api/jobs/[id]/take-back
+├ ƒ /api/loans
+├ ƒ /api/loans/[id]/end
+├ ƒ /api/people
+├ ƒ /api/people/[id]
+├ ƒ /api/people/[id]/link
+├ ƒ /api/people/[id]/off
+├ ƒ /api/people/[id]/on
+├ ƒ /api/quotes/[id]/answer
+├ ƒ /api/quotes/[id]/drop
+├ ƒ /api/quotes/[id]/open
+├ ƒ /api/quotes/[id]/pdf
+├ ƒ /api/quotes/[id]/phone
+├ ƒ /api/quotes/[id]/send
+├ ƒ /api/ready
+├ ƒ /api/settings/branches/[id]
+├ ƒ /api/settings/parts
+├ ƒ /api/settings/parts/[id]
+├ ƒ /api/sign-in
+├ ƒ /api/sign-out
+├ ƒ /api/start
+├ ƒ /api/start/look
+├ ƒ /api/visits
+├ ƒ /board
+├ ƒ /customers/[id]
+├ ƒ /customers/[id]/new-job
+├ ƒ /customers/new
+├ ƒ /day
+├ ƒ /day/[id]
+├ ○ /icon.svg
+├ ƒ /invoices
+├ ƒ /invoices/[id]
+├ ƒ /jobs/[id]
+├ ƒ /loans
+├ ƒ /messages
+├ ƒ /overview
+├ ƒ /people
+├ ƒ /quotes/[id]
+├ ƒ /search
+├ ƒ /settings
+├ ƒ /sign-in
+├ ○ /start
+├ ƒ /visits
+└ ƒ /visits/new
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+[WebServer] Applied 001_tables.sql
+[WebServer] Applied 002_who_is_signed_in.sql
+[WebServer] Applied 003_row_rules.sql
+[WebServer] Applied 004_booking_rule.sql
+[WebServer] Applied 005_life_of_a_job.sql
+[WebServer] Applied 006_company.sql
+[WebServer] Applied 007_move_and_cancel.sql
+[WebServer] Applied 008_lending.sql
+[WebServer] Applied 009_quotes.sql
+[WebServer] Applied 010_payments.sql
+[WebServer] Applied 011_overview.sql
+[WebServer] Applied 012_accounts.sql
+[WebServer] Applied 013_settings.sql
+[WebServer] Applied 014_by_phone.sql
+[WebServer] Applied 015_second_phone_add.sql
+[WebServer] Applied 016_second_phone_fill.sql
+[WebServer] ▲ Next.js 16.5.3
+[WebServer] ▲ Next.js 16.5.3
+[WebServer] - Local:         http://127.0.0.1:3210
+[WebServer] - Local:         http://127.0.0.1:3212
+[WebServer] - Network:       http://127.0.0.1:3210
+[WebServer] - Network:       http://127.0.0.1:3212
+[WebServer] ✓ Ready in 112ms
+[WebServer] ✓ Ready in 111ms
+[WebServer] ✓ Running next.config.ts took 40ms
+[WebServer] ✓ Running next.config.ts took 44ms
+
+Running 43 tests using 1 worker
+
+  ✓   1 tests/browser/attack.spec.ts:14:1 › 60 wrong passwords at once: 5 are looked at, and the person can still sign in from elsewhere (443ms)
+  ✓   2 tests/browser/attack.spec.ts:29:1 › an unknown address, a wrong password and an account without one get the same answer (683ms)
+  ✓   3 tests/browser/attack.spec.ts:42:1 › very long texts are cut off (40ms)
+  ✓   4 tests/browser/attack.spec.ts:49:1 › every page and route tells the browser the same rules, and opens itself to no other website (694ms)
+  ✓   5 tests/browser/attack.spec.ts:70:1 › signing in gives a new key each time, ends the old one, and the key is out of reach for scripts (623ms)
+  ✓   6 tests/browser/attack.spec.ts:88:1 › on a real address the cookie only travels over https and belongs to this website alone (257ms)
+  ✓   7 tests/browser/attack.spec.ts:96:1 › after signing out nothing is left on the screen, also with the back button and in a second window (690ms)
+  ✓   8 tests/browser/attack.spec.ts:111:1 › a page leaves the screen when the session has run out (3.7s)
+  ✓   9 tests/browser/attack.spec.ts:122:1 › text that looks like a program is shown as text, everywhere it appears (1.2s)
+  ✓  10 tests/browser/attack.spec.ts:147:1 › no secret is in what the browser gets (4ms)
+  ✓  11 tests/browser/board.spec.ts:35:1 › with the mouse: book, move, meet a taken time, take back, cancel (2.3s)
+  ✓  12 tests/browser/board.spec.ts:88:1 › with the keyboard alone: book, move, cancel (1.6s)
+  ✓  13 tests/browser/board.spec.ts:145:1 › a dispatcher who works on an old picture of the board is told (1.3s)
+  ✓  14 tests/browser/board.spec.ts:168:1 › the owner lends a technician, both branches book, and neither sees the other's job (5.1s)
+  ✓  15 tests/browser/board.spec.ts:217:1 › the board can be used on a phone (576ms)
+  ✓  16 tests/browser/overview.spec.ts:9:1 › the owner sees all branches right after signing in (736ms)
+  ✓  17 tests/browser/overview.spec.ts:43:1 › a job that nobody has started shows up as late, also on a phone (508ms)
+  ✓  18 tests/browser/path.spec.ts:12:1 › request, booking, work and draft invoice (4.5s)
+  ✓  19 tests/browser/path.spec.ts:74:1 › a lost connection keeps what was typed, and sending again makes one job (676ms)
+[WebServer] A database connection was lost: terminating connection due to administrator command
+[WebServer] A database connection was lost: terminating connection due to administrator command
+  ✓  20 tests/browser/path.spec.ts:97:1 › the website goes on after the database has cut every connection (648ms)
+[WebServer] POST /api/visits error: terminating connection due to administrator command
+[WebServer]     at /home/runner/work/field-service-production/field-service-production/website-code/node_modules/pg/lib/client.js:694:17
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[WebServer]     at async /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/_02wj7jdrus3q1._.js:1:1696
+[WebServer]     at async /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/_0muj8_sz1__wj._.js:55:53027
+[WebServer]     at async /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/[root-of-the-server]__094e-7padmyp7._.js:1:1083
+[WebServer]     at async work (/home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/_0muj8_sz1__wj._.js:55:52987)
+[WebServer]     at async /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/_1wba-r6fpe3xy._.js:1:6595
+[WebServer]     at async /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/_0muj8_sz1__wj._.js:55:52893
+[WebServer]     at async r5.renderToResponse (/home/runner/work/field-service-production/field-service-production/website-code/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+[WebServer]     at async r5.executeRequest (/home/runner/work/field-service-production/field-service-production/website-code/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226) {
+[WebServer]   length: 266,
+[WebServer]   severity: 'FATAL',
+[WebServer]   code: '57P01',
+[WebServer]   detail: undefined,
+[WebServer]   hint: undefined,
+[WebServer]   position: undefined,
+[WebServer]   internalPosition: undefined,
+[WebServer]   internalQuery: undefined,
+[WebServer]   where: 'while locking tuple (0,84) in relation "branch_counter"\n' +
+[WebServer]     'SQL function "next_number" statement 1\n' +
+[WebServer]     'PL/pgSQL function fill_new_job() line 3 at assignment',
+[WebServer]   schema: undefined,
+[WebServer]   table: undefined,
+[WebServer]   column: undefined,
+[WebServer]   dataType: undefined,
+[WebServer]   constraint: undefined,
+[WebServer]   file: 'postgres.c',
+[WebServer]   line: '3360',
+[WebServer]   routine: 'ProcessInterrupts'
+[WebServer] }
+  ✓  21 tests/browser/path.spec.ts:110:1 › a connection that is cut in the middle of a save: nothing is saved, the person is told, and the next try works (459ms)
+[WebServer] Message checkout.session.completed: 200
+  ✓  22 tests/browser/payment.spec.ts:50:1 › quote, correction, answer, work, invoice and payment (3.2s)
+[WebServer] Message checkout.session.completed: 200
+[WebServer] Message checkout.session.completed: 200
+[WebServer] Message checkout.session.completed: 200
+  ✓  23 tests/browser/payment.spec.ts:134:1 › the customer is back before the message, and the message then comes three times (727ms)
+[WebServer] Message checkout.session.completed: 200
+[WebServer] Message checkout.session.expired: 200
+[WebServer] Message checkout.session.completed: 200
+[WebServer] Message checkout.session.expired: 200
+[WebServer] Message checkout.session.completed: 200
+[WebServer] Message checkout.session.expired: 200
+  ✓  24 tests/browser/payment.spec.ts:149:1 › the first payment page runs out, the second is paid, and all messages come late, backwards and three times (746ms)
+[WebServer] Message checkout.session.completed: 200
+  ✓  25 tests/browser/payment.spec.ts:171:1 › pressing twenty times and paying on two devices takes the money once (1.7s)
+[WebServer] Message checkout.session.expired: 200
+[WebServer] Message checkout.session.completed: 200
+  ✓  26 tests/browser/payment.spec.ts:194:1 › a wrong invoice is canceled while its payment page is open, and the corrected one is paid (1.8s)
+[WebServer] Message from the card company evt_test_false Error: A message about real money came in. This project must never move real money.
+[WebServer]     at /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/_1hybxqsv8__mo._.js:14:15919
+[WebServer]     at /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/_1zzqhz5kcik30._.js:1:6893
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[WebServer]     at async r5.renderToResponse (/home/runner/work/field-service-production/field-service-production/website-code/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+[WebServer]     at async r5.executeRequest (/home/runner/work/field-service-production/field-service-production/website-code/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+[WebServer]     at async _ (/home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/_1zzqhz5kcik30._.js:1:3120)
+[WebServer]     at async r5.handleResponse (/home/runner/work/field-service-production/field-service-production/website-code/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+[WebServer]     at async /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/_1zzqhz5kcik30._.js:1:4180
+[WebServer]     at async /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/_1zzqhz5kcik30._.js:1:4145
+[WebServer]     at async NextNodeServer.renderToResponseWithComponentsImpl (/home/runner/work/field-service-production/field-service-production/website-code/node_modules/next/dist/server/base-server.js:1778:9)
+  ✓  27 tests/browser/payment.spec.ts:226:1 › messages that are not from the card company change nothing (664ms)
+[WebServer] Card company not reached An error occurred with our connection to Stripe. Request was retried 2 times.
+[WebServer] Payment could not be looked up cs_test_28e397dcaaf83c1bc85f060c m [Error]: An error occurred with our connection to Stripe. Request was retried 2 times.
+[WebServer]     at an._generateConnectionError (/home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/ssr/_1hdcobztd8zsf._.js:3:2129)
+[WebServer]     at /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/ssr/_1hdcobztd8zsf._.js:3:7654
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[WebServer] Originating from:
+[WebServer]     at cr._makeRequest (/home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/ssr/_1hdcobztd8zsf._.js:3:21377)
+[WebServer]     at cr.retrieve (/home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/ssr/_1hdcobztd8zsf._.js:3:95270)
+[WebServer]     at /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/ssr/_1hdcobztd8zsf._.js:15:3491
+[WebServer]     at a.s.title (/home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/ssr/_1hdcobztd8zsf._.js:15:354)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+[WebServer]   type: 'StripeConnectionError',
+[WebServer]   raw: {
+[WebServer]     message: 'An error occurred with our connection to Stripe. Request was retried 2 times.',
+[WebServer]     detail: Error: socket hang up
+[WebServer]         at Socket.socketOnEnd (node:_http_client:798:25)
+[WebServer]         at Socket.emit (node:events:526:24)
+[WebServer]         at endReadableNT (node:internal/streams/readable:1783:12)
+[WebServer]         at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[WebServer]       code: 'ECONNRESET'
+[WebServer]     },
+[WebServer]     requestId: undefined
+[WebServer]   },
+[WebServer]   rawType: undefined,
+[WebServer]   detail: Error: socket hang up
+[WebServer]       at Socket.socketOnEnd (node:_http_client:798:25)
+[WebServer]       at Socket.emit (node:events:526:24)
+[WebServer]       at endReadableNT (node:internal/streams/readable:1783:12)
+[WebServer]       at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[WebServer]     code: 'ECONNRESET'
+[WebServer]   },
+[WebServer]   headers: undefined,
+[WebServer]   requestId: undefined,
+[WebServer]   statusCode: undefined,
+[WebServer]   userMessage: undefined,
+[WebServer]   advice_code: undefined,
+[WebServer]   charge: undefined,
+[WebServer]   code: undefined,
+[WebServer]   decline_code: undefined,
+[WebServer]   doc_url: undefined,
+[WebServer]   network_advice_code: undefined,
+[WebServer]   network_decline_code: undefined,
+[WebServer]   param: undefined,
+[WebServer]   payment_intent: undefined,
+[WebServer]   payment_method: undefined,
+[WebServer]   payment_method_type: undefined,
+[WebServer]   request_log_url: undefined,
+[WebServer]   setup_intent: undefined,
+[WebServer]   source: undefined,
+[WebServer]   user_message: undefined
+[WebServer] }
+  ✓  28 tests/browser/payment.spec.ts:253:1 › the card company cannot be reached (8.3s)
+  ✓  29 tests/browser/people.spec.ts:11:1 › a new technician: added by the owner, chooses a password, is on the board, and leaves again (2.6s)
+  ✓  30 tests/browser/people.spec.ts:65:1 › a technician with booked jobs cannot be turned off (559ms)
+  ✓  31 tests/browser/people.spec.ts:73:1 › a phone call: new customer, new job, and an online account later (2.8s)
+  ✓  32 tests/browser/people.spec.ts:120:1 › a second number is kept if it is sent, stays if it is not, and goes if it is empty (546ms)
+  ✓  33 tests/browser/people.spec.ts:134:1 › a customer without an online account: quote accepted on the phone, invoice paid by check (1.6s)
+  ✓  34 tests/browser/people.spec.ts:180:1 › the owner changes tax, prices and parts, and the changes are written down (1.9s)
+  ✓  35 tests/browser/people.spec.ts:231:1 › everyone can change their own password (1.8s)
+  ✓  36 tests/browser/roles.spec.ts:60:1 › the permission list names every page and route, and nothing else (10ms)
+  ✓  37 tests/browser/roles.spec.ts:64:1 › five kinds of user on every page and route (2.1s)
+  ✓  38 tests/browser/roles.spec.ts:96:1 › a job of another branch does not exist for them (669ms)
+  ✓  39 tests/browser/roles.spec.ts:137:1 › a request from another website is refused (13ms)
+  ✓  40 tests/browser/roles.spec.ts:142:1 › bad addresses and bad input get a clear answer, never a crash (90ms)
+  ✓  41 tests/browser/roles.spec.ts:188:1 › no page has an accessibility fault that a machine can find (12.1s)
+  ✓  42 tests/browser/two-dispatchers.spec.ts:10:1 › the second dispatcher is told at once and gets the next free times (1.0s)
+  ✓  43 tests/browser/two-dispatchers.spec.ts:37:1 › 200 rounds of two requests at once through the website (5.4s)
+
+  43 passed (1.4m)
+Tests of abe3923: passed here
+Tests of 5e45645: missing 
+
+> field-service-platform@0.1.0 lint
+> eslint .
+
+
+> field-service-platform@0.1.0 types
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+> field-service-platform@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /home/runner/work/field-service-production/field-service-production/website-code
+
+ ✓ tests/accounts.test.ts (20 tests) 5882ms
+   ✓ passwords (2)
+     ✓ a password fits only itself, to the letter, and an account without one opens to nothing 2723ms
+   ✓ staff (3)
+     ✓ turning a technician off while somebody books them, 200 rounds: never both 1563ms
+ ✓ tests/payment.test.ts (11 tests) 21091ms
+   ✓ five messages in every possible order, each of them three times 2974ms
+   ✓ fifteen messages at the same moment 5090ms
+   ✓ the office cancels an invoice while the payment for it comes in 3747ms
+   ✓ the office writes down a check while the customer pays by card 8151ms
+ ✓ tests/lending.test.ts (9 tests) 5322ms
+   ✓ two branches, one technician (3)
+     ✓ Louisville and Nashville book at the same moment, 1,000 rounds: one booking saved in each 3696ms
+   ✓ the days of a loan (5)
+     ✓ ending a loan and booking on it at the same moment, 200 rounds: never both 902ms
+ ✓ tests/quote.test.ts (11 tests) 11918ms
+   ✓ the customer accepts version 1 while the office sends version 2 3949ms
+   ✓ the customer accepts while the technician finishes the job 3772ms
+   ✓ one dispatcher sends a draft while another one is changing it 2895ms
+ ✓ tests/rows.test.ts (15 tests) 4677ms
+   ✓ between branches (5)
+     ✓ rights as delivered: every table, every branch, every role 911ms
+     ✓ every right given to every role: every table, every branch, every role 1325ms
+ ✓ tests/booking.test.ts (8 tests) 8932ms
+   ✓ in the same second (4)
+     ✓ two dispatchers, round after round: one booking saved in each 2605ms
+     ✓ 50 saves at once: one booking 381ms
+     ✓ one job, two technicians: the job is booked once 511ms
+     ✓ for comparison: looking first and then saving, without the rule 4892ms
+ ✓ tests/invoice.test.ts (25 tests) 774ms
+ ✓ tests/moving.test.ts (6 tests) 12857ms
+   ✓ two dispatchers move the same booking: the second is told, nothing is overwritten 3670ms
+   ✓ two dispatchers swap two bookings at the same moment: no deadlock, no overlap 2351ms
+   ✓ the technician starts while the dispatcher gives the job to someone else: never both 2668ms
+   ✓ the technician starts while the dispatcher cancels: never both 3307ms
+ ✓ tests/clock.test.ts (16 tests) 1177ms
+ ✓ tests/overview.test.ts (4 tests) 785ms
+ ✓ tests/phones.test.ts (3 tests) 2489ms
+   ✓ the table is filled while the website goes on writing, and no change is lost 1460ms
+   ✓ both versions change the same few customers at the same moment 400ms
+ ✓ tests/pdf.test.ts (3 tests) 410ms
+ ✓ tests/migrate.test.ts (4 tests) 7045ms
+   ✓ a change steps aside for a long query, so that nobody waits behind it for more than two seconds 6025ms
+
+ Test Files  13 passed (13)
+      Tests  135 passed (135)
+   Start at  07:49:39
+   Duration  86.30s (tests 99%, import 1%)
+
+
+> field-service-platform@0.1.0 test:browser
+> next build && playwright test
+
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 32ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 405ms
+  Running TypeScript ...
+  Finished TypeScript in 3.4s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/32) ...
+  Generating static pages using 3 workers (8/32) 
+  Generating static pages using 3 workers (16/32) 
+  Generating static pages using 3 workers (24/32) 
+✓ Generating static pages using 3 workers (32/32) in 204ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /account
+├ ƒ /api/account
+├ ƒ /api/alive
+├ ƒ /api/board
+├ ƒ /api/bookings
+├ ƒ /api/card-messages
+├ ƒ /api/customers
+├ ƒ /api/customers/[id]
+├ ƒ /api/customers/[id]/jobs
+├ ƒ /api/customers/[id]/link
+├ ƒ /api/invoices/[id]/lines
+├ ƒ /api/invoices/[id]/not-paid
+├ ƒ /api/invoices/[id]/pay
+├ ƒ /api/invoices/[id]/pdf
+├ ƒ /api/invoices/[id]/received
+├ ƒ /api/invoices/[id]/replace
+├ ƒ /api/invoices/[id]/send
+├ ƒ /api/jobs/[id]/cancel
+├ ƒ /api/jobs/[id]/finish
+├ ƒ /api/jobs/[id]/move
+├ ƒ /api/jobs/[id]/quote
+├ ƒ /api/jobs/[id]/reopen
+├ ƒ /api/jobs/[id]/start
+├ ƒ /api/jobs/[id]/take-back
+├ ƒ /api/loans
+├ ƒ /api/loans/[id]/end
+├ ƒ /api/people
+├ ƒ /api/people/[id]
+├ ƒ /api/people/[id]/link
+├ ƒ /api/people/[id]/off
+├ ƒ /api/people/[id]/on
+├ ƒ /api/quotes/[id]/answer
+├ ƒ /api/quotes/[id]/drop
+├ ƒ /api/quotes/[id]/open
+├ ƒ /api/quotes/[id]/pdf
+├ ƒ /api/quotes/[id]/phone
+├ ƒ /api/quotes/[id]/send
+├ ƒ /api/ready
+├ ƒ /api/settings/branches/[id]
+├ ƒ /api/settings/parts
+├ ƒ /api/settings/parts/[id]
+├ ƒ /api/sign-in
+├ ƒ /api/sign-out
+├ ƒ /api/start
+├ ƒ /api/start/look
+├ ƒ /api/visits
+├ ƒ /board
+├ ƒ /customers/[id]
+├ ƒ /customers/[id]/new-job
+├ ƒ /customers/new
+├ ƒ /day
+├ ƒ /day/[id]
+├ ○ /icon.svg
+├ ƒ /invoices
+├ ƒ /invoices/[id]
+├ ƒ /jobs/[id]
+├ ƒ /loans
+├ ƒ /messages
+├ ƒ /overview
+├ ƒ /people
+├ ƒ /quotes/[id]
+├ ƒ /search
+├ ƒ /settings
+├ ƒ /sign-in
+├ ○ /start
+├ ƒ /visits
+└ ƒ /visits/new
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+[WebServer] Applied 001_tables.sql
+[WebServer] Applied 002_who_is_signed_in.sql
+[WebServer] Applied 003_row_rules.sql
+[WebServer] Applied 004_booking_rule.sql
+[WebServer] Applied 005_life_of_a_job.sql
+[WebServer] Applied 006_company.sql
+[WebServer] Applied 007_move_and_cancel.sql
+[WebServer] Applied 008_lending.sql
+[WebServer] Applied 009_quotes.sql
+[WebServer] Applied 010_payments.sql
+[WebServer] Applied 011_overview.sql
+[WebServer] Applied 012_accounts.sql
+[WebServer] Applied 013_settings.sql
+[WebServer] Applied 014_by_phone.sql
+[WebServer] Applied 015_second_phone_add.sql
+[WebServer] Applied 016_second_phone_fill.sql
+[WebServer] ▲ Next.js 16.5.3
+[WebServer] - Local:         http://127.0.0.1:3212
+[WebServer] - Network:       http://127.0.0.1:3212
+[WebServer] ✓ Ready in 110ms
+[WebServer] ▲ Next.js 16.5.3
+[WebServer] - Local:         http://127.0.0.1:3210
+[WebServer] - Network:       http://127.0.0.1:3210
+[WebServer] ✓ Ready in 107ms
+[WebServer] ✓ Running next.config.ts took 45ms
+[WebServer] ✓ Running next.config.ts took 47ms
+
+Running 43 tests using 1 worker
+
+  ✓   1 tests/browser/attack.spec.ts:14:1 › 60 wrong passwords at once: 5 are looked at, and the person can still sign in from elsewhere (401ms)
+  ✓   2 tests/browser/attack.spec.ts:29:1 › an unknown address, a wrong password and an account without one get the same answer (671ms)
+  ✓   3 tests/browser/attack.spec.ts:42:1 › very long texts are cut off (32ms)
+  ✓   4 tests/browser/attack.spec.ts:49:1 › every page and route tells the browser the same rules, and opens itself to no other website (661ms)
+  ✓   5 tests/browser/attack.spec.ts:70:1 › signing in gives a new key each time, ends the old one, and the key is out of reach for scripts (583ms)
+  ✓   6 tests/browser/attack.spec.ts:88:1 › on a real address the cookie only travels over https and belongs to this website alone (243ms)
+  ✓   7 tests/browser/attack.spec.ts:96:1 › after signing out nothing is left on the screen, also with the back button and in a second window (660ms)
+  ✓   8 tests/browser/attack.spec.ts:111:1 › a page leaves the screen when the session has run out (3.7s)
+  ✓   9 tests/browser/attack.spec.ts:122:1 › text that looks like a program is shown as text, everywhere it appears (1.4s)
+  ✓  10 tests/browser/attack.spec.ts:147:1 › no secret is in what the browser gets (4ms)
+  ✓  11 tests/browser/board.spec.ts:35:1 › with the mouse: book, move, meet a taken time, take back, cancel (2.2s)
+  ✓  12 tests/browser/board.spec.ts:88:1 › with the keyboard alone: book, move, cancel (1.4s)
+  ✓  13 tests/browser/board.spec.ts:145:1 › a dispatcher who works on an old picture of the board is told (1.2s)
+  ✓  14 tests/browser/board.spec.ts:168:1 › the owner lends a technician, both branches book, and neither sees the other's job (4.9s)
+  ✓  15 tests/browser/board.spec.ts:217:1 › the board can be used on a phone (582ms)
+  ✓  16 tests/browser/overview.spec.ts:9:1 › the owner sees all branches right after signing in (780ms)
+  ✓  17 tests/browser/overview.spec.ts:43:1 › a job that nobody has started shows up as late, also on a phone (501ms)
+  ✓  18 tests/browser/path.spec.ts:12:1 › request, booking, work and draft invoice (4.7s)
+  ✓  19 tests/browser/path.spec.ts:74:1 › a lost connection keeps what was typed, and sending again makes one job (701ms)
+[WebServer] A database connection was lost: terminating connection due to administrator command
+[WebServer] A database connection was lost: terminating connection due to administrator command
+  ✓  20 tests/browser/path.spec.ts:97:1 › the website goes on after the database has cut every connection (465ms)
+[WebServer] POST /api/visits error: terminating connection due to administrator command
+[WebServer]     at /home/runner/work/field-service-production/field-service-production/website-code/node_modules/pg/lib/client.js:694:17
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[WebServer]     at async /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/_02wj7jdrus3q1._.js:1:1696
+[WebServer]     at async /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/_0muj8_sz1__wj._.js:55:53027
+[WebServer]     at async /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/[root-of-the-server]__094e-7padmyp7._.js:1:1083
+[WebServer]     at async work (/home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/_0muj8_sz1__wj._.js:55:52987)
+[WebServer]     at async /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/_1wba-r6fpe3xy._.js:1:6595
+[WebServer]     at async /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/_0muj8_sz1__wj._.js:55:52893
+[WebServer]     at async r5.renderToResponse (/home/runner/work/field-service-production/field-service-production/website-code/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+[WebServer]     at async r5.executeRequest (/home/runner/work/field-service-production/field-service-production/website-code/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226) {
+[WebServer]   length: 266,
+[WebServer]   severity: 'FATAL',
+[WebServer]   code: '57P01',
+[WebServer]   detail: undefined,
+[WebServer]   hint: undefined,
+[WebServer]   position: undefined,
+[WebServer]   internalPosition: undefined,
+[WebServer]   internalQuery: undefined,
+[WebServer]   where: 'while locking tuple (0,84) in relation "branch_counter"\n' +
+[WebServer]     'SQL function "next_number" statement 1\n' +
+[WebServer]     'PL/pgSQL function fill_new_job() line 3 at assignment',
+[WebServer]   schema: undefined,
+[WebServer]   table: undefined,
+[WebServer]   column: undefined,
+[WebServer]   dataType: undefined,
+[WebServer]   constraint: undefined,
+[WebServer]   file: 'postgres.c',
+[WebServer]   line: '3360',
+[WebServer]   routine: 'ProcessInterrupts'
+[WebServer] }
+  ✓  21 tests/browser/path.spec.ts:110:1 › a connection that is cut in the middle of a save: nothing is saved, the person is told, and the next try works (597ms)
+[WebServer] Message checkout.session.completed: 200
+  ✓  22 tests/browser/payment.spec.ts:50:1 › quote, correction, answer, work, invoice and payment (3.8s)
+[WebServer] Message checkout.session.completed: 200
+[WebServer] Message checkout.session.completed: 200
+[WebServer] Message checkout.session.completed: 200
+  ✓  23 tests/browser/payment.spec.ts:134:1 › the customer is back before the message, and the message then comes three times (831ms)
+[WebServer] Message checkout.session.completed: 200
+[WebServer] Message checkout.session.expired: 200
+[WebServer] Message checkout.session.completed: 200
+[WebServer] Message checkout.session.expired: 200
+[WebServer] Message checkout.session.completed: 200
+[WebServer] Message checkout.session.expired: 200
+  ✓  24 tests/browser/payment.spec.ts:149:1 › the first payment page runs out, the second is paid, and all messages come late, backwards and three times (782ms)
+[WebServer] Message checkout.session.completed: 200
+  ✓  25 tests/browser/payment.spec.ts:171:1 › pressing twenty times and paying on two devices takes the money once (1.9s)
+[WebServer] Message checkout.session.expired: 200
+[WebServer] Message checkout.session.completed: 200
+  ✓  26 tests/browser/payment.spec.ts:194:1 › a wrong invoice is canceled while its payment page is open, and the corrected one is paid (1.7s)
+[WebServer] Message from the card company evt_test_false Error: A message about real money came in. This project must never move real money.
+[WebServer]     at /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/_1hybxqsv8__mo._.js:14:15919
+[WebServer]     at /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/_1zzqhz5kcik30._.js:1:6893
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[WebServer]     at async r5.renderToResponse (/home/runner/work/field-service-production/field-service-production/website-code/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+[WebServer]     at async r5.executeRequest (/home/runner/work/field-service-production/field-service-production/website-code/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+[WebServer]     at async _ (/home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/_1zzqhz5kcik30._.js:1:3120)
+[WebServer]     at async r5.handleResponse (/home/runner/work/field-service-production/field-service-production/website-code/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+[WebServer]     at async /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/_1zzqhz5kcik30._.js:1:4180
+[WebServer]     at async /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/_1zzqhz5kcik30._.js:1:4145
+[WebServer]     at async NextNodeServer.renderToResponseWithComponentsImpl (/home/runner/work/field-service-production/field-service-production/website-code/node_modules/next/dist/server/base-server.js:1778:9)
+  ✓  27 tests/browser/payment.spec.ts:226:1 › messages that are not from the card company change nothing (639ms)
+[WebServer] Card company not reached An error occurred with our connection to Stripe. Request was retried 2 times.
+[WebServer] Payment could not be looked up cs_test_68938cf6e784f97a2016ca44 m [Error]: An error occurred with our connection to Stripe. Request was retried 2 times.
+[WebServer]     at an._generateConnectionError (/home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/ssr/_1hdcobztd8zsf._.js:3:2129)
+[WebServer]     at /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/ssr/_1hdcobztd8zsf._.js:3:7654
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[WebServer] Originating from:
+[WebServer]     at cr._makeRequest (/home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/ssr/_1hdcobztd8zsf._.js:3:21377)
+[WebServer]     at cr.retrieve (/home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/ssr/_1hdcobztd8zsf._.js:3:95270)
+[WebServer]     at /home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/ssr/_1hdcobztd8zsf._.js:15:3491
+[WebServer]     at a.s.title (/home/runner/work/field-service-production/field-service-production/website-code/.next/server/chunks/ssr/_1hdcobztd8zsf._.js:15:354)
+[WebServer]     at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+[WebServer]   type: 'StripeConnectionError',
+[WebServer]   raw: {
+[WebServer]     message: 'An error occurred with our connection to Stripe. Request was retried 2 times.',
+[WebServer]     detail: Error: socket hang up
+[WebServer]         at Socket.socketOnEnd (node:_http_client:798:25)
+[WebServer]         at Socket.emit (node:events:526:24)
+[WebServer]         at endReadableNT (node:internal/streams/readable:1783:12)
+[WebServer]         at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[WebServer]       code: 'ECONNRESET'
+[WebServer]     },
+[WebServer]     requestId: undefined
+[WebServer]   },
+[WebServer]   rawType: undefined,
+[WebServer]   detail: Error: socket hang up
+[WebServer]       at Socket.socketOnEnd (node:_http_client:798:25)
+[WebServer]       at Socket.emit (node:events:526:24)
+[WebServer]       at endReadableNT (node:internal/streams/readable:1783:12)
+[WebServer]       at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[WebServer]     code: 'ECONNRESET'
+[WebServer]   },
+[WebServer]   headers: undefined,
+[WebServer]   requestId: undefined,
+[WebServer]   statusCode: undefined,
+[WebServer]   userMessage: undefined,
+[WebServer]   advice_code: undefined,
+[WebServer]   charge: undefined,
+[WebServer]   code: undefined,
+[WebServer]   decline_code: undefined,
+[WebServer]   doc_url: undefined,
+[WebServer]   network_advice_code: undefined,
+[WebServer]   network_decline_code: undefined,
+[WebServer]   param: undefined,
+[WebServer]   payment_intent: undefined,
+[WebServer]   payment_method: undefined,
+[WebServer]   payment_method_type: undefined,
+[WebServer]   request_log_url: undefined,
+[WebServer]   setup_intent: undefined,
+[WebServer]   source: undefined,
+[WebServer]   user_message: undefined
+[WebServer] }
+  ✓  28 tests/browser/payment.spec.ts:253:1 › the card company cannot be reached (8.4s)
+  ✓  29 tests/browser/people.spec.ts:11:1 › a new technician: added by the owner, chooses a password, is on the board, and leaves again (2.7s)
+  ✓  30 tests/browser/people.spec.ts:65:1 › a technician with booked jobs cannot be turned off (600ms)
+  ✓  31 tests/browser/people.spec.ts:73:1 › a phone call: new customer, new job, and an online account later (2.9s)
+  ✓  32 tests/browser/people.spec.ts:122:1 › a second number is kept if it is sent, stays if it is not, and goes if it is empty (482ms)
+  ✓  33 tests/browser/people.spec.ts:136:1 › a customer without an online account: quote accepted on the phone, invoice paid by check (2.0s)
+  ✓  34 tests/browser/people.spec.ts:182:1 › the owner changes tax, prices and parts, and the changes are written down (2.0s)
+  ✓  35 tests/browser/people.spec.ts:233:1 › everyone can change their own password (2.5s)
+  ✓  36 tests/browser/roles.spec.ts:60:1 › the permission list names every page and route, and nothing else (14ms)
+  ✓  37 tests/browser/roles.spec.ts:64:1 › five kinds of user on every page and route (2.6s)
+  ✓  38 tests/browser/roles.spec.ts:96:1 › a job of another branch does not exist for them (702ms)
+  ✓  39 tests/browser/roles.spec.ts:137:1 › a request from another website is refused (18ms)
+  ✓  40 tests/browser/roles.spec.ts:142:1 › bad addresses and bad input get a clear answer, never a crash (88ms)
+  ✓  41 tests/browser/roles.spec.ts:188:1 › no page has an accessibility fault that a machine can find (12.1s)
+  ✓  42 tests/browser/two-dispatchers.spec.ts:10:1 › the second dispatcher is told at once and gets the next free times (1.1s)
+  ✓  43 tests/browser/two-dispatchers.spec.ts:37:1 › 200 rounds of two requests at once through the website (6.7s)
+
+  43 passed (1.5m)
+Tests of 5e45645: passed here
+Tests of a3fa0ff: completed success
