@@ -7,6 +7,8 @@
 # Ends with 0 when everybody has the new version, with 3 when it was taken back.
 set -euo pipefail
 system=$1 version=$2 repository=$3 branch=$4 times=${5:-/dev/stdout}
+# This script works in another folder later.
+[[ $times == /* ]] || times=$PWD/$times
 KUBECONFIG="$(cd "$(dirname "$0")" && pwd)/$system.kubeconfig"
 # In GitHub Actions with the small rights of the release run, see release_login.sh.
 if [ -f "${KUBECONFIG%.kubeconfig}.release.kubeconfig" ]; then KUBECONFIG=${KUBECONFIG%.kubeconfig}.release.kubeconfig; fi
