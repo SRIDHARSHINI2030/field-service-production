@@ -23,14 +23,14 @@ Measured on 29 December 2026 on GitHub's free machines (4 processor cores, 16 GB
 
 | What | Result |
 |---|---|
-| 14 releases while 71 people work, 4 of them with a change to the tables | 0 of 26,327 requests of the load test failed, 0 of 820,154 of real browsers |
-| From the change in Git until everybody has the version | 3 min 24 s in the middle, 4 min 02 s at most |
-| A version with errors, a slow one, one that does not start, one with a wrong table change | taken back after 122 s, 103 s, 206 s, 87 s |
-| Live system from nothing, with 250,000 jobs | 7 min 23 s in the middle of 12 times, 9 min 10 s at most |
+| 17 releases while 71 people work, 7 of them with a change to the tables | 0 of 31,831 requests of the load test failed, 0 of 1,025,510 of real browsers |
+| From the change in Git until everybody has the version | 3 min 25 s in the middle, 4 min 02 s at most |
+| A version with errors, a slow one, one that does not start, one with a wrong table change | the slowest of 3 rounds: taken back after 122 s, 103 s, 206 s, 87 s |
+| Live system from nothing, with 250,000 jobs | 7 min 28 s in the middle of 18 times, 9 min 58 s at most |
 | Newest backup brought back and compared | 105 s, 1,680,048 rows, all equal |
-| Machine with the main database switched off | saving again after 50 s |
-| Table with all bookings deleted | everything back after 2 min 39 s |
-| 95 of 100 requests on a normal day | within 150 ms |
+| Machine with the main database switched off | saving again after 50 s at most, in 4 rounds |
+| Table with all bookings deleted | everything back after 2 min 39 s at most, in 4 rounds |
+| 95 of 100 requests on a normal day | within 65 ms |
 | Ten times the people | 0% of the requests failed |
 | Forbidden things that parts of the system tried | 21 tried, 0 succeeded |
 
