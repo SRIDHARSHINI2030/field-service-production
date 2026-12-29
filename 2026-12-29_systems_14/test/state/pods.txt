@@ -1,0 +1,52 @@
+NAME                      STATUS   ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION             CONTAINER-RUNTIME
+node/test-control-plane   Ready    control-plane   7m36s   v1.37.0   172.18.0.2    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1020-azure (amd64)   containerd://2.3.4
+node/test-worker          Ready    <none>          7m22s   v1.37.0   172.18.0.3    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1020-azure (amd64)   containerd://2.3.4
+
+NAMESPACE            NAME                                                    READY   STATUS      RESTARTS   AGE     IP            NODE                 NOMINATED NODE   READINESS GATES
+argocd               pod/argocd-application-controller-0                     1/1     Running     0          6m54s   10.244.1.6    test-worker          <none>           <none>
+argocd               pod/argocd-redis-54b875b68-mz59q                        1/1     Running     0          6m55s   10.244.1.3    test-worker          <none>           <none>
+argocd               pod/argocd-repo-server-857d6f94fd-6dswt                 1/1     Running     0          6m54s   10.244.1.5    test-worker          <none>           <none>
+argocd               pod/argocd-server-757cb6684d-slgmh                      1/1     Running     0          6m55s   10.244.1.4    test-worker          <none>           <none>
+backup-store         pod/make-bucket-s4gpl                                   0/1     Completed   0          2m27s   10.244.1.30   test-worker          <none>           <none>
+backup-store         pod/make-keys-dx8dd                                     0/1     Completed   0          3m1s    10.244.1.28   test-worker          <none>           <none>
+backup-store         pod/store-0                                             1/1     Running     0          2m43s   10.244.0.9    test-control-plane   <none>           <none>
+cert-manager         pod/cert-manager-798996689-sj5cg                        1/1     Running     0          6m22s   10.244.1.13   test-worker          <none>           <none>
+cert-manager         pod/cert-manager-cainjector-7d97b8d879-8cxgg            1/1     Running     0          6m22s   10.244.1.11   test-worker          <none>           <none>
+cert-manager         pod/cert-manager-webhook-7d46b4ff76-96rxx               1/1     Running     0          6m22s   10.244.1.12   test-worker          <none>           <none>
+dashboard            pod/grafana-58d967c48c-sffxq                            1/1     Running     0          6m31s   10.244.1.7    test-worker          <none>           <none>
+database-operator    pod/barman-cloud-5699545794-r2rhd                       1/1     Running     0          3m4s    10.244.1.27   test-worker          <none>           <none>
+database-operator    pod/database-operator-cloudnative-pg-84dc5665d7-f94wb   1/1     Running     0          6m19s   10.244.1.18   test-worker          <none>           <none>
+database-operator    pod/database-operator-cloudnative-pg-84dc5665d7-szdsp   1/1     Running     0          6m19s   10.244.1.17   test-worker          <none>           <none>
+gateway              pod/envoy-gateway-6d6fc68b75-988rf                      1/1     Running     0          5m12s   10.244.1.23   test-worker          <none>           <none>
+gateway              pod/envoy-gateway-6d6fc68b75-qgs4d                      1/1     Running     0          5m12s   10.244.1.24   test-worker          <none>           <none>
+gateway              pod/envoy-website-gateway-6d460f88-795494d9bb-xjtdz     2/2     Running     0          93s     10.244.1.37   test-worker          <none>           <none>
+kube-system          pod/coredns-559f6c778d-66nqr                            1/1     Running     0          7m26s   10.244.0.2    test-control-plane   <none>           <none>
+kube-system          pod/coredns-559f6c778d-6hgc5                            1/1     Running     0          7m26s   10.244.0.3    test-control-plane   <none>           <none>
+kube-system          pod/etcd-test-control-plane                             1/1     Running     0          7m34s   172.18.0.2    test-control-plane   <none>           <none>
+kube-system          pod/kindnet-84q48                                       1/1     Running     0          7m22s   172.18.0.3    test-worker          <none>           <none>
+kube-system          pod/kindnet-f9m29                                       1/1     Running     0          7m26s   172.18.0.2    test-control-plane   <none>           <none>
+kube-system          pod/kube-apiserver-test-control-plane                   1/1     Running     0          7m34s   172.18.0.2    test-control-plane   <none>           <none>
+kube-system          pod/kube-controller-manager-test-control-plane          1/1     Running     0          7m34s   172.18.0.2    test-control-plane   <none>           <none>
+kube-system          pod/kube-proxy-2n24s                                    1/1     Running     0          7m22s   172.18.0.3    test-worker          <none>           <none>
+kube-system          pod/kube-proxy-972vj                                    1/1     Running     0          7m26s   172.18.0.2    test-control-plane   <none>           <none>
+kube-system          pod/kube-scheduler-test-control-plane                   1/1     Running     0          7m34s   172.18.0.2    test-control-plane   <none>           <none>
+kube-system          pod/metrics-server-cdffcff8c-m5sz9                      1/1     Running     0          6m31s   10.244.1.8    test-worker          <none>           <none>
+local-path-storage   pod/local-path-provisioner-75f7fc7dc5-fwb4v             1/1     Running     0          7m26s   10.244.0.4    test-control-plane   <none>           <none>
+logs                 pod/collect-66c4ff68cb-cnczz                            1/1     Running     0          6m30s   10.244.1.9    test-worker          <none>           <none>
+logs                 pod/store-0                                             1/1     Running     0          6m30s   10.244.1.14   test-worker          <none>           <none>
+monitoring           pod/alertmanager-monitoring-alertmanager-0              2/2     Running     0          5m6s    10.244.0.6    test-control-plane   <none>           <none>
+monitoring           pod/monitoring-kube-state-metrics-6689b7c79f-p5qb9      1/1     Running     0          5m12s   10.244.1.22   test-worker          <none>           <none>
+monitoring           pod/monitoring-operator-cd5574fc7-9sj6f                 1/1     Running     0          5m12s   10.244.1.21   test-worker          <none>           <none>
+monitoring           pod/monitoring-prometheus-node-exporter-czptw           1/1     Running     0          5m12s   172.18.0.2    test-control-plane   <none>           <none>
+monitoring           pod/monitoring-prometheus-node-exporter-zsk54           1/1     Running     0          5m12s   172.18.0.3    test-worker          <none>           <none>
+monitoring           pod/phone-8f7d99797-sqx6l                               1/1     Running     0          5m12s   10.244.0.5    test-control-plane   <none>           <none>
+monitoring           pod/prometheus-monitoring-prometheus-0                  2/2     Running     0          3m32s   10.244.0.7    test-control-plane   <none>           <none>
+rollouts             pod/rollouts-argo-rollouts-8466dbd444-4xcsx             1/1     Running     0          6m20s   10.244.1.16   test-worker          <none>           <none>
+rollouts             pod/rollouts-argo-rollouts-8466dbd444-p4ctz             1/1     Running     0          6m20s   10.244.1.15   test-worker          <none>           <none>
+website              pod/can-it-start-29975655-j42sq                         0/1     Completed   0          15s     10.244.1.40   test-worker          <none>           <none>
+website              pod/change-tables-6225h                                 0/1     Completed   0          101s    10.244.1.35   test-worker          <none>           <none>
+website              pod/change-tables-lpgsv                                 0/1     Error       0          111s    10.244.1.34   test-worker          <none>           <none>
+website              pod/database-a-1                                        2/2     Running     0          2m6s    10.244.1.33   test-worker          <none>           <none>
+website              pod/made-up-work-a3fa0ff-wmwzt                          0/1     Completed   0          79s     10.244.1.38   test-worker          <none>           <none>
+website              pod/make-secrets-m8l2g                                  0/1     Completed   0          2m21s   10.244.1.31   test-worker          <none>           <none>
+website              pod/website-74fb55d98-plhzb                             1/1     Running     0          93s     10.244.1.36   test-worker          <none>           <none>
