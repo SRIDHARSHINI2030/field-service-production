@@ -279,7 +279,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "min by (node) (node_filesystem_avail_bytes{mountpoint=~\"/var/local.*\"} / node_filesystem_size_bytes{mountpoint=~\"/var/local.*\"})",
+          "expr": "min by (node) (node_filesystem_avail_bytes{mountpoint=~\"/var(/local.*)?\"} / node_filesystem_size_bytes{mountpoint=~\"/var(/local.*)?\"})",
           "legendFormat": "{{node}}"
         }
       ],

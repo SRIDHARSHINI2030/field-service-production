@@ -63,8 +63,9 @@ groups:
         labels: {level: today}
         annotations: {summary: "The backup is behind"}
       - alert: DiskFillsUp
+        # The database has a disk of its own (/var/local...) or, where none was given to it, shares the one of the machine (/var).
         expr: |
-          node_filesystem_avail_bytes{mountpoint=~"/var/local.*"} / node_filesystem_size_bytes{mountpoint=~"/var/local.*"} < 0.25
+          node_filesystem_avail_bytes{mountpoint=~"/var(/local.*)?"} / node_filesystem_size_bytes{mountpoint=~"/var(/local.*)?"} < 0.25
         for: 10s
         labels: {level: now}
         annotations: {summary: "Only {{ $value | humanizePercentage }} of the disk for the database on {{ $labels.node }} is free"}
