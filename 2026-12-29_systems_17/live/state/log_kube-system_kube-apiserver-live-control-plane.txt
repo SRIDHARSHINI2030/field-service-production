@@ -1,0 +1,382 @@
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:32.318323       1 options.go:261] external host was not specified, using 172.18.0.3
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:32.329444       1 server.go:151] Version: v1.37.0
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:32.330661       1 server.go:153] "Golang settings" GOGC="" GOMAXPROCS="" GOTRACEBACK=""
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:32.511491       1 logging.go:55] [core] [Channel #2 SubChannel #4] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: connect: connection refused"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:32.512202       1 logging.go:55] [core] [Channel #1 SubChannel #3] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: connect: connection refused"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:32.523932       1 oidc.go:313] OIDC: No x509 certificates provided, will use host's root CA set
+[pod/kube-apiserver-live-control-plane/kube-apiserver] E1229 12:02:32.525420       1 options.go:205] The manifest file is empty, ignoring.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:32.529431       1 shared_informer.go:503] "Waiting for caches to sync" controller="node_authorizer"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:32.541661       1 logging.go:55] [core] [Channel #5 SubChannel #6] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:2379", ServerName: "127.0.0.1:2379", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:2379: connect: connection refused"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.552295       1 shared_informer.go:524] "Waiting for caches to sync"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.555274       1 shared_informer.go:524] "Waiting for caches to sync"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.557680       1 plugins.go:157] Loaded 15 mutating admission controller(s) successfully in the following order: NamespaceLifecycle,LimitRanger,ServiceAccount,NodeRestriction,TaintNodesByCondition,Priority,DefaultTolerationSeconds,DefaultStorageClass,StorageObjectInUseProtection,PodGroupProtection,RuntimeClass,DefaultIngressClass,PodTopologyLabels,MutatingAdmissionPolicy,MutatingAdmissionWebhook.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.557702       1 plugins.go:160] Loaded 15 validating admission controller(s) successfully in the following order: LimitRanger,ServiceAccount,PodSecurity,Priority,PersistentVolumeClaimResize,RuntimeClass,CertificateApproval,CertificateSigning,ClusterTrustBundleAttest,CertificateSubjectRestriction,NodeDeclaredFeatureValidator,PodResizeValidator,ValidatingAdmissionPolicy,ValidatingAdmissionWebhook,ResourceQuota.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.557860       1 instance.go:244] Using reconciler: lease
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.570879       1 handler.go:309] Adding GroupVersion apiextensions.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.570899       1 genericapiserver.go:798] Skipping API apiextensions.k8s.io/v1beta1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.575047       1 cidrallocator.go:198] starting ServiceCIDR Allocator Controller
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.675666       1 handler.go:309] Adding GroupVersion  v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.675890       1 apis.go:112] API group "internal.apiserver.k8s.io" is not enabled, skipping.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.714165       1 apis.go:112] API group "lifecycle.k8s.io" is not enabled, skipping.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.922401       1 handler.go:309] Adding GroupVersion authentication.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.922422       1 genericapiserver.go:798] Skipping API authentication.k8s.io/v1beta1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.922428       1 genericapiserver.go:798] Skipping API authentication.k8s.io/v1alpha1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.922756       1 handler.go:309] Adding GroupVersion authorization.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.922767       1 genericapiserver.go:798] Skipping API authorization.k8s.io/v1beta1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.923290       1 handler.go:309] Adding GroupVersion autoscaling v2 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.923800       1 handler.go:309] Adding GroupVersion autoscaling v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.924736       1 handler.go:309] Adding GroupVersion batch v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.924749       1 genericapiserver.go:798] Skipping API batch/v1beta1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.926108       1 handler.go:309] Adding GroupVersion certificates.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.926120       1 genericapiserver.go:798] Skipping API certificates.k8s.io/v1beta1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.926125       1 genericapiserver.go:798] Skipping API certificates.k8s.io/v1alpha1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.926566       1 handler.go:309] Adding GroupVersion coordination.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.926578       1 genericapiserver.go:798] Skipping API coordination.k8s.io/v1beta1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.926582       1 genericapiserver.go:798] Skipping API coordination.k8s.io/v1alpha2 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.927063       1 handler.go:309] Adding GroupVersion discovery.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.927077       1 genericapiserver.go:798] Skipping API discovery.k8s.io/v1beta1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.928668       1 handler.go:309] Adding GroupVersion networking.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.928682       1 genericapiserver.go:798] Skipping API networking.k8s.io/v1beta1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.929031       1 handler.go:309] Adding GroupVersion node.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.929042       1 genericapiserver.go:798] Skipping API node.k8s.io/v1beta1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.929046       1 genericapiserver.go:798] Skipping API node.k8s.io/v1alpha1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.929645       1 handler.go:309] Adding GroupVersion policy v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.929658       1 genericapiserver.go:798] Skipping API policy/v1beta1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.930863       1 handler.go:309] Adding GroupVersion rbac.authorization.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.930879       1 genericapiserver.go:798] Skipping API rbac.authorization.k8s.io/v1beta1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.930884       1 genericapiserver.go:798] Skipping API rbac.authorization.k8s.io/v1alpha1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.931228       1 handler.go:309] Adding GroupVersion scheduling.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.931239       1 genericapiserver.go:798] Skipping API scheduling.k8s.io/v1beta1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.931243       1 genericapiserver.go:798] Skipping API scheduling.k8s.io/v1alpha3 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.932794       1 handler.go:309] Adding GroupVersion storage.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.932809       1 genericapiserver.go:798] Skipping API storage.k8s.io/v1beta1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.932813       1 genericapiserver.go:798] Skipping API storage.k8s.io/v1alpha1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.933249       1 handler.go:309] Adding GroupVersion storagemigration.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.933261       1 genericapiserver.go:798] Skipping API storagemigration.k8s.io/v1beta1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.933943       1 handler.go:309] Adding GroupVersion flowcontrol.apiserver.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.933955       1 genericapiserver.go:798] Skipping API flowcontrol.apiserver.k8s.io/v1beta3 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.933959       1 genericapiserver.go:798] Skipping API flowcontrol.apiserver.k8s.io/v1beta2 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.933962       1 genericapiserver.go:798] Skipping API flowcontrol.apiserver.k8s.io/v1beta1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.936550       1 handler.go:309] Adding GroupVersion apps v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.936563       1 genericapiserver.go:798] Skipping API apps/v1beta2 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.936568       1 genericapiserver.go:798] Skipping API apps/v1beta1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.938294       1 handler.go:309] Adding GroupVersion admissionregistration.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.938307       1 genericapiserver.go:798] Skipping API admissionregistration.k8s.io/v1beta1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.938311       1 genericapiserver.go:798] Skipping API admissionregistration.k8s.io/v1alpha1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.938666       1 handler.go:309] Adding GroupVersion events.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.938678       1 genericapiserver.go:798] Skipping API events.k8s.io/v1beta1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.940286       1 handler.go:309] Adding GroupVersion resource.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.940297       1 genericapiserver.go:798] Skipping API resource.k8s.io/v1beta2 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.940301       1 genericapiserver.go:798] Skipping API resource.k8s.io/v1beta1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.940304       1 genericapiserver.go:798] Skipping API resource.k8s.io/v1alpha3 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:33.947480       1 handler.go:309] Adding GroupVersion apiregistration.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:33.947495       1 genericapiserver.go:798] Skipping API apiregistration.k8s.io/v1beta1 because it has no resources.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.278586       1 dynamic_cafile_content.go:161] "Starting controller" name="client-ca-bundle::/etc/kubernetes/pki/ca.crt"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.278586       1 dynamic_cafile_content.go:161] "Starting controller" name="request-header::/etc/kubernetes/pki/front-proxy-ca.crt"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.278921       1 dynamic_serving_content.go:135] "Starting controller" name="serving-cert::/etc/kubernetes/pki/apiserver.crt::/etc/kubernetes/pki/apiserver.key"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.279353       1 secure_serving.go:214] Serving securely on [::]:6443
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.279407       1 tlsconfig.go:243] "Starting DynamicServingCertificateController"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.279438       1 local_available_controller.go:156] Starting LocalAvailability controller
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.279449       1 cache.go:32] Waiting for caches to sync for LocalAvailability controller
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.279450       1 controller.go:89] "Starting OpenAPI V3 AggregationController"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.279523       1 controller.go:127] "Starting legacy_token_tracking_controller"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.279535       1 shared_informer.go:524] "Waiting for caches to sync"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.279545       1 apiservice_controller.go:100] Starting APIServiceRegistrationController
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.279565       1 cache.go:32] Waiting for caches to sync for APIServiceRegistrationController controller
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.282081       1 gc_controller.go:85] "Starting apiserver lease garbage collector"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.282135       1 shared_informer.go:524] "Waiting for caches to sync"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.282192       1 apf_controller.go:377] Starting API Priority and Fairness config controller
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.279551       1 aggregator.go:185] waiting for initial CRD sync...
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.279589       1 system_namespaces_controller.go:66] Starting system namespaces controller
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.279591       1 controller.go:87] "Starting OpenAPI AggregationController"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.279581       1 storage_readiness_hook.go:70] Storage is ready for all registered resources
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.279879       1 crdregistration_controller.go:114] Starting crd-autoregister controller
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.282326       1 shared_informer.go:503] "Waiting for caches to sync" controller="crd-autoregister"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.279757       1 dynamic_serving_content.go:135] "Starting controller" name="aggregator-proxy-cert::/etc/kubernetes/pki/front-proxy-client.crt::/etc/kubernetes/pki/front-proxy-client.key"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.279772       1 controller.go:116] "Deleting old lease on startup" lease="kube-system/apiserver-xxmrvhbvifbuvxb4ura65ai6da"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.282729       1 default_servicecidr_controller.go:110] "Starting" controller="kubernetes-service-cidr-controller"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.282768       1 shared_informer.go:524] "Waiting for caches to sync"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.279962       1 dynamic_cafile_content.go:161] "Starting controller" name="client-ca-bundle::/etc/kubernetes/pki/ca.crt"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.279972       1 dynamic_cafile_content.go:161] "Starting controller" name="request-header::/etc/kubernetes/pki/front-proxy-ca.crt"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.280826       1 crd_finalizer.go:276] "Starting CRDFinalizer"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.279731       1 cluster_authentication_trust_controller.go:459] Starting cluster_authentication_trust_controller controller
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.282934       1 shared_informer.go:524] "Waiting for caches to sync"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.279440       1 remote_available_controller.go:434] Starting RemoteAvailability controller
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.282975       1 cache.go:32] Waiting for caches to sync for RemoteAvailability controller
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.280020       1 repairip.go:210] Starting ipallocator-repair-controller
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.283819       1 shared_informer.go:503] "Waiting for caches to sync" controller="ipallocator-repair-controller"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.280361       1 customresource_discovery_controller.go:294] Starting DiscoveryController
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.280774       1 controller.go:142] Starting OpenAPI controller
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.280787       1 controller.go:90] Starting OpenAPI V3 controller
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.280796       1 naming_controller.go:305] Starting NamingConditionController
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.280813       1 nonstructuralschema_controller.go:202] Starting NonStructuralSchemaConditionController
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.280819       1 apiapproval_controller.go:196] Starting KubernetesAPIApprovalPolicyConformantConditionController
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.331405       1 shared_informer.go:510] "Caches are synced" controller="node_authorizer"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.352688       1 shared_informer.go:531] "Caches are synced"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.352704       1 policy_source.go:253] refreshing policies
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.355389       1 shared_informer.go:531] "Caches are synced"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.355460       1 policy_source.go:253] refreshing policies
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.379610       1 shared_informer.go:531] "Caches are synced"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.379625       1 cache.go:39] Caches are synced for LocalAvailability controller
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.382352       1 shared_informer.go:531] "Caches are synced"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.382359       1 apf_controller.go:382] Running API Priority and Fairness config worker
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.382367       1 apf_controller.go:385] Running API Priority and Fairness periodic rebalancing process
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.382370       1 cache.go:39] Caches are synced for APIServiceRegistrationController controller
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.382372       1 shared_informer.go:510] "Caches are synced" controller="crd-autoregister"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.382416       1 handler_discovery.go:450] Starting ResourceDiscoveryManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.382418       1 aggregator.go:187] initial CRD sync complete...
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.382424       1 autoregister_controller.go:144] Starting autoregister controller
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.382428       1 cache.go:32] Waiting for caches to sync for autoregister controller
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.382433       1 cache.go:39] Caches are synced for autoregister controller
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.382848       1 shared_informer.go:531] "Caches are synced"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.382867       1 default_servicecidr_controller.go:170] "Creating default ServiceCIDR" CIDRs=["10.96.0.0/16"]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.382980       1 shared_informer.go:531] "Caches are synced"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.383019       1 cache.go:39] Caches are synced for RemoteAvailability controller
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.383921       1 shared_informer.go:510] "Caches are synced" controller="ipallocator-repair-controller"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] E1229 12:02:34.459822       1 controller.go:208] "Failed to ensure lease exists, will retry" err="namespaces \"kube-system\" not found" interval="200ms"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.461610       1 cidrallocator.go:302] created ClusterIP allocator for Service CIDR 10.96.0.0/16
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.461783       1 default_servicecidr_controller.go:234] "Setting default ServiceCIDR condition Ready to True"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.508485       1 cidrallocator.go:278] updated ClusterIP allocator for Service CIDR 10.96.0.0/16
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:34.662831       1 controller.go:667] quota admission added evaluator for: leases.coordination.k8s.io
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:35.283937       1 storage_scheduling.go:189] created PriorityClass system-node-critical with value 2000001000
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:35.286467       1 storage_scheduling.go:189] created PriorityClass system-cluster-critical with value 2000000000
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:35.286477       1 storage_scheduling.go:205] all system priority classes are created successfully or already exist.
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:35.578421       1 controller.go:667] quota admission added evaluator for: roles.rbac.authorization.k8s.io
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:35.603183       1 controller.go:667] quota admission added evaluator for: rolebindings.rbac.authorization.k8s.io
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:35.686704       1 alloc.go:329] "allocated clusterIPs" service="default/kubernetes" clusterIPs={"IPv4":"10.96.0.1"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:02:35.690394       1 lease.go:270] Resetting endpoints for master service "kubernetes" to [172.18.0.3]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:35.691129       1 controller.go:667] quota admission added evaluator for: endpoints
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:35.693721       1 controller.go:667] quota admission added evaluator for: endpointslices.discovery.k8s.io
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:36.783651       1 controller.go:667] quota admission added evaluator for: serviceaccounts
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:36.787164       1 controller.go:667] quota admission added evaluator for: deployments.apps
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:36.792156       1 alloc.go:329] "allocated clusterIPs" service="kube-system/kube-dns" clusterIPs={"IPv4":"10.96.0.10"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:36.796538       1 controller.go:667] quota admission added evaluator for: daemonsets.apps
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:44.805197       1 controller.go:667] quota admission added evaluator for: replicasets.apps
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:44.805197       1 controller.go:667] quota admission added evaluator for: replicasets.apps
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:44.957191       1 cidrallocator.go:278] updated ClusterIP allocator for Service CIDR 10.96.0.0/16
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:44.959633       1 cidrallocator.go:278] updated ClusterIP allocator for Service CIDR 10.96.0.0/16
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:45.154915       1 controller.go:667] quota admission added evaluator for: controllerrevisions.apps
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:02:58.859872       1 controller.go:667] quota admission added evaluator for: jobs.batch
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:16.011436       1 controller.go:667] quota admission added evaluator for: networkpolicies.networking.k8s.io
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:16.083176       1 handler.go:309] Adding GroupVersion argoproj.io v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:16.333360       1 handler.go:309] Adding GroupVersion argoproj.io v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:16.470903       1 alloc.go:329] "allocated clusterIPs" service="argocd/argocd-redis" clusterIPs={"IPv4":"10.96.140.225"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:16.471215       1 alloc.go:329] "allocated clusterIPs" service="argocd/argocd-applicationset-controller" clusterIPs={"IPv4":"10.96.255.101"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:16.482331       1 alloc.go:329] "allocated clusterIPs" service="argocd/argocd-server" clusterIPs={"IPv4":"10.96.53.243"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:16.493021       1 alloc.go:329] "allocated clusterIPs" service="argocd/argocd-repo-server" clusterIPs={"IPv4":"10.96.95.157"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:16.540530       1 controller.go:667] quota admission added evaluator for: statefulsets.apps
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:17.388614       1 policy_source.go:253] refreshing policies
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:17.757062       1 handler.go:309] Adding GroupVersion argoproj.io v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:24.783646       1 controller.go:667] quota admission added evaluator for: appprojects.argoproj.io
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:36.972212       1 controller.go:667] quota admission added evaluator for: applications.argoproj.io
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:44.445182       1 controller.go:667] quota admission added evaluator for: namespaces
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:45.057717       1 alloc.go:329] "allocated clusterIPs" service="kube-system/metrics-server" clusterIPs={"IPv4":"10.96.80.40"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:45.423504       1 handler.go:309] Adding GroupVersion metrics.k8s.io v1beta1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:03:45.434358       1 handler_proxy.go:100] no RequestInfo found in the context
+[pod/kube-apiserver-live-control-plane/kube-apiserver] E1229 12:03:45.434398       1 controller.go:157] "Unhandled Error" err=<
+[pod/kube-apiserver-live-control-plane/kube-apiserver] 	Error updating APIService "v1beta1.metrics.k8s.io" with err: failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] 	, Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver]  > logger="UnhandledError"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:46.242209       1 alloc.go:329] "allocated clusterIPs" service="logs/store" clusterIPs={"IPv4":"10.96.20.102"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:03:46.425672       1 handler_proxy.go:100] no RequestInfo found in the context
+[pod/kube-apiserver-live-control-plane/kube-apiserver] E1229 12:03:46.425703       1 controller.go:123] "Unhandled Error" err="loading OpenAPI spec for \"v1beta1.metrics.k8s.io\" failed with: Error, could not get list of group versions for APIService" logger="UnhandledError"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:46.425855       1 controller.go:136] "OpenAPI AggregationController: action for item: Rate Limited Requeue" key="v1beta1.metrics.k8s.io"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:03:46.428382       1 handler_proxy.go:100] no RequestInfo found in the context
+[pod/kube-apiserver-live-control-plane/kube-apiserver] E1229 12:03:46.428437       1 controller.go:113] "Unhandled Error" err=<
+[pod/kube-apiserver-live-control-plane/kube-apiserver] 	loading OpenAPI spec for "v1beta1.metrics.k8s.io" failed with: failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] 	, Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver]  > logger="UnhandledError"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:46.428445       1 controller.go:120] "OpenAPI AggregationController: action for item: Rate Limited Requeue" key="v1beta1.metrics.k8s.io"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:46.852555       1 handler.go:309] Adding GroupVersion cert-manager.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:03:46.997152       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:47.311409       1 handler.go:309] Adding GroupVersion acme.cert-manager.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:47.819380       1 handler.go:309] Adding GroupVersion cert-manager.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:48.907103       1 handler.go:309] Adding GroupVersion acme.cert-manager.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:03:49.062902       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:49.972685       1 handler.go:309] Adding GroupVersion cert-manager.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:03:50.118485       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:50.264945       1 handler.go:309] Adding GroupVersion cert-manager.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:50.846537       1 handler.go:309] Adding GroupVersion argoproj.io v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:51.430125       1 handler.go:309] Adding GroupVersion argoproj.io v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:03:51.926641       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:52.102990       1 handler.go:309] Adding GroupVersion argoproj.io v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:52.912716       1 handler.go:309] Adding GroupVersion argoproj.io v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:53.123541       1 handler.go:309] Adding GroupVersion argoproj.io v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:53.575324       1 handler.go:309] Adding GroupVersion postgresql.cnpg.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:53.619912       1 handler.go:309] Adding GroupVersion postgresql.cnpg.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:53.878459       1 handler.go:309] Adding GroupVersion postgresql.cnpg.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:54.040479       1 alloc.go:329] "allocated clusterIPs" service="cert-manager/cert-manager-cainjector" clusterIPs={"IPv4":"10.96.89.86"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:54.050489       1 handler.go:309] Adding GroupVersion postgresql.cnpg.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:03:54.364588       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:54.443418       1 handler.go:309] Adding GroupVersion postgresql.cnpg.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:54.458104       1 alloc.go:329] "allocated clusterIPs" service="cert-manager/cert-manager" clusterIPs={"IPv4":"10.96.154.26"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:54.550395       1 alloc.go:329] "allocated clusterIPs" service="cert-manager/cert-manager-webhook" clusterIPs={"IPv4":"10.96.181.33"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:54.579187       1 handler.go:309] Adding GroupVersion postgresql.cnpg.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:55.200568       1 handler.go:309] Adding GroupVersion postgresql.cnpg.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:55.581148       1 handler.go:309] Adding GroupVersion postgresql.cnpg.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:56.116911       1 handler.go:309] Adding GroupVersion postgresql.cnpg.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:56.467840       1 handler.go:309] Adding GroupVersion postgresql.cnpg.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:56.598422       1 alloc.go:329] "allocated clusterIPs" service="database-operator/cnpg-webhook-service" clusterIPs={"IPv4":"10.96.79.42"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:03:57.021439       1 handler.go:309] Adding GroupVersion postgresql.cnpg.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:03:57.698763       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:03:59.902393       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:01.542428       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:01.780325       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:02.073894       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:02.616751       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:03.065918       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:03.407169       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:03.913252       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:04.492150       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:04.895128       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:06.094372       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:07.063002       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:08.865757       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:08.909756       1 dispatcher.go:210] Failed calling webhook, failing open topology.webhook.gateway.envoyproxy.io: failed calling webhook "topology.webhook.gateway.envoyproxy.io": failed to call webhook: Post "https://envoy-gateway.gateway.svc:9443/inject-pod-topology?timeout=10s": service "envoy-gateway" not found
+[pod/kube-apiserver-live-control-plane/kube-apiserver] E1229 12:04:08.909791       1 dispatcher.go:214] "Unhandled Error" err="failed calling webhook \"topology.webhook.gateway.envoyproxy.io\": failed to call webhook: Post \"https://envoy-gateway.gateway.svc:9443/inject-pod-topology?timeout=10s\": service \"envoy-gateway\" not found" logger="UnhandledError"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:09.874789       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:10.340455       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:10.843349       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:11.225197       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:11.784614       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:12.228502       1 handler_proxy.go:100] no RequestInfo found in the context
+[pod/kube-apiserver-live-control-plane/kube-apiserver] E1229 12:04:12.228586       1 controller.go:157] "Unhandled Error" err=<
+[pod/kube-apiserver-live-control-plane/kube-apiserver] 	Error updating APIService "v1beta1.metrics.k8s.io" with err: failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] 	, Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver]  > logger="UnhandledError"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] E1229 12:04:12.246976       1 remote_available_controller.go:471] "Unhandled Error" err="v1beta1.metrics.k8s.io failed with: failing or missing response from https://10.96.80.40:443/apis/metrics.k8s.io/v1beta1: Get \"https://10.96.80.40:443/apis/metrics.k8s.io/v1beta1\": dial tcp 10.96.80.40:443: connect: connection refused" logger="UnhandledError"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:12.299756       1 handler.go:309] Adding GroupVersion metrics.k8s.io v1beta1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:12.370084       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:12.601782       1 aggregator.go:166] failed to download v1beta1.metrics.k8s.io: failed to retrieve openAPI spec, http error: ResponseCode: 503, Body: service unavailable
+[pod/kube-apiserver-live-control-plane/kube-apiserver] , Header: map[Content-Type:[text/plain; charset=utf-8] X-Content-Type-Options:[nosniff]]
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:32.607553       1 handler.go:309] Adding GroupVersion monitoring.coreos.com v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:32.954524       1 handler.go:309] Adding GroupVersion monitoring.coreos.com v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:33.063311       1 handler.go:309] Adding GroupVersion monitoring.coreos.com v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:33.673291       1 handler.go:309] Adding GroupVersion monitoring.coreos.com v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:34.591585       1 handler.go:309] Adding GroupVersion monitoring.coreos.com v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:34.802662       1 handler.go:309] Adding GroupVersion monitoring.coreos.com v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:35.823157       1 handler.go:309] Adding GroupVersion monitoring.coreos.com v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:36.317502       1 handler.go:309] Adding GroupVersion monitoring.coreos.com v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:36.459710       1 handler.go:309] Adding GroupVersion monitoring.coreos.com v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:36.579367       1 alloc.go:329] "allocated clusterIPs" service="monitoring/monitoring-alertmanager" clusterIPs={"IPv4":"10.96.68.7"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:36.615062       1 alloc.go:329] "allocated clusterIPs" service="monitoring/monitoring-prometheus" clusterIPs={"IPv4":"10.96.38.35"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:36.638794       1 alloc.go:329] "allocated clusterIPs" service="monitoring/monitoring-kube-state-metrics" clusterIPs={"IPv4":"10.96.135.82"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:36.681398       1 alloc.go:329] "allocated clusterIPs" service="monitoring/phone" clusterIPs={"IPv4":"10.96.210.36"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:36.702203       1 alloc.go:329] "allocated clusterIPs" service="monitoring/monitoring-prometheus-node-exporter" clusterIPs={"IPv4":"10.96.21.10"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:36.726239       1 alloc.go:329] "allocated clusterIPs" service="monitoring/monitoring-operator" clusterIPs={"IPv4":"10.96.11.47"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:36.855968       1 handler.go:309] Adding GroupVersion monitoring.coreos.com v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:37.751648       1 controller.go:667] quota admission added evaluator for: prometheusrules.monitoring.coreos.com
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:37.865866       1 controller.go:667] quota admission added evaluator for: servicemonitors.monitoring.coreos.com
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:37.991910       1 controller.go:667] quota admission added evaluator for: alertmanagers.monitoring.coreos.com
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:38.148505       1 controller.go:667] quota admission added evaluator for: prometheuses.monitoring.coreos.com
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:38.259565       1 controller.go:667] quota admission added evaluator for: podmonitors.monitoring.coreos.com
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:42.729337       1 dispatcher.go:210] Failed calling webhook, failing open prometheusrulemutate.monitoring.coreos.com: failed calling webhook "prometheusrulemutate.monitoring.coreos.com": failed to call webhook: Post "https://monitoring-operator.monitoring.svc:443/admission-prometheusrules/mutate?timeout=10s": dial tcp 10.96.11.47:443: connect: connection refused
+[pod/kube-apiserver-live-control-plane/kube-apiserver] E1229 12:04:42.729369       1 dispatcher.go:214] "Unhandled Error" err="failed calling webhook \"prometheusrulemutate.monitoring.coreos.com\": failed to call webhook: Post \"https://monitoring-operator.monitoring.svc:443/admission-prometheusrules/mutate?timeout=10s\": dial tcp 10.96.11.47:443: connect: connection refused" logger="UnhandledError"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:42.733573       1 dispatcher.go:205] Failed calling webhook, failing open prometheusrulevalidate.monitoring.coreos.com: failed calling webhook "prometheusrulevalidate.monitoring.coreos.com": failed to call webhook: Post "https://monitoring-operator.monitoring.svc:443/admission-prometheusrules/validate?timeout=10s": dial tcp 10.96.11.47:443: connect: connection refused
+[pod/kube-apiserver-live-control-plane/kube-apiserver] E1229 12:04:42.733608       1 dispatcher.go:213] "Unhandled Error" err="failed calling webhook \"prometheusrulevalidate.monitoring.coreos.com\": failed to call webhook: Post \"https://monitoring-operator.monitoring.svc:443/admission-prometheusrules/validate?timeout=10s\": dial tcp 10.96.11.47:443: connect: connection refused" logger="UnhandledError"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:42.881664       1 dispatcher.go:210] Failed calling webhook, failing open prometheusrulemutate.monitoring.coreos.com: failed calling webhook "prometheusrulemutate.monitoring.coreos.com": failed to call webhook: Post "https://monitoring-operator.monitoring.svc:443/admission-prometheusrules/mutate?timeout=10s": dial tcp 10.96.11.47:443: connect: connection refused
+[pod/kube-apiserver-live-control-plane/kube-apiserver] E1229 12:04:42.881693       1 dispatcher.go:214] "Unhandled Error" err="failed calling webhook \"prometheusrulemutate.monitoring.coreos.com\": failed to call webhook: Post \"https://monitoring-operator.monitoring.svc:443/admission-prometheusrules/mutate?timeout=10s\": dial tcp 10.96.11.47:443: connect: connection refused" logger="UnhandledError"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:42.885620       1 dispatcher.go:205] Failed calling webhook, failing open prometheusrulevalidate.monitoring.coreos.com: failed calling webhook "prometheusrulevalidate.monitoring.coreos.com": failed to call webhook: Post "https://monitoring-operator.monitoring.svc:443/admission-prometheusrules/validate?timeout=10s": dial tcp 10.96.11.47:443: connect: connection refused
+[pod/kube-apiserver-live-control-plane/kube-apiserver] E1229 12:04:42.885645       1 dispatcher.go:213] "Unhandled Error" err="failed calling webhook \"prometheusrulevalidate.monitoring.coreos.com\": failed to call webhook: Post \"https://monitoring-operator.monitoring.svc:443/admission-prometheusrules/validate?timeout=10s\": dial tcp 10.96.11.47:443: connect: connection refused" logger="UnhandledError"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:45.312894       1 handler.go:309] Adding GroupVersion gateway.networking.x-k8s.io v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:45.966878       1 handler.go:309] Adding GroupVersion gateway.envoyproxy.io v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:46.235546       1 handler.go:309] Adding GroupVersion gateway.networking.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:46.235627       1 handler.go:309] Adding GroupVersion gateway.networking.k8s.io v1beta1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:46.422574       1 handler.go:309] Adding GroupVersion gateway.envoyproxy.io v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:46.555313       1 dispatcher.go:210] Failed calling webhook, failing open prometheusrulemutate.monitoring.coreos.com: failed calling webhook "prometheusrulemutate.monitoring.coreos.com": failed to call webhook: Post "https://monitoring-operator.monitoring.svc:443/admission-prometheusrules/mutate?timeout=10s": tls: failed to verify certificate: x509: certificate signed by unknown authority
+[pod/kube-apiserver-live-control-plane/kube-apiserver] E1229 12:04:46.558048       1 dispatcher.go:214] "Unhandled Error" err="failed calling webhook \"prometheusrulemutate.monitoring.coreos.com\": failed to call webhook: Post \"https://monitoring-operator.monitoring.svc:443/admission-prometheusrules/mutate?timeout=10s\": tls: failed to verify certificate: x509: certificate signed by unknown authority" logger="UnhandledError"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:46.602503       1 dispatcher.go:205] Failed calling webhook, failing open prometheusrulevalidate.monitoring.coreos.com: failed calling webhook "prometheusrulevalidate.monitoring.coreos.com": failed to call webhook: Post "https://monitoring-operator.monitoring.svc:443/admission-prometheusrules/validate?timeout=10s": tls: failed to verify certificate: x509: certificate signed by unknown authority
+[pod/kube-apiserver-live-control-plane/kube-apiserver] E1229 12:04:46.602760       1 dispatcher.go:213] "Unhandled Error" err="failed calling webhook \"prometheusrulevalidate.monitoring.coreos.com\": failed to call webhook: Post \"https://monitoring-operator.monitoring.svc:443/admission-prometheusrules/validate?timeout=10s\": tls: failed to verify certificate: x509: certificate signed by unknown authority" logger="UnhandledError"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:46.603538       1 handler.go:309] Adding GroupVersion gateway.envoyproxy.io v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:46.826491       1 handler.go:309] Adding GroupVersion gateway.networking.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:46.866642       1 handler.go:309] Adding GroupVersion gateway.networking.k8s.io v1alpha3 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:46.989117       1 handler.go:309] Adding GroupVersion gateway.networking.x-k8s.io v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:47.132526       1 dispatcher.go:210] Failed calling webhook, failing open prometheusrulemutate.monitoring.coreos.com: failed calling webhook "prometheusrulemutate.monitoring.coreos.com": failed to call webhook: Post "https://monitoring-operator.monitoring.svc:443/admission-prometheusrules/mutate?timeout=10s": tls: failed to verify certificate: x509: certificate signed by unknown authority
+[pod/kube-apiserver-live-control-plane/kube-apiserver] E1229 12:04:47.132558       1 dispatcher.go:214] "Unhandled Error" err="failed calling webhook \"prometheusrulemutate.monitoring.coreos.com\": failed to call webhook: Post \"https://monitoring-operator.monitoring.svc:443/admission-prometheusrules/mutate?timeout=10s\": tls: failed to verify certificate: x509: certificate signed by unknown authority" logger="UnhandledError"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:47.136931       1 handler.go:309] Adding GroupVersion gateway.networking.x-k8s.io v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:47.152647       1 dispatcher.go:205] Failed calling webhook, failing open prometheusrulevalidate.monitoring.coreos.com: failed calling webhook "prometheusrulevalidate.monitoring.coreos.com": failed to call webhook: Post "https://monitoring-operator.monitoring.svc:443/admission-prometheusrules/validate?timeout=10s": tls: failed to verify certificate: x509: certificate signed by unknown authority
+[pod/kube-apiserver-live-control-plane/kube-apiserver] E1229 12:04:47.152684       1 dispatcher.go:213] "Unhandled Error" err="failed calling webhook \"prometheusrulevalidate.monitoring.coreos.com\": failed to call webhook: Post \"https://monitoring-operator.monitoring.svc:443/admission-prometheusrules/validate?timeout=10s\": tls: failed to verify certificate: x509: certificate signed by unknown authority" logger="UnhandledError"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:47.250240       1 handler.go:309] Adding GroupVersion gateway.networking.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:47.250279       1 handler.go:309] Adding GroupVersion gateway.networking.k8s.io v1alpha2 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:47.250299       1 handler.go:309] Adding GroupVersion gateway.networking.k8s.io v1alpha3 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:47.345735       1 handler.go:309] Adding GroupVersion gateway.networking.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:47.345774       1 handler.go:309] Adding GroupVersion gateway.networking.k8s.io v1beta1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:47.481708       1 handler.go:309] Adding GroupVersion gateway.networking.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:47.481924       1 handler.go:309] Adding GroupVersion gateway.networking.k8s.io v1alpha2 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:47.545331       1 handler.go:309] Adding GroupVersion gateway.networking.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:47.808499       1 handler.go:309] Adding GroupVersion gateway.envoyproxy.io v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:48.083068       1 handler.go:309] Adding GroupVersion gateway.networking.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:48.083109       1 handler.go:309] Adding GroupVersion gateway.networking.k8s.io v1alpha2 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:48.428638       1 handler.go:309] Adding GroupVersion gateway.networking.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:48.428681       1 handler.go:309] Adding GroupVersion gateway.networking.k8s.io v1beta1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:48.682074       1 handler.go:309] Adding GroupVersion gateway.networking.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:49.172044       1 handler.go:309] Adding GroupVersion gateway.envoyproxy.io v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:49.541470       1 handler.go:309] Adding GroupVersion gateway.envoyproxy.io v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:49.888272       1 handler.go:309] Adding GroupVersion gateway.networking.k8s.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:49.888382       1 handler.go:309] Adding GroupVersion gateway.networking.k8s.io v1beta1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:49.990059       1 handler.go:309] Adding GroupVersion gateway.envoyproxy.io v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:50.022288       1 alloc.go:329] "allocated clusterIPs" service="gateway/envoy-gateway" clusterIPs={"IPv4":"10.96.174.201"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:50.182785       1 dispatcher.go:210] Failed calling webhook, failing open topology.webhook.gateway.envoyproxy.io: failed calling webhook "topology.webhook.gateway.envoyproxy.io": failed to call webhook: Post "https://envoy-gateway.gateway.svc:9443/inject-pod-topology?timeout=10s": dial tcp 10.96.174.201:9443: connect: connection refused
+[pod/kube-apiserver-live-control-plane/kube-apiserver] E1229 12:04:50.185344       1 dispatcher.go:214] "Unhandled Error" err="failed calling webhook \"topology.webhook.gateway.envoyproxy.io\": failed to call webhook: Post \"https://envoy-gateway.gateway.svc:9443/inject-pod-topology?timeout=10s\": dial tcp 10.96.174.201:9443: connect: connection refused" logger="UnhandledError"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:04:50.206759       1 dispatcher.go:210] Failed calling webhook, failing open topology.webhook.gateway.envoyproxy.io: failed calling webhook "topology.webhook.gateway.envoyproxy.io": failed to call webhook: Post "https://envoy-gateway.gateway.svc:9443/inject-pod-topology?timeout=10s": dial tcp 10.96.174.201:9443: connect: connection refused
+[pod/kube-apiserver-live-control-plane/kube-apiserver] E1229 12:04:50.206792       1 dispatcher.go:214] "Unhandled Error" err="failed calling webhook \"topology.webhook.gateway.envoyproxy.io\": failed to call webhook: Post \"https://envoy-gateway.gateway.svc:9443/inject-pod-topology?timeout=10s\": dial tcp 10.96.174.201:9443: connect: connection refused" logger="UnhandledError"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:50.630331       1 handler.go:309] Adding GroupVersion gateway.envoyproxy.io v1alpha1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:50.741121       1 policy_source.go:253] refreshing policies
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:04:59.762124       1 policy_source.go:253] refreshing policies
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:05:56.164355       1 dispatcher.go:210] Failed calling webhook, failing open prometheusrulemutate.monitoring.coreos.com: failed calling webhook "prometheusrulemutate.monitoring.coreos.com": failed to call webhook: Post "https://monitoring-operator.monitoring.svc:443/admission-prometheusrules/mutate?timeout=10s": tls: failed to verify certificate: x509: certificate signed by unknown authority
+[pod/kube-apiserver-live-control-plane/kube-apiserver] E1229 12:05:56.164388       1 dispatcher.go:214] "Unhandled Error" err="failed calling webhook \"prometheusrulemutate.monitoring.coreos.com\": failed to call webhook: Post \"https://monitoring-operator.monitoring.svc:443/admission-prometheusrules/mutate?timeout=10s\": tls: failed to verify certificate: x509: certificate signed by unknown authority" logger="UnhandledError"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] W1229 12:05:56.167662       1 dispatcher.go:205] Failed calling webhook, failing open prometheusrulevalidate.monitoring.coreos.com: failed calling webhook "prometheusrulevalidate.monitoring.coreos.com": failed to call webhook: Post "https://monitoring-operator.monitoring.svc:443/admission-prometheusrules/validate?timeout=10s": tls: failed to verify certificate: x509: certificate signed by unknown authority
+[pod/kube-apiserver-live-control-plane/kube-apiserver] E1229 12:05:56.167687       1 dispatcher.go:213] "Unhandled Error" err="failed calling webhook \"prometheusrulevalidate.monitoring.coreos.com\": failed to call webhook: Post \"https://monitoring-operator.monitoring.svc:443/admission-prometheusrules/validate?timeout=10s\": tls: failed to verify certificate: x509: certificate signed by unknown authority" logger="UnhandledError"
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:06:09.757110       1 handler.go:309] Adding GroupVersion barmancloud.cnpg.io v1 to ResourceManager
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:06:09.956899       1 alloc.go:329] "allocated clusterIPs" service="database-operator/barman-cloud" clusterIPs={"IPv4":"10.96.20.107"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:06:10.061643       1 controller.go:667] quota admission added evaluator for: certificates.cert-manager.io
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:06:10.109403       1 controller.go:667] quota admission added evaluator for: issuers.cert-manager.io
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:06:10.192630       1 controller.go:667] quota admission added evaluator for: certificaterequests.cert-manager.io
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:06:25.906078       1 alloc.go:329] "allocated clusterIPs" service="backup-store/store" clusterIPs={"IPv4":"10.96.223.229"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:06:44.661737       1 controller.go:667] quota admission added evaluator for: poddisruptionbudgets.policy
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:06:45.091762       1 controller.go:667] quota admission added evaluator for: objectstores.barmancloud.cnpg.io
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:06:45.485798       1 controller.go:667] quota admission added evaluator for: envoyproxies.gateway.envoyproxy.io
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:06:45.668156       1 controller.go:667] quota admission added evaluator for: analysistemplates.argoproj.io
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:07:01.480278       1 alloc.go:329] "allocated clusterIPs" service="website/database" clusterIPs={"IPv4":"10.96.211.104"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:07:01.580555       1 controller.go:667] quota admission added evaluator for: clusters.postgresql.cnpg.io
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:07:01.721856       1 alloc.go:329] "allocated clusterIPs" service="website/database-a-r" clusterIPs={"IPv4":"10.96.238.59"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:07:01.731332       1 alloc.go:329] "allocated clusterIPs" service="website/database-a-ro" clusterIPs={"IPv4":"10.96.112.126"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:07:01.745516       1 alloc.go:329] "allocated clusterIPs" service="website/database-a-rw" clusterIPs={"IPv4":"10.96.149.200"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:08:07.118852       1 alloc.go:329] "allocated clusterIPs" service="website/website-5e45645" clusterIPs={"IPv4":"10.96.195.134"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:08:07.143349       1 alloc.go:329] "allocated clusterIPs" service="website/website" clusterIPs={"IPv4":"10.96.18.66"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:08:07.154663       1 alloc.go:329] "allocated clusterIPs" service="website/website-a3fa0ff" clusterIPs={"IPv4":"10.96.117.92"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:08:07.163287       1 alloc.go:329] "allocated clusterIPs" service="website/website-new" clusterIPs={"IPv4":"10.96.138.15"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:08:07.201937       1 controller.go:667] quota admission added evaluator for: httproutes.gateway.networking.k8s.io
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:08:07.242703       1 controller.go:667] quota admission added evaluator for: gateways.gateway.networking.k8s.io
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:08:07.384846       1 controller.go:667] quota admission added evaluator for: backendtrafficpolicies.gateway.envoyproxy.io
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:08:07.488978       1 alloc.go:329] "allocated clusterIPs" service="gateway/envoy-website-gateway-6d460f88" clusterIPs={"IPv4":"10.96.11.250"}
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:08:07.688391       1 controller.go:667] quota admission added evaluator for: rollouts.argoproj.io
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:08:19.536025       1 controller.go:667] quota admission added evaluator for: horizontalpodautoscalers.autoscaling
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:08:19.550871       1 controller.go:667] quota admission added evaluator for: cronjobs.batch
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:08:19.664200       1 controller.go:667] quota admission added evaluator for: scheduledbackups.postgresql.cnpg.io
+[pod/kube-apiserver-live-control-plane/kube-apiserver] I1229 12:08:19.711333       1 controller.go:667] quota admission added evaluator for: backups.postgresql.cnpg.io
