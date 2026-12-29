@@ -1,0 +1,808 @@
+NAMESPACE            LAST SEEN   TYPE      REASON                        OBJECT                                                           MESSAGE
+default              20m         Normal    Starting                      node/live-control-plane                                          
+default              20m         Normal    Starting                      node/live-worker3                                                
+default              20m         Normal    Starting                      node/live-worker                                                 
+default              20m         Normal    Starting                      node/live-worker2                                                
+default              21m         Normal    Starting                      node/live-control-plane                                          Starting kubelet.
+default              21m         Normal    NodeHasSufficientMemory       node/live-control-plane                                          Node live-control-plane status is now: NodeHasSufficientMemory
+default              21m         Normal    NodeHasNoDiskPressure         node/live-control-plane                                          Node live-control-plane status is now: NodeHasNoDiskPressure
+default              21m         Normal    NodeHasSufficientPID          node/live-control-plane                                          Node live-control-plane status is now: NodeHasSufficientPID
+default              21m         Normal    NodeAllocatableEnforced       node/live-control-plane                                          Updated Node Allocatable limit across pods
+kube-system          21m         Normal    LeaderElection                lease/kube-controller-manager                                    live-control-plane_a47e5b2b-d2dc-4021-9afb-8fdecb674449 became leader
+kube-system          21m         Warning   Unhealthy                     pod/kube-scheduler-live-control-plane                            Readiness probe failed: HTTP probe failed with statuscode: 500
+kube-system          21m         Normal    LeaderElection                lease/kube-scheduler                                             live-control-plane_ed2ad54d-0485-497e-a74e-203a4c1c3113 became leader
+default              21m         Normal    RegisteredNode                node/live-control-plane                                          Node live-control-plane event: Registered Node live-control-plane in Controller
+kube-system          21m         Warning   NodeNotReady                  pod/etcd-live-control-plane                                      Node is not ready
+kube-system          21m         Normal    SuccessfulCreate              daemonset/kube-proxy                                             Created pod: kube-proxy-fjhtt
+kube-system          21m         Normal    ScalingReplicaSet             deployment/coredns                                               Scaled up replica set coredns-559f6c778d from 0 to 2
+local-path-storage   21m         Warning   FailedScheduling              pod/local-path-provisioner-75f7fc7dc5-z9p5j                      0/1 nodes are available: 1 node(s) had untolerated taint(s). preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+kube-system          21m         Normal    Scheduled                     pod/kube-proxy-fjhtt                                             Successfully assigned kube-system/kube-proxy-fjhtt to live-control-plane
+kube-system          21m         Normal    SuccessfulCreate              daemonset/kindnet                                                Created pod: kindnet-gtsxt
+kube-system          21m         Normal    Pulled                        pod/kindnet-gtsxt                                                Container image "docker.io/kindest/kindnetd:v20260820-69b56db7" already present on machine and can be accessed by the pod
+kube-system          21m         Normal    Scheduled                     pod/kindnet-gtsxt                                                Successfully assigned kube-system/kindnet-gtsxt to live-control-plane
+local-path-storage   21m         Normal    SuccessfulCreate              replicaset/local-path-provisioner-75f7fc7dc5                     Created pod: local-path-provisioner-75f7fc7dc5-z9p5j
+local-path-storage   21m         Normal    ScalingReplicaSet             deployment/local-path-provisioner                                Scaled up replica set local-path-provisioner-75f7fc7dc5 from 0 to 1
+kube-system          21m         Warning   FailedScheduling              pod/coredns-559f6c778d-txlh2                                     0/1 nodes are available: 1 node(s) had untolerated taint(s). preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+kube-system          21m         Warning   FailedScheduling              pod/coredns-559f6c778d-wdq4c                                     0/1 nodes are available: 1 node(s) had untolerated taint(s). preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+kube-system          21m         Normal    SuccessfulCreate              replicaset/coredns-559f6c778d                                    Created pod: coredns-559f6c778d-wdq4c
+kube-system          21m         Normal    SuccessfulCreate              replicaset/coredns-559f6c778d                                    Created pod: coredns-559f6c778d-txlh2
+default              20m         Normal    NodeHasNoDiskPressure         node/live-worker2                                                Node live-worker2 status is now: NodeHasNoDiskPressure
+kube-system          20m         Normal    Created                       pod/kube-proxy-fjhtt                                             Container created
+default              20m         Normal    NodeHasSufficientPID          node/live-worker3                                                Node live-worker3 status is now: NodeHasSufficientPID
+default              20m         Normal    NodeHasNoDiskPressure         node/live-worker3                                                Node live-worker3 status is now: NodeHasNoDiskPressure
+kube-system          20m         Normal    Created                       pod/kindnet-gtsxt                                                Container created
+kube-system          20m         Normal    Started                       pod/kindnet-gtsxt                                                Container started
+kube-system          20m         Normal    Scheduled                     pod/kindnet-n9vbv                                                Successfully assigned kube-system/kindnet-n9vbv to live-worker3
+kube-system          20m         Normal    Scheduled                     pod/kube-proxy-dkbhp                                             Successfully assigned kube-system/kube-proxy-dkbhp to live-worker3
+kube-system          20m         Normal    Scheduled                     pod/kindnet-rjbdc                                                Successfully assigned kube-system/kindnet-rjbdc to live-worker2
+kube-system          20m         Normal    Scheduled                     pod/kube-proxy-9lzrq                                             Successfully assigned kube-system/kube-proxy-9lzrq to live-worker2
+kube-system          20m         Normal    Scheduled                     pod/kindnet-tws4v                                                Successfully assigned kube-system/kindnet-tws4v to live-worker
+kube-system          20m         Normal    SuccessfulCreate              daemonset/kindnet                                                Created pod: kindnet-rjbdc
+default              20m         Normal    NodeHasSufficientMemory       node/live-worker3                                                Node live-worker3 status is now: NodeHasSufficientMemory
+default              20m         Normal    NodeHasSufficientPID          node/live-worker2                                                Node live-worker2 status is now: NodeHasSufficientPID
+kube-system          20m         Normal    Pulled                        pod/kube-proxy-fjhtt                                             Container image "registry.k8s.io/kube-proxy:v1.37.0" already present on machine and can be accessed by the pod
+default              20m         Normal    NodeHasSufficientMemory       node/live-worker2                                                Node live-worker2 status is now: NodeHasSufficientMemory
+kube-system          20m         Normal    SuccessfulCreate              daemonset/kube-proxy                                             Created pod: kube-proxy-9lzrq
+kube-system          20m         Normal    SuccessfulCreate              daemonset/kube-proxy                                             Created pod: kube-proxy-dkbhp
+kube-system          20m         Normal    SuccessfulCreate              daemonset/kube-proxy                                             Created pod: kube-proxy-jnsvj
+default              20m         Normal    NodeAllocatableEnforced       node/live-worker3                                                Updated Node Allocatable limit across pods
+kube-system          20m         Normal    SuccessfulCreate              daemonset/kindnet                                                Created pod: kindnet-tws4v
+kube-system          20m         Normal    SuccessfulCreate              daemonset/kindnet                                                Created pod: kindnet-n9vbv
+kube-system          20m         Normal    Started                       pod/kube-proxy-fjhtt                                             Container started
+kube-system          20m         Normal    Scheduled                     pod/kube-proxy-jnsvj                                             Successfully assigned kube-system/kube-proxy-jnsvj to live-worker
+default              20m         Normal    NodeHasSufficientPID          node/live-worker                                                 Node live-worker status is now: NodeHasSufficientPID
+default              20m         Normal    NodeHasNoDiskPressure         node/live-worker                                                 Node live-worker status is now: NodeHasNoDiskPressure
+default              20m         Normal    NodeHasSufficientMemory       node/live-worker                                                 Node live-worker status is now: NodeHasSufficientMemory
+kube-system          20m         Normal    Pulled                        pod/kube-proxy-jnsvj                                             Container image "registry.k8s.io/kube-proxy:v1.37.0" already present on machine and can be accessed by the pod
+kube-system          20m         Normal    Pulled                        pod/kube-proxy-dkbhp                                             Container image "registry.k8s.io/kube-proxy:v1.37.0" already present on machine and can be accessed by the pod
+kube-system          20m         Normal    Pulled                        pod/kindnet-tws4v                                                Container image "docker.io/kindest/kindnetd:v20260820-69b56db7" already present on machine and can be accessed by the pod
+kube-system          20m         Normal    Pulled                        pod/kindnet-rjbdc                                                Container image "docker.io/kindest/kindnetd:v20260820-69b56db7" already present on machine and can be accessed by the pod
+kube-system          20m         Normal    Pulled                        pod/kube-proxy-9lzrq                                             Container image "registry.k8s.io/kube-proxy:v1.37.0" already present on machine and can be accessed by the pod
+kube-system          20m         Normal    Pulled                        pod/kindnet-n9vbv                                                Container image "docker.io/kindest/kindnetd:v20260820-69b56db7" already present on machine and can be accessed by the pod
+default              20m         Normal    RegisteredNode                node/live-worker3                                                Node live-worker3 event: Registered Node live-worker3 in Controller
+default              20m         Normal    RegisteredNode                node/live-worker                                                 Node live-worker event: Registered Node live-worker in Controller
+kube-system          20m         Normal    Started                       pod/kube-proxy-9lzrq                                             Container started
+kube-system          20m         Normal    Created                       pod/kube-proxy-9lzrq                                             Container created
+kube-system          20m         Normal    Started                       pod/kube-proxy-dkbhp                                             Container started
+default              20m         Normal    RegisteredNode                node/live-worker2                                                Node live-worker2 event: Registered Node live-worker2 in Controller
+kube-system          20m         Normal    Created                       pod/kube-proxy-dkbhp                                             Container created
+kube-system          20m         Normal    Started                       pod/kube-proxy-jnsvj                                             Container started
+kube-system          20m         Normal    Created                       pod/kube-proxy-jnsvj                                             Container created
+kube-system          20m         Normal    Started                       pod/kindnet-rjbdc                                                Container started
+kube-system          20m         Normal    Created                       pod/kindnet-n9vbv                                                Container created
+kube-system          20m         Normal    Started                       pod/kindnet-n9vbv                                                Container started
+kube-system          20m         Normal    Started                       pod/kindnet-tws4v                                                Container started
+kube-system          20m         Normal    Created                       pod/kindnet-tws4v                                                Container created
+kube-system          20m         Normal    Created                       pod/kindnet-rjbdc                                                Container created
+kube-system          20m         Normal    Scheduled                     pod/coredns-559f6c778d-txlh2                                     Successfully assigned kube-system/coredns-559f6c778d-txlh2 to live-control-plane
+kube-system          20m         Normal    Scheduled                     pod/coredns-559f6c778d-wdq4c                                     Successfully assigned kube-system/coredns-559f6c778d-wdq4c to live-control-plane
+local-path-storage   20m         Normal    Scheduled                     pod/local-path-provisioner-75f7fc7dc5-z9p5j                      Successfully assigned local-path-storage/local-path-provisioner-75f7fc7dc5-z9p5j to live-control-plane
+default              20m         Normal    NodeReady                     node/live-control-plane                                          Node live-control-plane status is now: NodeReady
+kube-system          20m         Normal    Pulled                        pod/coredns-559f6c778d-wdq4c                                     Container image "registry.k8s.io/coredns/coredns:v1.14.6" already present on machine and can be accessed by the pod
+local-path-storage   20m         Normal    Pulled                        pod/local-path-provisioner-75f7fc7dc5-z9p5j                      Container image "docker.io/kindest/local-path-provisioner:v20260820-69b56db7" already present on machine and can be accessed by the pod
+kube-system          20m         Normal    Pulled                        pod/coredns-559f6c778d-txlh2                                     Container image "registry.k8s.io/coredns/coredns:v1.14.6" already present on machine and can be accessed by the pod
+local-path-storage   20m         Normal    Created                       pod/local-path-provisioner-75f7fc7dc5-z9p5j                      Container created
+kube-system          20m         Warning   Unhealthy                     pod/coredns-559f6c778d-wdq4c                                     Readiness probe failed: Get "http://10.244.0.2:8181/ready": dial tcp 10.244.0.2:8181: connect: connection refused
+kube-system          20m         Normal    Started                       pod/coredns-559f6c778d-wdq4c                                     Container started
+kube-system          20m         Normal    Created                       pod/coredns-559f6c778d-wdq4c                                     Container created
+kube-system          20m         Normal    Started                       pod/coredns-559f6c778d-txlh2                                     Container started
+kube-system          20m         Normal    Created                       pod/coredns-559f6c778d-txlh2                                     Container created
+local-path-storage   20m         Normal    Started                       pod/local-path-provisioner-75f7fc7dc5-z9p5j                      Container started
+kube-system          20m         Warning   Unhealthy                     pod/coredns-559f6c778d-txlh2                                     Readiness probe failed: Get "http://10.244.0.4:8181/ready": dial tcp 10.244.0.4:8181: connect: connection refused
+argocd               20m         Normal    SuccessfulCreate              job/argocd-redis-secret-init                                     Created pod: argocd-redis-secret-init-ss2jf
+default              20m         Normal    NodeReady                     node/live-worker3                                                Node live-worker3 status is now: NodeReady
+default              20m         Normal    NodeReady                     node/live-worker2                                                Node live-worker2 status is now: NodeReady
+default              20m         Normal    NodeReady                     node/live-worker                                                 Node live-worker status is now: NodeReady
+argocd               20m         Normal    Scheduled                     pod/argocd-redis-secret-init-ss2jf                               Successfully assigned argocd/argocd-redis-secret-init-ss2jf to live-worker3
+argocd               20m         Warning   FailedScheduling              pod/argocd-redis-secret-init-ss2jf                               0/4 nodes are available: 4 node(s) had untolerated taint(s). preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+argocd               20m         Normal    Pulling                       pod/argocd-redis-secret-init-ss2jf                               Pulling image "quay.io/argoproj/argocd:v3.6.7"
+argocd               20m         Normal    Started                       pod/argocd-redis-secret-init-ss2jf                               Container started
+argocd               20m         Normal    Created                       pod/argocd-redis-secret-init-ss2jf                               Container created
+argocd               20m         Normal    Pulled                        pod/argocd-redis-secret-init-ss2jf                               Successfully pulled image "quay.io/argoproj/argocd:v3.6.7" in 5.195s (5.195s including waiting). Image size: 228485462 bytes.
+argocd               20m         Normal    ScalingReplicaSet             deployment/argocd-server                                         Scaled up replica set argocd-server-757cb6684d from 0 to 1
+argocd               20m         Normal    Completed                     job/argocd-redis-secret-init                                     Job completed
+argocd               20m         Normal    SuccessfulCreate              replicaset/argocd-redis-54b875b68                                Created pod: argocd-redis-54b875b68-4j975
+argocd               20m         Normal    ScalingReplicaSet             deployment/argocd-redis                                          Scaled up replica set argocd-redis-54b875b68 from 0 to 1
+argocd               20m         Normal    Scheduled                     pod/argocd-repo-server-857d6f94fd-qx6nd                          Successfully assigned argocd/argocd-repo-server-857d6f94fd-qx6nd to live-worker2
+argocd               20m         Normal    ScalingReplicaSet             deployment/argocd-repo-server                                    Scaled up replica set argocd-repo-server-857d6f94fd from 0 to 1
+argocd               20m         Normal    SuccessfulCreate              replicaset/argocd-server-757cb6684d                              Created pod: argocd-server-757cb6684d-fwzpj
+argocd               20m         Normal    SuccessfulCreate              replicaset/argocd-repo-server-857d6f94fd                         Created pod: argocd-repo-server-857d6f94fd-qx6nd
+argocd               20m         Normal    Pulling                       pod/argocd-server-757cb6684d-fwzpj                               Pulling image "quay.io/argoproj/argocd:v3.6.7"
+argocd               20m         Normal    Scheduled                     pod/argocd-redis-54b875b68-4j975                                 Successfully assigned argocd/argocd-redis-54b875b68-4j975 to live-worker3
+argocd               20m         Normal    Pulling                       pod/argocd-repo-server-857d6f94fd-qx6nd                          Pulling image "quay.io/argoproj/argocd:v3.6.7"
+argocd               20m         Normal    Scheduled                     pod/argocd-application-controller-0                              Successfully assigned argocd/argocd-application-controller-0 to live-worker3
+argocd               20m         Normal    SuccessfulCreate              statefulset/argocd-application-controller                        Create Pod argocd-application-controller-0 in StatefulSet argocd-application-controller successful
+argocd               20m         Normal    Pulling                       pod/argocd-redis-54b875b68-4j975                                 Pulling image "docker.io/library/redis:8.6.4-alpine"
+argocd               20m         Normal    Scheduled                     pod/argocd-server-757cb6684d-fwzpj                               Successfully assigned argocd/argocd-server-757cb6684d-fwzpj to live-worker
+argocd               20m         Normal    Pulled                        pod/argocd-redis-54b875b68-4j975                                 Successfully pulled image "docker.io/library/redis:8.6.4-alpine" in 4.456s (4.456s including waiting). Image size: 34498212 bytes.
+argocd               20m         Normal    Started                       pod/argocd-redis-54b875b68-4j975                                 Container started
+argocd               20m         Normal    Created                       pod/argocd-redis-54b875b68-4j975                                 Container created
+argocd               20m         Normal    Pulled                        pod/argocd-repo-server-857d6f94fd-qx6nd                          Successfully pulled image "quay.io/argoproj/argocd:v3.6.7" in 7.951s (7.951s including waiting). Image size: 228485462 bytes.
+argocd               20m         Normal    Started                       pod/argocd-repo-server-857d6f94fd-qx6nd                          Container started
+argocd               20m         Normal    Created                       pod/argocd-repo-server-857d6f94fd-qx6nd                          Container created
+argocd               20m         Normal    Pulled                        pod/argocd-server-757cb6684d-fwzpj                               Successfully pulled image "quay.io/argoproj/argocd:v3.6.7" in 9.814s (9.814s including waiting). Image size: 228485462 bytes.
+argocd               20m         Normal    Created                       pod/argocd-server-757cb6684d-fwzpj                               Container created
+argocd               20m         Normal    Started                       pod/argocd-server-757cb6684d-fwzpj                               Container started
+argocd               20m         Normal    Started                       pod/argocd-repo-server-857d6f94fd-qx6nd                          Container started
+argocd               20m         Normal    Created                       pod/argocd-repo-server-857d6f94fd-qx6nd                          Container created
+argocd               20m         Normal    Pulled                        pod/argocd-repo-server-857d6f94fd-qx6nd                          Container image "quay.io/argoproj/argocd:v3.6.7" already present on machine and can be accessed by the pod
+argocd               20m         Normal    OperationStarted              application/system                                               Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+argocd               20m         Normal    ResourceUpdated               application/system                                               Updated sync status:  -> OutOfSync
+argocd               20m         Normal    ResourceUpdated               application/system                                               Updated health status:  -> Missing
+argocd               19m         Normal    ResourceUpdated               application/system                                               Updated health status: Missing -> Healthy
+argocd               19m         Normal    ResourceUpdated               application/system                                               Updated health status: Healthy -> Progressing (Caused by argoproj.io/Application:argocd/certificates, argoproj.io/Application:argocd/metrics-server, argoproj.io/Application:argocd/dashboard)
+argocd               19m         Normal    ResourceUpdated               application/logs                                                 Updated health status:  -> Missing
+argocd               19m         Normal    ResourceUpdated               application/certificates                                         Updated health status:  -> Missing
+argocd               19m         Normal    ResourceUpdated               application/metrics-server                                       Updated health status:  -> Missing
+argocd               19m         Normal    ResourceUpdated               application/metrics-server                                       Updated sync status:  -> OutOfSync
+argocd               19m         Normal    OperationStarted              application/metrics-server                                       Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+argocd               19m         Normal    OperationStarted              application/logs                                                 Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+argocd               19m         Normal    ResourceUpdated               application/dashboard                                            Updated health status:  -> Missing
+argocd               19m         Normal    OperationStarted              application/certificates                                         Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+dashboard            19m         Normal    ScalingReplicaSet             deployment/grafana                                               Scaled up replica set grafana-74c67dd8d5 from 0 to 1
+dashboard            19m         Normal    SuccessfulCreate              replicaset/grafana-74c67dd8d5                                    Created pod: grafana-74c67dd8d5-2mzsl
+dashboard            19m         Normal    Scheduled                     pod/grafana-74c67dd8d5-2mzsl                                     Successfully assigned dashboard/grafana-74c67dd8d5-2mzsl to live-worker
+argocd               19m         Normal    ResourceUpdated               application/logs                                                 Updated sync status:  -> OutOfSync
+argocd               19m         Normal    ResourceUpdated               application/certificates                                         Updated sync status:  -> OutOfSync
+argocd               19m         Normal    OperationCompleted            application/dashboard                                            Sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+argocd               19m         Normal    OperationStarted              application/dashboard                                            Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+argocd               19m         Normal    ResourceUpdated               application/dashboard                                            Updated sync status:  -> OutOfSync
+argocd               19m         Normal    OperationCompleted            application/metrics-server                                       Sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+kube-system          19m         Normal    Scheduled                     pod/metrics-server-cdffcff8c-pwkhg                               Successfully assigned kube-system/metrics-server-cdffcff8c-pwkhg to live-worker2
+argocd               19m         Normal    ResourceUpdated               application/dashboard                                            Updated sync status: OutOfSync -> Synced
+argocd               19m         Normal    OperationStarted              application/rollouts                                             Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+argocd               19m         Normal    ResourceUpdated               application/rollouts                                             Updated sync status:  -> OutOfSync
+argocd               19m         Normal    ResourceUpdated               application/metrics-server                                       Updated health status: Missing -> Healthy
+argocd               19m         Normal    ResourceUpdated               application/logs                                                 Updated health status: Missing -> Healthy
+argocd               19m         Normal    ResourceUpdated               application/dashboard                                            Updated health status: Missing -> Healthy
+argocd               19m         Normal    ResourceUpdated               application/dashboard                                            Updated health status: Healthy -> Progressing (Caused by apps/Deployment:dashboard/grafana)
+kube-system          19m         Normal    ScalingReplicaSet             deployment/metrics-server                                        Scaled up replica set metrics-server-cdffcff8c from 0 to 1
+argocd               19m         Normal    OperationStarted              application/database-operator                                    Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+kube-system          19m         Normal    SuccessfulCreate              replicaset/metrics-server-cdffcff8c                              Created pod: metrics-server-cdffcff8c-pwkhg
+argocd               19m         Normal    ResourceUpdated               application/certificates                                         Updated health status: Missing -> Healthy
+argocd               19m         Normal    ResourceUpdated               application/database-operator                                    Updated sync status:  -> OutOfSync
+argocd               19m         Normal    ResourceUpdated               application/database-operator                                    Updated health status:  -> Missing
+dashboard            19m         Normal    Pulling                       pod/grafana-74c67dd8d5-2mzsl                                     Pulling image "docker.io/grafana/grafana:13.4.1"
+argocd               19m         Normal    ResourceUpdated               application/rollouts                                             Updated health status:  -> Missing
+argocd               19m         Normal    ResourceUpdated               application/metrics-server                                       Updated health status: Healthy -> Progressing (Caused by apps/Deployment:kube-system/metrics-server, apiregistration.k8s.io/APIService:v1beta1.metrics.k8s.io)
+logs                 19m         Normal    SuccessfulCreate              replicaset/collect-66c4ff68cb                                    Created pod: collect-66c4ff68cb-b6fd4
+logs                 19m         Normal    ScalingReplicaSet             deployment/collect                                               Scaled up replica set collect-66c4ff68cb from 0 to 1
+kube-system          19m         Normal    Pulling                       pod/metrics-server-cdffcff8c-pwkhg                               Pulling image "registry.k8s.io/metrics-server/metrics-server:v0.9.2"
+argocd               19m         Normal    ResourceUpdated               application/metrics-server                                       Updated sync status: OutOfSync -> Synced
+argocd               19m         Normal    OperationStarted              application/gateway                                              Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+logs                 19m         Normal    Scheduled                     pod/collect-66c4ff68cb-b6fd4                                     Successfully assigned logs/collect-66c4ff68cb-b6fd4 to live-worker2
+argocd               19m         Normal    ResourceUpdated               application/monitoring                                           Updated sync status:  -> OutOfSync
+argocd               19m         Normal    OperationStarted              application/monitoring                                           Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+logs                 19m         Normal    SuccessfulCreate              statefulset/store                                                Create Claim data-store-0 Pod store-0 in StatefulSet store success
+logs                 19m         Normal    SuccessfulCreate              statefulset/store                                                Create Pod store-0 in StatefulSet store successful
+argocd               19m         Normal    ResourceUpdated               application/logs                                                 Updated health status: Healthy -> Progressing (Caused by apps/Deployment:logs/collect)
+argocd               19m         Normal    ResourceUpdated               application/gateway                                              Updated sync status:  -> OutOfSync
+argocd               19m         Normal    ResourceUpdated               application/gateway                                              Updated health status:  -> Missing
+logs                 19m         Normal    WaitForFirstConsumer          persistentvolumeclaim/data-store-0                               waiting for first consumer to be created before binding
+argocd               19m         Normal    OperationCompleted            application/logs                                                 Sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+argocd               19m         Normal    ResourceUpdated               application/monitoring                                           Updated health status:  -> Missing
+logs                 19m         Normal    Pulling                       pod/collect-66c4ff68cb-b6fd4                                     Pulling image "docker.io/grafana/alloy:v1.23.0"
+logs                 19m         Normal    Provisioning                  persistentvolumeclaim/data-store-0                               External provisioner is provisioning volume for claim "logs/data-store-0"
+kube-system          19m         Normal    Pulled                        pod/metrics-server-cdffcff8c-pwkhg                               Successfully pulled image "registry.k8s.io/metrics-server/metrics-server:v0.9.2" in 4.664s (4.665s including waiting). Image size: 24590232 bytes.
+local-path-storage   19m         Normal    Created                       pod/helper-pod-create-pvc-39ba3575-cf3f-4ee1-ab49-74ce77d02a42   Container created
+local-path-storage   19m         Normal    Started                       pod/helper-pod-create-pvc-39ba3575-cf3f-4ee1-ab49-74ce77d02a42   Container started
+kube-system          19m         Normal    Created                       pod/metrics-server-cdffcff8c-pwkhg                               Container created
+kube-system          19m         Normal    Started                       pod/metrics-server-cdffcff8c-pwkhg                               Container started
+local-path-storage   19m         Normal    Pulled                        pod/helper-pod-create-pvc-39ba3575-cf3f-4ee1-ab49-74ce77d02a42   Container image "docker.io/kindest/local-path-helper:v20260131-7181c60a" already present on machine and can be accessed by the pod
+cert-manager         19m         Normal    ScalingReplicaSet             deployment/cert-manager-cainjector                               Scaled up replica set cert-manager-cainjector-7d97b8d879 from 0 to 1
+cert-manager         19m         Normal    ScalingReplicaSet             deployment/cert-manager                                          Scaled up replica set cert-manager-798996689 from 0 to 1
+cert-manager         19m         Normal    ScalingReplicaSet             deployment/cert-manager-webhook                                  Scaled up replica set cert-manager-webhook-7d46b4ff76 from 0 to 1
+cert-manager         19m         Normal    SuccessfulCreate              replicaset/cert-manager-cainjector-7d97b8d879                    Created pod: cert-manager-cainjector-7d97b8d879-zmhr4
+cert-manager         19m         Normal    SuccessfulCreate              replicaset/cert-manager-798996689                                Created pod: cert-manager-798996689-25tts
+cert-manager         19m         Normal    SuccessfulCreate              replicaset/cert-manager-webhook-7d46b4ff76                       Created pod: cert-manager-webhook-7d46b4ff76-2hz2n
+cert-manager         19m         Normal    Scheduled                     pod/cert-manager-cainjector-7d97b8d879-zmhr4                     Successfully assigned cert-manager/cert-manager-cainjector-7d97b8d879-zmhr4 to live-worker3
+argocd               19m         Normal    ResourceUpdated               application/logs                                                 Updated sync status: OutOfSync -> Synced
+cert-manager         19m         Normal    Scheduled                     pod/cert-manager-webhook-7d46b4ff76-2hz2n                        Successfully assigned cert-manager/cert-manager-webhook-7d46b4ff76-2hz2n to live-worker3
+cert-manager         19m         Normal    Scheduled                     pod/cert-manager-798996689-25tts                                 Successfully assigned cert-manager/cert-manager-798996689-25tts to live-worker2
+logs                 19m         Normal    ExternalProvisioning          persistentvolumeclaim/data-store-0                               Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+argocd               19m         Normal    ResourceUpdated               application/certificates                                         Updated health status: Healthy -> Progressing (Caused by apiextensions.k8s.io/CustomResourceDefinition:orders.acme.cert-manager.io)
+cert-manager         19m         Normal    Pulling                       pod/cert-manager-cainjector-7d97b8d879-zmhr4                     Pulling image "quay.io/jetstack/cert-manager-cainjector:v1.22.0"
+cert-manager         19m         Normal    Pulling                       pod/cert-manager-webhook-7d46b4ff76-2hz2n                        Pulling image "quay.io/jetstack/cert-manager-webhook:v1.22.0"
+argocd               19m         Normal    OperationCompleted            application/certificates                                         Sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+cert-manager         19m         Normal    Pulling                       pod/cert-manager-798996689-25tts                                 Pulling image "quay.io/jetstack/cert-manager-controller:v1.22.0"
+argocd               19m         Normal    ResourceUpdated               application/rollouts                                             Updated health status: Missing -> Healthy
+argocd               19m         Normal    ResourceUpdated               application/database-operator                                    Updated health status: Missing -> Healthy
+rollouts             19m         Normal    Scheduled                     pod/rollouts-argo-rollouts-8466dbd444-r8zlm                      Successfully assigned rollouts/rollouts-argo-rollouts-8466dbd444-r8zlm to live-worker
+cert-manager         19m         Normal    Pulled                        pod/cert-manager-cainjector-7d97b8d879-zmhr4                     Successfully pulled image "quay.io/jetstack/cert-manager-cainjector:v1.22.0" in 4.102s (4.103s including waiting). Image size: 13082216 bytes.
+rollouts             19m         Normal    SuccessfulCreate              replicaset/rollouts-argo-rollouts-8466dbd444                     Created pod: rollouts-argo-rollouts-8466dbd444-r8zlm
+cert-manager         19m         Normal    Created                       pod/cert-manager-cainjector-7d97b8d879-zmhr4                     Container created
+rollouts             19m         Normal    ScalingReplicaSet             deployment/rollouts-argo-rollouts                                Scaled up replica set rollouts-argo-rollouts-8466dbd444 from 0 to 2
+rollouts             19m         Normal    Scheduled                     pod/rollouts-argo-rollouts-8466dbd444-6hw8r                      Successfully assigned rollouts/rollouts-argo-rollouts-8466dbd444-6hw8r to live-worker2
+argocd               19m         Normal    OperationCompleted            application/rollouts                                             Sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+rollouts             19m         Normal    SuccessfulCreate              replicaset/rollouts-argo-rollouts-8466dbd444                     Created pod: rollouts-argo-rollouts-8466dbd444-6hw8r
+database-operator    19m         Normal    Scheduled                     pod/database-operator-cloudnative-pg-84dc5665d7-t6sx7            Successfully assigned database-operator/database-operator-cloudnative-pg-84dc5665d7-t6sx7 to live-worker3
+database-operator    19m         Normal    Scheduled                     pod/database-operator-cloudnative-pg-84dc5665d7-t2lvx            Successfully assigned database-operator/database-operator-cloudnative-pg-84dc5665d7-t2lvx to live-worker
+cert-manager         19m         Normal    Started                       pod/cert-manager-cainjector-7d97b8d879-zmhr4                     Container started
+rollouts             19m         Warning   FailedMount                   pod/rollouts-argo-rollouts-8466dbd444-r8zlm                      MountVolume.SetUp failed for volume "kube-api-access-t2nsq" : failed to sync configmap cache: timed out waiting for the condition
+logs                 19m         Normal    ProvisioningSucceeded         persistentvolumeclaim/data-store-0                               Successfully provisioned volume pvc-39ba3575-cf3f-4ee1-ab49-74ce77d02a42
+rollouts             19m         Normal    Pulling                       pod/rollouts-argo-rollouts-8466dbd444-6hw8r                      Pulling image "ghcr.io/argoproj-labs/rollouts-plugin-trafficrouter-gatewayapi:v0.18.0"
+argocd               19m         Normal    OperationCompleted            application/database-operator                                    Sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+database-operator    19m         Normal    ScalingReplicaSet             deployment/database-operator-cloudnative-pg                      Scaled up replica set database-operator-cloudnative-pg-84dc5665d7 from 0 to 2
+database-operator    19m         Normal    SuccessfulCreate              replicaset/database-operator-cloudnative-pg-84dc5665d7           Created pod: database-operator-cloudnative-pg-84dc5665d7-t6sx7
+database-operator    19m         Normal    SuccessfulCreate              replicaset/database-operator-cloudnative-pg-84dc5665d7           Created pod: database-operator-cloudnative-pg-84dc5665d7-t2lvx
+database-operator    19m         Normal    Pulling                       pod/database-operator-cloudnative-pg-84dc5665d7-t2lvx            Pulling image "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0"
+cert-manager         19m         Normal    Created                       pod/cert-manager-webhook-7d46b4ff76-2hz2n                        Container created
+cert-manager         19m         Normal    Pulled                        pod/cert-manager-webhook-7d46b4ff76-2hz2n                        Successfully pulled image "quay.io/jetstack/cert-manager-webhook:v1.22.0" in 2.175s (6.201s including waiting). Image size: 21325400 bytes.
+kube-system          19m         Normal    LeaderElection                lease/cert-manager-cainjector-leader-election                    cert-manager-cainjector-7d97b8d879-zmhr4_f62f1f64-dedf-47ae-b52d-b0c8c7e91188 became leader
+logs                 19m         Normal    Scheduled                     pod/store-0                                                      Successfully assigned logs/store-0 to live-worker
+database-operator    19m         Normal    Pulling                       pod/database-operator-cloudnative-pg-84dc5665d7-t6sx7            Pulling image "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0"
+rollouts             19m         Normal    Pulling                       pod/rollouts-argo-rollouts-8466dbd444-r8zlm                      Pulling image "ghcr.io/argoproj-labs/rollouts-plugin-trafficrouter-gatewayapi:v0.18.0"
+logs                 19m         Normal    Pulling                       pod/store-0                                                      Pulling image "docker.io/grafana/loki:3.7.11"
+cert-manager         19m         Normal    Started                       pod/cert-manager-webhook-7d46b4ff76-2hz2n                        Container started
+argocd               19m         Normal    OperationStarted              application/certificates                                         Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+monitoring           19m         Normal    Scheduled                     pod/monitoring-admission-create-grdvv                            Successfully assigned monitoring/monitoring-admission-create-grdvv to live-worker
+monitoring           19m         Normal    SuccessfulCreate              job/monitoring-admission-create                                  Created pod: monitoring-admission-create-grdvv
+argocd               19m         Normal    OperationCompleted            application/certificates                                         Partial sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+monitoring           19m         Normal    Pulling                       pod/monitoring-admission-create-grdvv                            Pulling image "ghcr.io/jkroepke/kube-webhook-certgen:1.11.4"
+logs                 19m         Normal    Pulled                        pod/collect-66c4ff68cb-b6fd4                                     Successfully pulled image "docker.io/grafana/alloy:v1.23.0" in 14.213s (17.127s including waiting). Image size: 196440724 bytes.
+database-operator    19m         Normal    Started                       pod/database-operator-cloudnative-pg-84dc5665d7-t6sx7            Container started
+database-operator    19m         Normal    Created                       pod/database-operator-cloudnative-pg-84dc5665d7-t6sx7            Container created
+database-operator    19m         Normal    Pulled                        pod/database-operator-cloudnative-pg-84dc5665d7-t6sx7            Successfully pulled image "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0" in 3.814s (4.048s including waiting). Image size: 40530578 bytes.
+logs                 19m         Warning   Unhealthy                     pod/collect-66c4ff68cb-b6fd4                                     Readiness probe failed: Get "http://10.244.3.4:12345/-/ready": dial tcp 10.244.3.4:12345: connect: connection refused
+logs                 19m         Normal    Started                       pod/collect-66c4ff68cb-b6fd4                                     Container started
+logs                 19m         Normal    Created                       pod/collect-66c4ff68cb-b6fd4                                     Container created
+database-operator    19m         Warning   Unhealthy                     pod/database-operator-cloudnative-pg-84dc5665d7-t6sx7            Startup probe failed: Get "https://10.244.2.7:9443/readyz": dial tcp 10.244.2.7:9443: connect: connection refused
+argocd               19m         Normal    OperationStarted              application/database-operator                                    Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+argocd               19m         Normal    OperationStarted              application/certificates                                         Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+argocd               19m         Normal    OperationStarted              application/rollouts                                             Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+cert-manager         19m         Normal    Pulled                        pod/cert-manager-798996689-25tts                                 Successfully pulled image "quay.io/jetstack/cert-manager-controller:v1.22.0" in 2.549s (12.189s including waiting). Image size: 27575777 bytes.
+database-operator    19m         Normal    LeaderElection                lease/db9c8771.cnpg.io                                           database-operator-cloudnative-pg-84dc5665d7-t6sx7_f6397c06-0233-49bd-a1fe-0845ad16b902 became leader
+cert-manager         19m         Normal    Created                       pod/cert-manager-798996689-25tts                                 Container created
+kube-system          19m         Normal    LeaderElection                lease/cert-manager-controller                                    cert-manager-798996689-25tts-external-cert-manager-controller became leader
+cert-manager         19m         Normal    Started                       pod/cert-manager-798996689-25tts                                 Container started
+argocd               19m         Normal    ResourceUpdated               application/rollouts                                             Updated health status: Healthy -> Progressing (Caused by apps/Deployment:rollouts/rollouts-argo-rollouts)
+argocd               19m         Normal    ResourceUpdated               application/certificates                                         Updated sync status: OutOfSync -> Synced
+rollouts             19m         Normal    Pulled                        pod/rollouts-argo-rollouts-8466dbd444-6hw8r                      Successfully pulled image "ghcr.io/argoproj-labs/rollouts-plugin-trafficrouter-gatewayapi:v0.18.0" in 3.207s (10.829s including waiting). Image size: 19657996 bytes.
+rollouts             19m         Normal    Started                       pod/rollouts-argo-rollouts-8466dbd444-6hw8r                      Container started
+rollouts             19m         Normal    Created                       pod/rollouts-argo-rollouts-8466dbd444-6hw8r                      Container created
+argocd               19m         Normal    ResourceUpdated               application/database-operator                                    Updated health status: Healthy -> Progressing (Caused by apps/Deployment:database-operator/database-operator-cloudnative-pg)
+argocd               19m         Normal    OperationCompleted            application/certificates                                         Partial sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+argocd               19m         Normal    OperationCompleted            application/rollouts                                             Partial sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+argocd               19m         Normal    ResourceUpdated               application/certificates                                         Updated health status: Progressing -> Healthy
+argocd               19m         Normal    OperationStarted              application/rollouts                                             Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+argocd               19m         Normal    OperationCompleted            application/database-operator                                    Partial sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+dashboard            19m         Normal    Pulled                        pod/grafana-74c67dd8d5-2mzsl                                     Successfully pulled image "docker.io/grafana/grafana:13.4.1" in 30.471s (30.471s including waiting). Image size: 517205881 bytes.
+argocd               19m         Normal    ResourceUpdated               application/metrics-server                                       Updated health status: Progressing -> Healthy
+dashboard            19m         Normal    Started                       pod/grafana-74c67dd8d5-2mzsl                                     Container started
+gateway              19m         Normal    Scheduled                     pod/gateway-gateway-helm-certgen-4h5cc                           Successfully assigned gateway/gateway-gateway-helm-certgen-4h5cc to live-worker2
+gateway              19m         Normal    SuccessfulCreate              job/gateway-gateway-helm-certgen                                 Created pod: gateway-gateway-helm-certgen-4h5cc
+dashboard            19m         Normal    Created                       pod/grafana-74c67dd8d5-2mzsl                                     Container created
+rollouts             19m         Normal    Pulling                       pod/rollouts-argo-rollouts-8466dbd444-6hw8r                      Pulling image "quay.io/argoproj/argo-rollouts:v1.11.0"
+gateway              19m         Normal    Pulling                       pod/gateway-gateway-helm-certgen-4h5cc                           Pulling image "docker.io/envoyproxy/gateway:v1.10.1"
+argocd               19m         Normal    ResourceUpdated               application/rollouts                                             Updated sync status: OutOfSync -> Synced
+argocd               19m         Normal    OperationCompleted            application/rollouts                                             Partial sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+argocd               19m         Normal    OperationStarted              application/database-operator                                    Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+database-operator    19m         Normal    Created                       pod/database-operator-cloudnative-pg-84dc5665d7-t2lvx            Container created
+rollouts             19m         Normal    Started                       pod/rollouts-argo-rollouts-8466dbd444-6hw8r                      Container started
+database-operator    19m         Normal    Started                       pod/database-operator-cloudnative-pg-84dc5665d7-t2lvx            Container started
+argocd               19m         Normal    ResourceUpdated               application/database-operator                                    Updated sync status: OutOfSync -> Synced
+database-operator    19m         Normal    Pulled                        pod/database-operator-cloudnative-pg-84dc5665d7-t2lvx            Successfully pulled image "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0" in 8.15s (22.83s including waiting). Image size: 40530578 bytes.
+rollouts             19m         Normal    Pulled                        pod/rollouts-argo-rollouts-8466dbd444-6hw8r                      Successfully pulled image "quay.io/argoproj/argo-rollouts:v1.11.0" in 5.705s (5.705s including waiting). Image size: 54152589 bytes.
+rollouts             19m         Normal    Created                       pod/rollouts-argo-rollouts-8466dbd444-6hw8r                      Container created
+argocd               19m         Normal    OperationCompleted            application/database-operator                                    Partial sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+rollouts             19m         Normal    Created                       pod/rollouts-argo-rollouts-8466dbd444-r8zlm                      Container created
+rollouts             19m         Normal    Started                       pod/rollouts-argo-rollouts-8466dbd444-r8zlm                      Container started
+rollouts             19m         Normal    Pulled                        pod/rollouts-argo-rollouts-8466dbd444-r8zlm                      Successfully pulled image "ghcr.io/argoproj-labs/rollouts-plugin-trafficrouter-gatewayapi:v0.18.0" in 2.622s (25.202s including waiting). Image size: 19657996 bytes.
+gateway              19m         Normal    Created                       pod/gateway-gateway-helm-certgen-4h5cc                           Container created
+argocd               19m         Normal    ResourceUpdated               application/database-operator                                    Updated health status: Progressing -> Healthy
+gateway              19m         Normal    Pulled                        pod/gateway-gateway-helm-certgen-4h5cc                           Successfully pulled image "docker.io/envoyproxy/gateway:v1.10.1" in 6.533s (11.016s including waiting). Image size: 77606980 bytes.
+gateway              19m         Normal    Started                       pod/gateway-gateway-helm-certgen-4h5cc                           Container started
+rollouts             19m         Normal    Pulling                       pod/rollouts-argo-rollouts-8466dbd444-r8zlm                      Pulling image "quay.io/argoproj/argo-rollouts:v1.11.0"
+logs                 19m         Normal    Pulled                        pod/store-0                                                      Successfully pulled image "docker.io/grafana/loki:3.7.11" in 5.991s (30.487s including waiting). Image size: 50146974 bytes.
+logs                 19m         Normal    Created                       pod/store-0                                                      Container created
+logs                 19m         Warning   Unhealthy                     pod/store-0                                                      Readiness probe failed: Get "http://10.244.1.7:3100/ready": dial tcp 10.244.1.7:3100: connect: connection refused
+logs                 19m         Normal    Started                       pod/store-0                                                      Container started
+dashboard            19m         Warning   Unhealthy                     pod/grafana-74c67dd8d5-2mzsl                                     Readiness probe failed: Get "http://10.244.1.3:3000/api/health": dial tcp 10.244.1.3:3000: connect: connection refused
+monitoring           19m         Normal    Created                       pod/monitoring-admission-create-grdvv                            Container created
+monitoring           19m         Normal    Started                       pod/monitoring-admission-create-grdvv                            Container started
+monitoring           19m         Normal    Pulled                        pod/monitoring-admission-create-grdvv                            Successfully pulled image "ghcr.io/jkroepke/kube-webhook-certgen:1.11.4" in 2.634s (31.233s including waiting). Image size: 9500949 bytes.
+gateway              19m         Normal    Completed                     job/gateway-gateway-helm-certgen                                 Job completed
+monitoring           19m         Normal    Completed                     job/monitoring-admission-create                                  Job completed
+rollouts             19m         Normal    Started                       pod/rollouts-argo-rollouts-8466dbd444-r8zlm                      Container started
+rollouts             19m         Normal    Created                       pod/rollouts-argo-rollouts-8466dbd444-r8zlm                      Container created
+rollouts             19m         Normal    Pulled                        pod/rollouts-argo-rollouts-8466dbd444-r8zlm                      Successfully pulled image "quay.io/argoproj/argo-rollouts:v1.11.0" in 3.64s (7.645s including waiting). Image size: 54152589 bytes.
+argocd               19m         Normal    ResourceUpdated               application/gateway                                              Updated health status: Missing -> Healthy
+gateway              18m         Normal    Scheduled                     pod/envoy-gateway-6d6fc68b75-smrh8                               Successfully assigned gateway/envoy-gateway-6d6fc68b75-smrh8 to live-worker2
+argocd               18m         Normal    OperationCompleted            application/gateway                                              Sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+gateway              18m         Normal    SuccessfulCreate              replicaset/envoy-gateway-6d6fc68b75                              Created pod: envoy-gateway-6d6fc68b75-smrh8
+gateway              18m         Normal    SuccessfulCreate              replicaset/envoy-gateway-6d6fc68b75                              Created pod: envoy-gateway-6d6fc68b75-w6jnf
+gateway              18m         Normal    ScalingReplicaSet             deployment/envoy-gateway                                         Scaled up replica set envoy-gateway-6d6fc68b75 from 0 to 2
+gateway              18m         Normal    Scheduled                     pod/envoy-gateway-6d6fc68b75-w6jnf                               Successfully assigned gateway/envoy-gateway-6d6fc68b75-w6jnf to live-worker
+gateway              18m         Warning   FailedMount                   pod/envoy-gateway-6d6fc68b75-w6jnf                               MountVolume.SetUp failed for volume "envoy-gateway-config" : failed to sync configmap cache: timed out waiting for the condition
+gateway              18m         Normal    Pulled                        pod/envoy-gateway-6d6fc68b75-smrh8                               Container image "docker.io/envoyproxy/gateway:v1.10.1" already present on machine and can be accessed by the pod
+gateway              18m         Normal    Created                       pod/envoy-gateway-6d6fc68b75-smrh8                               Container created
+gateway              18m         Normal    Started                       pod/envoy-gateway-6d6fc68b75-smrh8                               Container started
+gateway              18m         Normal    LeaderElection                lease/5b9825d2.gateway.envoyproxy.io                             envoy-gateway-6d6fc68b75-smrh8_4aca1c41-18cd-44a0-b091-10b8761d2576 became leader
+gateway              18m         Normal    Pulling                       pod/envoy-gateway-6d6fc68b75-w6jnf                               Pulling image "docker.io/envoyproxy/gateway:v1.10.1"
+argocd               18m         Normal    ResourceUpdated               application/gateway                                              Updated health status: Healthy -> Progressing (Caused by apiextensions.k8s.io/CustomResourceDefinition:backends.gateway.envoyproxy.io)
+argocd               18m         Normal    ResourceUpdated               application/dashboard                                            Updated health status: Progressing -> Healthy
+argocd               18m         Normal    OperationStarted              application/gateway                                              Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+argocd               18m         Normal    ResourceUpdated               application/rollouts                                             Updated health status: Progressing -> Healthy
+gateway              18m         Normal    Pulled                        pod/envoy-gateway-6d6fc68b75-w6jnf                               Successfully pulled image "docker.io/envoyproxy/gateway:v1.10.1" in 6.176s (6.176s including waiting). Image size: 77606980 bytes.
+gateway              18m         Normal    Started                       pod/envoy-gateway-6d6fc68b75-w6jnf                               Container started
+gateway              18m         Warning   Unhealthy                     pod/envoy-gateway-6d6fc68b75-w6jnf                               Startup probe failed: Get "http://10.244.1.9:8081/healthz": dial tcp 10.244.1.9:8081: connect: connection refused
+gateway              18m         Normal    Created                       pod/envoy-gateway-6d6fc68b75-w6jnf                               Container created
+logs                 18m         Warning   Unhealthy                     pod/store-0                                                      Readiness probe failed: HTTP probe failed with statuscode: 503
+monitoring           18m         Normal    Scheduled                     pod/monitoring-prometheus-node-exporter-xphlm                    Successfully assigned monitoring/monitoring-prometheus-node-exporter-xphlm to live-worker
+monitoring           18m         Normal    SuccessfulCreate              daemonset/monitoring-prometheus-node-exporter                    Created pod: monitoring-prometheus-node-exporter-n6q4f
+monitoring           18m         Normal    SuccessfulCreate              daemonset/monitoring-prometheus-node-exporter                    Created pod: monitoring-prometheus-node-exporter-xphlm
+monitoring           18m         Normal    Scheduled                     pod/monitoring-prometheus-node-exporter-nhrp7                    Successfully assigned monitoring/monitoring-prometheus-node-exporter-nhrp7 to live-worker2
+monitoring           18m         Normal    SuccessfulCreate              daemonset/monitoring-prometheus-node-exporter                    Created pod: monitoring-prometheus-node-exporter-wd5mz
+monitoring           18m         Normal    Scheduled                     pod/monitoring-prometheus-node-exporter-n6q4f                    Successfully assigned monitoring/monitoring-prometheus-node-exporter-n6q4f to live-control-plane
+monitoring           18m         Normal    ScalingReplicaSet             deployment/monitoring-operator                                   Scaled up replica set monitoring-operator-cd5574fc7 from 0 to 1
+monitoring           18m         Normal    SuccessfulCreate              daemonset/monitoring-prometheus-node-exporter                    Created pod: monitoring-prometheus-node-exporter-nhrp7
+monitoring           18m         Normal    Scheduled                     pod/monitoring-prometheus-node-exporter-wd5mz                    Successfully assigned monitoring/monitoring-prometheus-node-exporter-wd5mz to live-worker3
+monitoring           18m         Normal    ScalingReplicaSet             deployment/phone                                                 Scaled up replica set phone-8f7d99797 from 0 to 1
+argocd               18m         Normal    OperationCompleted            application/gateway                                              Partial sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+monitoring           18m         Normal    ScalingReplicaSet             deployment/monitoring-kube-state-metrics                         Scaled up replica set monitoring-kube-state-metrics-6689b7c79f from 0 to 1
+monitoring           18m         Normal    Pulling                       pod/monitoring-prometheus-node-exporter-wd5mz                    Pulling image "quay.io/prometheus/node-exporter:v1.13.1-distroless"
+monitoring           18m         Normal    SuccessfulCreate              replicaset/monitoring-operator-cd5574fc7                         Created pod: monitoring-operator-cd5574fc7-qxcht
+monitoring           18m         Normal    Pulling                       pod/monitoring-prometheus-node-exporter-xphlm                    Pulling image "quay.io/prometheus/node-exporter:v1.13.1-distroless"
+monitoring           18m         Normal    Scheduled                     pod/phone-8f7d99797-gn5nz                                        Successfully assigned monitoring/phone-8f7d99797-gn5nz to live-control-plane
+monitoring           18m         Normal    Scheduled                     pod/monitoring-kube-state-metrics-6689b7c79f-dmb7h               Successfully assigned monitoring/monitoring-kube-state-metrics-6689b7c79f-dmb7h to live-worker
+monitoring           18m         Normal    SuccessfulCreate              replicaset/monitoring-kube-state-metrics-6689b7c79f              Created pod: monitoring-kube-state-metrics-6689b7c79f-dmb7h
+monitoring           18m         Normal    Pulling                       pod/phone-8f7d99797-gn5nz                                        Pulling image "docker.io/library/node:24.24.0-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f"
+monitoring           18m         Normal    Scheduled                     pod/monitoring-operator-cd5574fc7-qxcht                          Successfully assigned monitoring/monitoring-operator-cd5574fc7-qxcht to live-worker
+monitoring           18m         Normal    Pulling                       pod/monitoring-prometheus-node-exporter-n6q4f                    Pulling image "quay.io/prometheus/node-exporter:v1.13.1-distroless"
+monitoring           18m         Normal    Pulling                       pod/monitoring-prometheus-node-exporter-nhrp7                    Pulling image "quay.io/prometheus/node-exporter:v1.13.1-distroless"
+monitoring           18m         Normal    SuccessfulCreate              replicaset/phone-8f7d99797                                       Created pod: phone-8f7d99797-gn5nz
+argocd               18m         Normal    ResourceUpdated               application/monitoring                                           Updated health status: Missing -> Healthy
+monitoring           18m         Normal    Pulling                       pod/monitoring-kube-state-metrics-6689b7c79f-dmb7h               Pulling image "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0"
+monitoring           18m         Normal    Pulling                       pod/monitoring-operator-cd5574fc7-qxcht                          Pulling image "quay.io/prometheus-operator/prometheus-operator:v0.96.0"
+monitoring           18m         Normal    Pulled                        pod/monitoring-prometheus-node-exporter-nhrp7                    Successfully pulled image "quay.io/prometheus/node-exporter:v1.13.1-distroless" in 2.013s (2.013s including waiting). Image size: 14288036 bytes.
+monitoring           18m         Normal    Created                       pod/monitoring-prometheus-node-exporter-nhrp7                    Container created
+monitoring           18m         Normal    Started                       pod/monitoring-prometheus-node-exporter-nhrp7                    Container started
+monitoring           18m         Warning   Unhealthy                     pod/monitoring-prometheus-node-exporter-nhrp7                    Readiness probe failed: Get "http://172.18.0.5:9100/": dial tcp 172.18.0.5:9100: connect: connection refused
+monitoring           18m         Normal    Pulled                        pod/monitoring-prometheus-node-exporter-xphlm                    Successfully pulled image "quay.io/prometheus/node-exporter:v1.13.1-distroless" in 1.92s (1.92s including waiting). Image size: 14288036 bytes.
+monitoring           18m         Normal    Created                       pod/monitoring-prometheus-node-exporter-xphlm                    Container created
+monitoring           18m         Warning   Unhealthy                     pod/monitoring-prometheus-node-exporter-xphlm                    Readiness probe failed: Get "http://172.18.0.4:9100/": dial tcp 172.18.0.4:9100: connect: connection refused
+monitoring           18m         Normal    Started                       pod/monitoring-prometheus-node-exporter-xphlm                    Container started
+monitoring           18m         Normal    Created                       pod/monitoring-prometheus-node-exporter-wd5mz                    Container created
+monitoring           18m         Normal    Pulled                        pod/monitoring-prometheus-node-exporter-wd5mz                    Successfully pulled image "quay.io/prometheus/node-exporter:v1.13.1-distroless" in 2.663s (2.663s including waiting). Image size: 14288036 bytes.
+monitoring           18m         Normal    Started                       pod/monitoring-prometheus-node-exporter-wd5mz                    Container started
+argocd               18m         Normal    OperationStarted              application/gateway                                              Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+monitoring           18m         Normal    Created                       pod/monitoring-kube-state-metrics-6689b7c79f-dmb7h               Container created
+monitoring           18m         Normal    Pulled                        pod/monitoring-kube-state-metrics-6689b7c79f-dmb7h               Successfully pulled image "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0" in 1.697s (2.871s including waiting). Image size: 19898464 bytes.
+monitoring           18m         Normal    Started                       pod/monitoring-kube-state-metrics-6689b7c79f-dmb7h               Container started
+monitoring           18m         Normal    Created                       pod/monitoring-operator-cd5574fc7-qxcht                          Container created
+monitoring           18m         Normal    Started                       pod/monitoring-operator-cd5574fc7-qxcht                          Container started
+monitoring           18m         Normal    Pulled                        pod/phone-8f7d99797-gn5nz                                        Successfully pulled image "docker.io/library/node:24.24.0-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f" in 5.376s (5.376s including waiting). Image size: 62818537 bytes.
+monitoring           18m         Normal    Created                       pod/phone-8f7d99797-gn5nz                                        Container created
+monitoring           18m         Normal    Started                       pod/phone-8f7d99797-gn5nz                                        Container started
+monitoring           18m         Normal    Pulled                        pod/monitoring-operator-cd5574fc7-qxcht                          Successfully pulled image "quay.io/prometheus-operator/prometheus-operator:v0.96.0" in 2.423s (5.007s including waiting). Image size: 22834764 bytes.
+monitoring           18m         Warning   Unhealthy                     pod/phone-8f7d99797-gn5nz                                        Readiness probe failed: Get "http://10.244.0.5:8080/": dial tcp 10.244.0.5:8080: connect: connection refused
+monitoring           18m         Normal    Pulled                        pod/monitoring-prometheus-node-exporter-n6q4f                    Successfully pulled image "quay.io/prometheus/node-exporter:v1.13.1-distroless" in 2.134s (7.497s including waiting). Image size: 14288036 bytes.
+monitoring           18m         Normal    Created                       pod/monitoring-prometheus-node-exporter-n6q4f                    Container created
+monitoring           18m         Warning   Unhealthy                     pod/monitoring-operator-cd5574fc7-qxcht                          Readiness probe failed: Get "https://10.244.1.11:10250/healthz": dial tcp 10.244.1.11:10250: connect: connection refused
+monitoring           18m         Warning   Unhealthy                     pod/monitoring-prometheus-node-exporter-n6q4f                    Readiness probe failed: Get "http://172.18.0.3:9100/": dial tcp 172.18.0.3:9100: connect: connection refused
+monitoring           18m         Normal    Started                       pod/monitoring-prometheus-node-exporter-n6q4f                    Container started
+monitoring           18m         Normal    Scheduled                     pod/prometheus-monitoring-prometheus-0                           Successfully assigned monitoring/prometheus-monitoring-prometheus-0 to live-control-plane
+monitoring           18m         Normal    SuccessfulCreate              statefulset/prometheus-monitoring-prometheus                     Create Pod prometheus-monitoring-prometheus-0 in StatefulSet prometheus-monitoring-prometheus successful
+argocd               18m         Normal    ResourceUpdated               application/logs                                                 Updated health status: Progressing -> Healthy
+monitoring           18m         Normal    Scheduled                     pod/alertmanager-monitoring-alertmanager-0                       Successfully assigned monitoring/alertmanager-monitoring-alertmanager-0 to live-control-plane
+argocd               18m         Normal    OperationCompleted            application/gateway                                              Partial sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+monitoring           18m         Normal    SuccessfulCreate              statefulset/alertmanager-monitoring-alertmanager                 Create Pod alertmanager-monitoring-alertmanager-0 in StatefulSet alertmanager-monitoring-alertmanager successful
+monitoring           18m         Normal    Pulling                       pod/prometheus-monitoring-prometheus-0                           Pulling image "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0"
+argocd               18m         Normal    ResourceUpdated               application/monitoring                                           Updated health status: Healthy -> Progressing (Caused by apps/Deployment:monitoring/monitoring-operator, monitoring.coreos.com/Prometheus:monitoring/monitoring-prometheus, monitoring.coreos.com/Alertmanager:monitoring/monitoring-alertmanager and 3 more)
+monitoring           18m         Normal    Pulling                       pod/alertmanager-monitoring-alertmanager-0                       Pulling image "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0"
+monitoring           18m         Normal    Created                       pod/alertmanager-monitoring-alertmanager-0                       Container created
+monitoring           18m         Normal    Pulled                        pod/alertmanager-monitoring-alertmanager-0                       Successfully pulled image "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0" in 1.186s (1.186s including waiting). Image size: 15234729 bytes.
+monitoring           18m         Normal    Pulled                        pod/prometheus-monitoring-prometheus-0                           Successfully pulled image "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0" in 93ms (1.18s including waiting). Image size: 15234729 bytes.
+monitoring           18m         Normal    Created                       pod/prometheus-monitoring-prometheus-0                           Container created
+monitoring           18m         Normal    Started                       pod/prometheus-monitoring-prometheus-0                           Container started
+monitoring           18m         Normal    Started                       pod/alertmanager-monitoring-alertmanager-0                       Container started
+argocd               18m         Normal    ResourceUpdated               application/monitoring                                           Updated health status: Progressing -> Degraded (Caused by monitoring.coreos.com/Prometheus:monitoring/monitoring-prometheus, monitoring.coreos.com/Alertmanager:monitoring/monitoring-alertmanager)
+argocd               18m         Normal    OperationStarted              application/gateway                                              Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+argocd               18m         Normal    ResourceUpdated               application/system                                               Updated health status: Progressing -> Degraded (Caused by argoproj.io/Application:argocd/monitoring)
+monitoring           18m         Normal    Pulling                       pod/prometheus-monitoring-prometheus-0                           Pulling image "quay.io/prometheus/prometheus:v3.17.0-distroless"
+monitoring           18m         Normal    Pulling                       pod/alertmanager-monitoring-alertmanager-0                       Pulling image "quay.io/prometheus/alertmanager:v0.35.1-distroless"
+monitoring           18m         Normal    Pulled                        pod/prometheus-monitoring-prometheus-0                           Successfully pulled image "quay.io/prometheus/prometheus:v3.17.0-distroless" in 6.516s (6.516s including waiting). Image size: 118798317 bytes.
+monitoring           18m         Normal    Created                       pod/prometheus-monitoring-prometheus-0                           Container created
+argocd               18m         Normal    OperationCompleted            application/gateway                                              Partial sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+monitoring           18m         Normal    Started                       pod/prometheus-monitoring-prometheus-0                           Container started
+monitoring           18m         Normal    Created                       pod/prometheus-monitoring-prometheus-0                           Container created
+monitoring           18m         Normal    Pulled                        pod/prometheus-monitoring-prometheus-0                           Container image "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0" already present on machine and can be accessed by the pod
+monitoring           18m         Normal    Started                       pod/prometheus-monitoring-prometheus-0                           Container started
+monitoring           18m         Normal    Created                       pod/alertmanager-monitoring-alertmanager-0                       Container created
+monitoring           18m         Normal    Started                       pod/alertmanager-monitoring-alertmanager-0                       Container started
+monitoring           18m         Normal    Created                       pod/alertmanager-monitoring-alertmanager-0                       Container created
+monitoring           18m         Normal    Pulled                        pod/alertmanager-monitoring-alertmanager-0                       Successfully pulled image "quay.io/prometheus/alertmanager:v0.35.1-distroless" in 2.55s (9.065s including waiting). Image size: 43978335 bytes.
+monitoring           18m         Normal    Pulled                        pod/alertmanager-monitoring-alertmanager-0                       Container image "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0" already present on machine and can be accessed by the pod
+monitoring           18m         Normal    Started                       pod/alertmanager-monitoring-alertmanager-0                       Container started
+argocd               18m         Normal    ResourceUpdated               application/gateway                                              Updated sync status: OutOfSync -> Synced
+argocd               18m         Normal    ResourceUpdated               application/monitoring                                           Updated health status: Degraded -> Healthy
+argocd               18m         Normal    ResourceUpdated               application/system                                               Updated health status: Degraded -> Progressing (Caused by argoproj.io/Application:argocd/gateway, argoproj.io/Application:argocd/monitoring)
+argocd               17m         Normal    ResourceUpdated               application/monitoring                                           Updated health status: Healthy -> Progressing (Caused by apiextensions.k8s.io/CustomResourceDefinition:podmonitors.monitoring.coreos.com, apiextensions.k8s.io/CustomResourceDefinition:prometheusrules.monitoring.coreos.com)
+argocd               17m         Normal    ResourceUpdated               application/gateway                                              Updated health status: Progressing -> Healthy
+argocd               17m         Normal    ResourceUpdated               application/monitoring                                           Updated sync status: OutOfSync -> Synced
+argocd               17m         Normal    Pulled                        pod/argocd-application-controller-0                              Container image "quay.io/argoproj/argocd:v3.6.7" already present on machine and can be accessed by the pod
+argocd               17m         Normal    Started                       pod/argocd-application-controller-0                              Container started
+argocd               17m         Normal    Created                       pod/argocd-application-controller-0                              Container created
+argocd               17m         Normal    ResourceUpdated               application/monitoring                                           Updated health status: Progressing -> Healthy
+argocd               17m         Normal    ResourceUpdated               application/system                                               Updated health status: Progressing -> Healthy
+argocd               17m         Normal    OperationStarted              application/backup                                               Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+argocd               17m         Normal    ResourceUpdated               application/system                                               Updated health status: Healthy -> Progressing (Caused by argoproj.io/Application:argocd/backup, argoproj.io/Application:argocd/backup-store)
+argocd               17m         Normal    ResourceUpdated               application/backup                                               Updated sync status:  -> OutOfSync
+argocd               17m         Normal    OperationStarted              application/backup-store                                         Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+argocd               17m         Normal    ResourceUpdated               application/backup-store                                         Updated sync status:  -> OutOfSync
+argocd               17m         Normal    ResourceUpdated               application/backup                                               Updated health status:  -> Missing
+argocd               17m         Normal    ResourceUpdated               application/backup-store                                         Updated health status:  -> Missing
+database-operator    17m         Normal    Requested                     certificate/barman-cloud-server                                  Created new CertificateRequest resource "barman-cloud-server-1"
+database-operator    17m         Normal    Issuing                       certificate/barman-cloud-client                                  Issuing certificate as Secret does not exist
+argocd               17m         Normal    ResourceUpdated               application/backup-store                                         Updated health status: Missing -> Healthy
+database-operator    17m         Normal    Requested                     certificate/barman-cloud-client                                  Created new CertificateRequest resource "barman-cloud-client-1"
+database-operator    17m         Normal    PluginRegistered              service/barman-cloud                                             Successfully registered plugin barman-cloud.cloudnative-pg.io at barman-cloud.database-operator.svc:9090
+database-operator    17m         Normal    ScalingReplicaSet             deployment/barman-cloud                                          Scaled up replica set barman-cloud-5699545794 from 0 to 1
+database-operator    17m         Warning   FailedMount                   pod/barman-cloud-5699545794-5x2gv                                MountVolume.SetUp failed for volume "client" : secret "barman-cloud-client-tls" not found
+database-operator    17m         Warning   ServerSecretNotFound          service/barman-cloud                                             Failed to get server secret barman-cloud-server-tls: Secret "barman-cloud-server-tls" not found
+database-operator    17m         Warning   FailedMount                   pod/barman-cloud-5699545794-5x2gv                                MountVolume.SetUp failed for volume "server" : secret "barman-cloud-server-tls" not found
+database-operator    17m         Normal    WaitingForApproval            certificaterequest/barman-cloud-client-1                         Not signing CertificateRequest until it is Approved
+database-operator    17m         Normal    WaitingForApproval            certificaterequest/barman-cloud-client-1                         Not signing CertificateRequest until it is Approved
+database-operator    17m         Normal    WaitingForApproval            certificaterequest/barman-cloud-client-1                         Not signing CertificateRequest until it is Approved
+database-operator    17m         Normal    WaitingForApproval            certificaterequest/barman-cloud-client-1                         Not signing CertificateRequest until it is Approved
+database-operator    17m         Normal    WaitingForApproval            certificaterequest/barman-cloud-server-1                         Not signing CertificateRequest until it is Approved
+database-operator    17m         Normal    WaitingForApproval            certificaterequest/barman-cloud-server-1                         Not signing CertificateRequest until it is Approved
+database-operator    17m         Normal    Scheduled                     pod/barman-cloud-5699545794-5x2gv                                Successfully assigned database-operator/barman-cloud-5699545794-5x2gv to live-worker3
+database-operator    17m         Normal    Issuing                       certificate/barman-cloud-client                                  The certificate has been successfully issued
+database-operator    17m         Normal    WaitingForApproval            certificaterequest/barman-cloud-server-1                         Not signing CertificateRequest until it is Approved
+database-operator    17m         Normal    WaitingForApproval            certificaterequest/barman-cloud-server-1                         Not signing CertificateRequest until it is Approved
+database-operator    17m         Normal    WaitingForApproval            certificaterequest/barman-cloud-client-1                         Not signing CertificateRequest until it is Approved
+database-operator    17m         Normal    cert-manager.io               certificaterequest/barman-cloud-client-1                         Certificate request has been approved by cert-manager.io
+database-operator    17m         Normal    Issuing                       certificate/barman-cloud-server                                  Issuing certificate as Secret does not exist
+database-operator    17m         Normal    Generated                     certificate/barman-cloud-client                                  Stored new private key in temporary Secret resource "barman-cloud-client-lhm77"
+database-operator    17m         Normal    WaitingForApproval            certificaterequest/barman-cloud-server-1                         Not signing CertificateRequest until it is Approved
+database-operator    17m         Normal    Issuing                       certificate/barman-cloud-server                                  The certificate has been successfully issued
+database-operator    17m         Normal    cert-manager.io               certificaterequest/barman-cloud-server-1                         Certificate request has been approved by cert-manager.io
+database-operator    17m         Normal    CertificateIssued             certificaterequest/barman-cloud-server-1                         Certificate fetched from issuer successfully
+database-operator    17m         Normal    Generated                     certificate/barman-cloud-server                                  Stored new private key in temporary Secret resource "barman-cloud-server-xkmh2"
+argocd               17m         Normal    ResourceUpdated               application/backup                                               Updated health status: Missing -> Healthy
+argocd               17m         Normal    OperationCompleted            application/backup                                               Sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+database-operator    17m         Normal    CertificateIssued             certificaterequest/barman-cloud-client-1                         Certificate fetched from issuer successfully
+database-operator    17m         Normal    SuccessfulCreate              replicaset/barman-cloud-5699545794                               Created pod: barman-cloud-5699545794-5x2gv
+database-operator    17m         Normal    Pulling                       pod/barman-cloud-5699545794-5x2gv                                Pulling image "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.16.0"
+argocd               17m         Normal    OperationStarted              application/backup                                               Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+backup-store         17m         Normal    SuccessfulCreate              job/make-keys                                                    Created pod: make-keys-jktll
+backup-store         17m         Normal    Scheduled                     pod/make-keys-jktll                                              Successfully assigned backup-store/make-keys-jktll to live-worker
+argocd               17m         Normal    ResourceUpdated               application/backup                                               Updated health status: Healthy -> Progressing (Caused by apiextensions.k8s.io/CustomResourceDefinition:objectstores.barmancloud.cnpg.io)
+argocd               17m         Normal    OperationCompleted            application/backup                                               Partial sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+database-operator    17m         Normal    Pulled                        pod/barman-cloud-5699545794-5x2gv                                Successfully pulled image "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.16.0" in 2.33s (2.33s including waiting). Image size: 44344490 bytes.
+backup-store         17m         Normal    Pulling                       pod/make-keys-jktll                                              Pulling image "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.16.0"
+database-operator    17m         Normal    Created                       pod/barman-cloud-5699545794-5x2gv                                Container created
+database-operator    17m         Normal    Started                       pod/barman-cloud-5699545794-5x2gv                                Container started
+argocd               17m         Normal    ResourceUpdated               application/backup                                               Updated sync status: OutOfSync -> Synced
+database-operator    17m         Normal    LeaderElection                lease/822e3f5c.cnpg.io                                           barman-cloud-5699545794-5x2gv_43535e94-07be-48c1-b244-d3665b1e599c became leader
+backup-store         16m         Normal    Started                       pod/make-keys-jktll                                              Container started
+backup-store         16m         Normal    Pulled                        pod/make-keys-jktll                                              Successfully pulled image "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.16.0" in 5.225s (5.225s including waiting). Image size: 107433915 bytes.
+backup-store         16m         Normal    Created                       pod/make-keys-jktll                                              Container created
+monitoring           16m         Normal    SuccessfulCreate              job/monitoring-admission-create                                  Created pod: monitoring-admission-create-n76b9
+monitoring           16m         Normal    Scheduled                     pod/monitoring-admission-create-n76b9                            Successfully assigned monitoring/monitoring-admission-create-n76b9 to live-worker2
+monitoring           16m         Normal    Pulling                       pod/monitoring-admission-create-n76b9                            Pulling image "ghcr.io/jkroepke/kube-webhook-certgen:1.11.4"
+backup-store         16m         Normal    Completed                     job/make-keys                                                    Job completed
+monitoring           16m         Normal    Pulled                        pod/monitoring-admission-create-n76b9                            Successfully pulled image "ghcr.io/jkroepke/kube-webhook-certgen:1.11.4" in 2.193s (2.193s including waiting). Image size: 9500949 bytes.
+monitoring           16m         Normal    Created                       pod/monitoring-admission-create-n76b9                            Container created
+monitoring           16m         Normal    Started                       pod/monitoring-admission-create-n76b9                            Container started
+argocd               16m         Normal    ResourceUpdated               application/backup                                               Updated health status: Progressing -> Healthy
+monitoring           16m         Normal    Completed                     job/monitoring-admission-create                                  Job completed
+backup-store         16m         Normal    WaitForFirstConsumer          persistentvolumeclaim/data-store-0                               waiting for first consumer to be created before binding
+backup-store         16m         Normal    Provisioning                  persistentvolumeclaim/data-store-0                               External provisioner is provisioning volume for claim "backup-store/data-store-0"
+argocd               16m         Normal    ResourceUpdated               application/backup-store                                         Updated sync status: OutOfSync -> Synced
+argocd               16m         Normal    ResourceUpdated               application/backup-store                                         Updated health status: Healthy -> Progressing (Caused by apps/StatefulSet:backup-store/store)
+backup-store         16m         Normal    SuccessfulCreate              statefulset/store                                                Create Claim data-store-0 Pod store-0 in StatefulSet store success
+backup-store         16m         Normal    SuccessfulCreate              statefulset/store                                                Create Pod store-0 in StatefulSet store successful
+local-path-storage   16m         Normal    Created                       pod/helper-pod-create-pvc-373e0a11-4a94-4775-ab4f-c0a59bdd4414   Container created
+local-path-storage   16m         Normal    Pulled                        pod/helper-pod-create-pvc-373e0a11-4a94-4775-ab4f-c0a59bdd4414   Container image "docker.io/kindest/local-path-helper:v20260131-7181c60a" already present on machine and can be accessed by the pod
+local-path-storage   16m         Normal    Started                       pod/helper-pod-create-pvc-373e0a11-4a94-4775-ab4f-c0a59bdd4414   Container started
+backup-store         16m         Normal    ExternalProvisioning          persistentvolumeclaim/data-store-0                               Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+backup-store         16m         Normal    ProvisioningSucceeded         persistentvolumeclaim/data-store-0                               Successfully provisioned volume pvc-373e0a11-4a94-4775-ab4f-c0a59bdd4414
+backup-store         16m         Normal    Pulling                       pod/store-0                                                      Pulling image "docker.io/chrislusf/seaweedfs:4.59"
+backup-store         16m         Normal    Scheduled                     pod/store-0                                                      Successfully assigned backup-store/store-0 to live-control-plane
+monitoring           16m         Normal    SuccessfulCreate              job/monitoring-admission-patch                                   Created pod: monitoring-admission-patch-lb9nx
+monitoring           16m         Normal    Scheduled                     pod/monitoring-admission-patch-lb9nx                             Successfully assigned monitoring/monitoring-admission-patch-lb9nx to live-worker2
+monitoring           16m         Normal    Started                       pod/monitoring-admission-patch-lb9nx                             Container started
+monitoring           16m         Normal    Created                       pod/monitoring-admission-patch-lb9nx                             Container created
+monitoring           16m         Normal    Pulled                        pod/monitoring-admission-patch-lb9nx                             Container image "ghcr.io/jkroepke/kube-webhook-certgen:1.11.4" already present on machine and can be accessed by the pod
+backup-store         16m         Normal    Created                       pod/store-0                                                      Container created
+backup-store         16m         Normal    Pulled                        pod/store-0                                                      Successfully pulled image "docker.io/chrislusf/seaweedfs:4.59" in 11.115s (11.115s including waiting). Image size: 300792654 bytes.
+backup-store         16m         Warning   Unhealthy                     pod/store-0                                                      Readiness probe failed: dial tcp 10.244.0.9:8333: connect: connection refused
+backup-store         16m         Normal    Started                       pod/store-0                                                      Container started
+monitoring           16m         Normal    Completed                     job/monitoring-admission-patch                                   Job completed
+backup-store         16m         Normal    Scheduled                     pod/make-bucket-h4vzq                                            Successfully assigned backup-store/make-bucket-h4vzq to live-worker
+argocd               16m         Normal    ResourceUpdated               application/system                                               Updated health status: Progressing -> Healthy
+backup-store         16m         Normal    SuccessfulCreate              job/make-bucket                                                  Created pod: make-bucket-h4vzq
+argocd               16m         Normal    ResourceUpdated               application/system                                               Updated health status: Healthy -> Progressing (Caused by argoproj.io/Application:argocd/website)
+argocd               16m         Normal    OperationStarted              application/website                                              Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+argocd               16m         Normal    ResourceUpdated               application/website                                              Updated sync status:  -> OutOfSync
+argocd               16m         Normal    ResourceUpdated               application/website                                              Updated health status:  -> Missing
+argocd               16m         Normal    ResourceUpdated               application/backup-store                                         Updated health status: Progressing -> Healthy
+backup-store         16m         Normal    Pulled                        pod/make-bucket-h4vzq                                            Container image "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.16.0" already present on machine and can be accessed by the pod
+backup-store         16m         Normal    Created                       pod/make-bucket-h4vzq                                            Container created
+backup-store         16m         Normal    Started                       pod/make-bucket-h4vzq                                            Container started
+argocd               16m         Normal    ResourceUpdated               application/website                                              Updated health status: Missing -> Healthy
+backup-store         16m         Normal    Completed                     job/make-bucket                                                  Job completed
+website              16m         Normal    Scheduled                     pod/make-secrets-8m24h                                           Successfully assigned website/make-secrets-8m24h to live-worker
+website              16m         Normal    SuccessfulCreate              job/make-secrets                                                 Created pod: make-secrets-8m24h
+argocd               16m         Normal    OperationCompleted            application/monitoring                                           Sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+website              16m         Normal    NoPods                        poddisruptionbudget/website                                      No matching pods found
+website              16m         Normal    Pulling                       pod/make-secrets-8m24h                                           Pulling image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff"
+website              16m         Normal    Created                       pod/make-secrets-8m24h                                           Container created
+argocd               16m         Normal    OperationCompleted            application/backup-store                                         Sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+website              16m         Normal    Started                       pod/make-secrets-8m24h                                           Container started
+website              16m         Normal    Pulled                        pod/make-secrets-8m24h                                           Successfully pulled image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" in 3.36s (3.36s including waiting). Image size: 85985521 bytes.
+website              16m         Normal    Completed                     job/make-secrets                                                 Job completed
+website              16m         Normal    CreatingPodDisruptionBudget   cluster/database-a                                               Creating PodDisruptionBudget database-a-primary
+argocd               16m         Normal    ResourceUpdated               application/website                                              Updated health status: Unknown -> Progressing (Caused by postgresql.cnpg.io/Cluster:website/database-a)
+website              16m         Normal    CreatingServiceAccount        cluster/database-a                                               Creating ServiceAccount
+argocd               16m         Normal    ResourceUpdated               application/website                                              Updated health status: Progressing -> Unknown (Caused by postgresql.cnpg.io/Cluster:website/database-a)
+argocd               16m         Normal    ResourceUpdated               application/website                                              Updated health status: Healthy -> Progressing (Caused by postgresql.cnpg.io/Cluster:website/database-a)
+website              16m         Normal    CreatingRole                  cluster/database-a                                               Creating Cluster Role
+website              16m         Normal    CreatingInstance              cluster/database-a                                               Primary instance (initdb)
+website              16m         Normal    NoPods                        poddisruptionbudget/database-a-primary                           No matching pods found
+website              16m         Normal    WaitForFirstConsumer          persistentvolumeclaim/database-a-1                               waiting for first consumer to be created before binding
+local-path-storage   16m         Normal    Pulled                        pod/helper-pod-create-pvc-44a10f20-310a-427e-bac3-6b7f3d83b8fa   Container image "docker.io/kindest/local-path-helper:v20260131-7181c60a" already present on machine and can be accessed by the pod
+website              16m         Normal    ExternalProvisioning          persistentvolumeclaim/database-a-1                               Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+local-path-storage   16m         Normal    Created                       pod/helper-pod-create-pvc-44a10f20-310a-427e-bac3-6b7f3d83b8fa   Container created
+local-path-storage   16m         Normal    Started                       pod/helper-pod-create-pvc-44a10f20-310a-427e-bac3-6b7f3d83b8fa   Container started
+website              16m         Normal    Provisioning                  persistentvolumeclaim/database-a-1                               External provisioner is provisioning volume for claim "website/database-a-1"
+website              16m         Normal    ProvisioningSucceeded         persistentvolumeclaim/database-a-1                               Successfully provisioned volume pvc-44a10f20-310a-427e-bac3-6b7f3d83b8fa
+website              16m         Normal    Scheduled                     pod/database-a-1                                                 Successfully assigned website/database-a-1 to live-worker2
+website              16m         Normal    Pulling                       pod/database-a-1                                                 Pulling image "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0"
+website              16m         Normal    Started                       pod/database-a-1                                                 Container started
+website              16m         Normal    Pulled                        pod/database-a-1                                                 Successfully pulled image "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0" in 2.016s (2.016s including waiting). Image size: 40530578 bytes.
+website              16m         Normal    Created                       pod/database-a-1                                                 Container created
+website              16m         Normal    Pulling                       pod/database-a-1                                                 Pulling image "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.16.0"
+website              16m         Normal    Pulled                        pod/database-a-1                                                 Successfully pulled image "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.16.0" in 3.967s (3.967s including waiting). Image size: 107433915 bytes.
+website              16m         Normal    Created                       pod/database-a-1                                                 Container created
+website              16m         Normal    Started                       pod/database-a-1                                                 Container started
+website              16m         Normal    Pulling                       pod/database-a-1                                                 Pulling image "ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie"
+website              15m         Normal    Started                       pod/database-a-1                                                 Container started
+website              15m         Normal    Pulled                        pod/database-a-1                                                 Successfully pulled image "ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie" in 3.156s (3.156s including waiting). Image size: 82925698 bytes.
+website              15m         Normal    Created                       pod/database-a-1                                                 Container created
+website              15m         Normal    Pulled                        pod/database-a-1                                                 Container image "ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie" already present on machine and can be accessed by the pod
+website              15m         Normal    Created                       pod/database-a-1                                                 Container created
+website              15m         Normal    Started                       pod/database-a-1                                                 Container started
+local-path-storage   15m         Normal    Started                       pod/helper-pod-create-pvc-9bc0024e-c93a-43f7-b2f5-5d80272b8903   Container started
+local-path-storage   15m         Normal    Created                       pod/helper-pod-create-pvc-9bc0024e-c93a-43f7-b2f5-5d80272b8903   Container created
+local-path-storage   15m         Normal    Pulled                        pod/helper-pod-create-pvc-9bc0024e-c93a-43f7-b2f5-5d80272b8903   Container image "docker.io/kindest/local-path-helper:v20260131-7181c60a" already present on machine and can be accessed by the pod
+website              15m         Normal    CreatingInstance              cluster/database-a                                               Creating instance database-a-2
+website              15m         Normal    WaitForFirstConsumer          persistentvolumeclaim/database-a-2                               waiting for first consumer to be created before binding
+website              15m         Normal    Provisioning                  persistentvolumeclaim/database-a-2                               External provisioner is provisioning volume for claim "website/database-a-2"
+website              15m         Normal    ProvisioningSucceeded         persistentvolumeclaim/database-a-2                               Successfully provisioned volume pvc-9bc0024e-c93a-43f7-b2f5-5d80272b8903
+website              15m         Normal    ExternalProvisioning          persistentvolumeclaim/database-a-2                               Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+website              15m         Normal    Pulled                        pod/database-a-2                                                 Container image "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0" already present on machine and can be accessed by the pod
+website              15m         Normal    Scheduled                     pod/database-a-2                                                 Successfully assigned website/database-a-2 to live-worker
+website              15m         Normal    Created                       pod/database-a-2                                                 Container created
+website              15m         Normal    Started                       pod/database-a-2                                                 Container started
+website              15m         Normal    Created                       pod/database-a-2                                                 Container created
+website              15m         Normal    Pulled                        pod/database-a-2                                                 Container image "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.16.0" already present on machine and can be accessed by the pod
+website              15m         Normal    Started                       pod/database-a-2                                                 Container started
+website              15m         Normal    Pulling                       pod/database-a-2                                                 Pulling image "ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie"
+website              15m         Normal    Created                       pod/database-a-2                                                 Container created
+website              15m         Normal    Started                       pod/database-a-2                                                 Container started
+website              15m         Normal    Pulled                        pod/database-a-2                                                 Successfully pulled image "ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie" in 2.872s (2.872s including waiting). Image size: 82925698 bytes.
+website              15m         Normal    Pulled                        pod/database-a-2                                                 Container image "ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie" already present on machine and can be accessed by the pod
+website              15m         Normal    Started                       pod/database-a-2                                                 Container started
+website              15m         Normal    Created                       pod/database-a-2                                                 Container created
+website              15m         Warning   Unhealthy                     pod/database-a-2                                                 Startup probe failed: Get "https://10.244.1.16:8000/startupz": dial tcp 10.244.1.16:8000: connect: connection refused
+argocd               15m         Normal    ResourceUpdated               application/website                                              Updated health status: Progressing -> Healthy
+website              15m         Normal    SuccessfulCreate              job/change-tables                                                Created pod: change-tables-bkt4j
+website              15m         Normal    Pulling                       pod/change-tables-bkt4j                                          Pulling image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff"
+website              15m         Normal    Scheduled                     pod/change-tables-bkt4j                                          Successfully assigned website/change-tables-bkt4j to live-worker3
+website              15m         Normal    Started                       pod/change-tables-bkt4j                                          Container started
+website              15m         Normal    Created                       pod/change-tables-bkt4j                                          Container created
+website              15m         Normal    Pulled                        pod/change-tables-bkt4j                                          Successfully pulled image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" in 3.038s (3.038s including waiting). Image size: 85985521 bytes.
+website              15m         Normal    Completed                     job/change-tables                                                Job completed
+gateway              15m         Normal    Scheduled                     pod/envoy-website-gateway-6d460f88-795494d9bb-qt8dd              Successfully assigned gateway/envoy-website-gateway-6d460f88-795494d9bb-qt8dd to live-worker
+website              15m         Normal    NewReplicaSetCreated          rollout/website                                                  Created ReplicaSet website-74fb55d98 (revision 1)
+argocd               15m         Normal    ResourceUpdated               application/website                                              Updated health status: Healthy -> Progressing (Caused by gateway.networking.k8s.io/HTTPRoute:website/ask-for-a-version, gateway.networking.k8s.io/Gateway:website/gateway)
+gateway              15m         Normal    ScalingReplicaSet             deployment/envoy-website-gateway-6d460f88                        Scaled up replica set envoy-website-gateway-6d460f88-795494d9bb from 0 to 2
+gateway              15m         Normal    SuccessfulCreate              replicaset/envoy-website-gateway-6d460f88-795494d9bb             Created pod: envoy-website-gateway-6d460f88-795494d9bb-qt8dd
+gateway              15m         Normal    SuccessfulCreate              replicaset/envoy-website-gateway-6d460f88-795494d9bb             Created pod: envoy-website-gateway-6d460f88-795494d9bb-lxxkq
+website              15m         Normal    RolloutNotCompleted           rollout/website                                                  Rollout not completed, started update to revision 1 (74fb55d98)
+website              15m         Normal    RolloutUpdated                rollout/website                                                  Rollout updated to revision 1
+gateway              15m         Normal    Scheduled                     pod/envoy-website-gateway-6d460f88-795494d9bb-lxxkq              Successfully assigned gateway/envoy-website-gateway-6d460f88-795494d9bb-lxxkq to live-worker3
+website              15m         Normal    RolloutAddedToInformer        rollout/website                                                  Rollout resource added to informer: website/website
+website              15m         Normal    SuccessfulCreate              replicaset/website-74fb55d98                                     Created pod: website-74fb55d98-hll7t
+website              15m         Normal    Started                       pod/website-74fb55d98-hll7t                                      Container started
+gateway              15m         Normal    Pulling                       pod/envoy-website-gateway-6d460f88-795494d9bb-lxxkq              Pulling image "docker.io/envoyproxy/envoy:distroless-v1.40.2@sha256:09ca6f2140a61ad8df11779a4a30d52b48433d444466328494f9188c9c35eded"
+website              15m         Normal    Created                       pod/website-74fb55d98-hll7t                                      Container created
+gateway              15m         Normal    Pulling                       pod/envoy-website-gateway-6d460f88-795494d9bb-qt8dd              Pulling image "docker.io/envoyproxy/envoy:distroless-v1.40.2@sha256:09ca6f2140a61ad8df11779a4a30d52b48433d444466328494f9188c9c35eded"
+website              15m         Normal    Pulled                        pod/website-74fb55d98-hll7t                                      Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              15m         Normal    Scheduled                     pod/website-74fb55d98-hll7t                                      Successfully assigned website/website-74fb55d98-hll7t to live-worker3
+website              15m         Normal    ScalingReplicaSet             rollout/website                                                  Scaled up ReplicaSet website-74fb55d98 (revision 1) from 0 to 1
+website              15m         Normal    RolloutCompleted              rollout/website                                                  Rollout completed update to revision 1 (74fb55d98): Initial deploy
+gateway              15m         Normal    Created                       pod/envoy-website-gateway-6d460f88-795494d9bb-qt8dd              Container created
+website              15m         Normal    SwitchService                 rollout/website                                                  Switched selector for service 'website' from '' to '74fb55d98'
+gateway              15m         Normal    Started                       pod/envoy-website-gateway-6d460f88-795494d9bb-qt8dd              Container started
+gateway              15m         Normal    Pulled                        pod/envoy-website-gateway-6d460f88-795494d9bb-qt8dd              Container image "docker.io/envoyproxy/gateway:v1.10.1" already present on machine and can be accessed by the pod
+gateway              15m         Normal    Pulled                        pod/envoy-website-gateway-6d460f88-795494d9bb-qt8dd              Successfully pulled image "docker.io/envoyproxy/envoy:distroless-v1.40.2@sha256:09ca6f2140a61ad8df11779a4a30d52b48433d444466328494f9188c9c35eded" in 2.399s (2.399s including waiting). Image size: 44052228 bytes.
+gateway              15m         Normal    Started                       pod/envoy-website-gateway-6d460f88-795494d9bb-qt8dd              Container started
+gateway              15m         Normal    Pulled                        pod/envoy-website-gateway-6d460f88-795494d9bb-lxxkq              Successfully pulled image "docker.io/envoyproxy/envoy:distroless-v1.40.2@sha256:09ca6f2140a61ad8df11779a4a30d52b48433d444466328494f9188c9c35eded" in 2.522s (2.522s including waiting). Image size: 44052228 bytes.
+gateway              15m         Normal    Pulling                       pod/envoy-website-gateway-6d460f88-795494d9bb-lxxkq              Pulling image "docker.io/envoyproxy/gateway:v1.10.1"
+website              15m         Normal    SwitchService                 rollout/website                                                  Switched selector for service 'website-new' from '' to '74fb55d98'
+website              15m         Normal    TrafficWeightUpdated          rollout/website                                                  Traffic weight updated to 0
+gateway              15m         Normal    Created                       pod/envoy-website-gateway-6d460f88-795494d9bb-lxxkq              Container created
+gateway              15m         Normal    Started                       pod/envoy-website-gateway-6d460f88-795494d9bb-lxxkq              Container started
+gateway              15m         Normal    Created                       pod/envoy-website-gateway-6d460f88-795494d9bb-qt8dd              Container created
+gateway              15m         Normal    Created                       pod/envoy-website-gateway-6d460f88-795494d9bb-lxxkq              Container created
+gateway              15m         Normal    Pulled                        pod/envoy-website-gateway-6d460f88-795494d9bb-lxxkq              Successfully pulled image "docker.io/envoyproxy/gateway:v1.10.1" in 2.348s (2.348s including waiting). Image size: 77606980 bytes.
+gateway              15m         Normal    Started                       pod/envoy-website-gateway-6d460f88-795494d9bb-lxxkq              Container started
+website              15m         Normal    SuccessfulCreate              replicaset/website-74fb55d98                                     Created pod: website-74fb55d98-7s6wv
+website              15m         Normal    Pulling                       pod/website-74fb55d98-7s6wv                                      Pulling image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff"
+website              15m         Normal    Created                       pod/website-74fb55d98-qfb6x                                      Container created
+website              15m         Normal    ScalingReplicaSet             rollout/website                                                  Scaled up ReplicaSet website-74fb55d98 (revision 1) from 1 to 3
+argocd               15m         Normal    ResourceUpdated               application/website                                              Updated health status: Progressing -> Healthy
+website              15m         Normal    SuccessfulRescale             horizontalpodautoscaler/website                                  New size: 3; reason: Current number of replicas below Spec.MinReplicas
+website              15m         Normal    Pulled                        pod/website-74fb55d98-qfb6x                                      Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              15m         Normal    SuccessfulCreate              replicaset/website-74fb55d98                                     Created pod: website-74fb55d98-qfb6x
+website              15m         Normal    Scheduled                     pod/website-74fb55d98-7s6wv                                      Successfully assigned website/website-74fb55d98-7s6wv to live-worker2
+website              15m         Normal    BackupSchedule                scheduledbackup/nightly-a                                        Next backup scheduled by 2026-12-30 03:00:00 +0000 UTC
+website              15m         Normal    BackupSchedule                scheduledbackup/nightly-a                                        Scheduled immediate backup now: 2026-12-29 09:03:58.621633495 +0000 UTC m=+272.736670246
+website              15m         Normal    Scheduled                     pod/website-74fb55d98-qfb6x                                      Successfully assigned website/website-74fb55d98-qfb6x to live-worker
+argocd               15m         Normal    OperationCompleted            application/website                                              Sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+argocd               15m         Normal    ResourceUpdated               application/website                                              Updated health status: Healthy -> Progressing (Caused by argoproj.io/Rollout:website/website)
+website              15m         Normal    Started                       pod/website-74fb55d98-qfb6x                                      Container started
+website              15m         Normal    Starting                      backup/nightly-a-20261229090358                                  Starting backup for cluster database-a
+website              15m         Normal    Starting                      backup/nightly-a-20261229090358                                  Backup started
+argocd               15m         Normal    OperationStarted              application/website                                              Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+website              15m         Warning   Unhealthy                     pod/website-74fb55d98-qfb6x                                      Startup probe failed: Get "http://10.244.1.18:3000/api/ready": dial tcp 10.244.1.18:3000: connect: connection refused
+website              15m         Normal    Pulled                        pod/can-it-start-29975584-4pm7p                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              15m         Normal    Scheduled                     pod/can-it-start-29975584-4pm7p                                  Successfully assigned website/can-it-start-29975584-4pm7p to live-worker3
+website              15m         Normal    Created                       pod/can-it-start-29975584-4pm7p                                  Container created
+website              15m         Normal    SuccessfulCreate              cronjob/can-it-start                                             Created job can-it-start-29975584
+argocd               15m         Normal    OperationCompleted            application/website                                              Partial sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+website              15m         Normal    SuccessfulCreate              job/can-it-start-29975584                                        Created pod: can-it-start-29975584-4pm7p
+argocd               14m         Normal    ResourceUpdated               application/website                                              Updated sync status: OutOfSync -> Synced
+website              14m         Normal    Started                       pod/can-it-start-29975584-4pm7p                                  Container started
+website              14m         Normal    Pulled                        pod/website-74fb55d98-7s6wv                                      Successfully pulled image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" in 6.278s (6.278s including waiting). Image size: 85985521 bytes.
+website              14m         Normal    Created                       pod/website-74fb55d98-7s6wv                                      Container created
+website              14m         Normal    Started                       pod/website-74fb55d98-7s6wv                                      Container started
+website              14m         Warning   Unhealthy                     pod/website-74fb55d98-7s6wv                                      Startup probe failed: Get "http://10.244.3.13:3000/api/ready": dial tcp 10.244.3.13:3000: connect: connection refused
+argocd               14m         Normal    ResourceUpdated               application/made-up-work                                         Updated sync status:  -> OutOfSync
+website              14m         Normal    Scheduled                     pod/made-up-work-dgr9p                                           Successfully assigned website/made-up-work-dgr9p to live-worker3
+argocd               14m         Normal    ResourceUpdated               application/website                                              Updated health status: Progressing -> Healthy
+argocd               14m         Normal    OperationCompleted            application/system                                               Sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+argocd               14m         Normal    ResourceUpdated               application/system                                               Updated health status: Healthy -> Progressing (Caused by argoproj.io/Application:argocd/made-up-work)
+argocd               14m         Normal    ResourceUpdated               application/system                                               Updated sync status: OutOfSync -> Synced
+argocd               14m         Normal    ResourceUpdated               application/system                                               Updated health status: Progressing -> Healthy
+website              14m         Normal    Completed                     job/can-it-start-29975584                                        Job completed
+argocd               14m         Normal    OperationStarted              application/made-up-work                                         Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+argocd               14m         Normal    ResourceUpdated               application/made-up-work                                         Updated health status:  -> Missing
+argocd               14m         Normal    OperationCompleted            application/made-up-work                                         Sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+argocd               14m         Normal    OperationStarted              application/made-up-work                                         Initiated automated sync to 'c5fd1de159ebb03ee676bf9366d468eb42f27ca7'
+argocd               14m         Normal    ResourceUpdated               application/made-up-work                                         Updated health status: Missing -> Progressing (Caused by batch/Job:website/made-up-work)
+argocd               14m         Normal    ResourceUpdated               application/made-up-work                                         Updated sync status: OutOfSync -> Synced
+website              14m         Normal    SawCompletedJob               cronjob/can-it-start                                             Saw completed job: can-it-start-29975584, condition: Complete
+website              14m         Normal    SuccessfulCreate              job/made-up-work                                                 Created pod: made-up-work-dgr9p
+argocd               14m         Normal    OperationCompleted            application/made-up-work                                         Partial sync operation to c5fd1de159ebb03ee676bf9366d468eb42f27ca7 succeeded
+website              14m         Normal    SuccessfulCreate              job/made-up-work                                                 Created pod: made-up-work-zpwqr
+argocd               14m         Normal    ResourceUpdated               application/made-up-work                                         Updated health status: Missing -> Progressing (Caused by batch/Job:website/made-up-work)
+argocd               14m         Normal    ResourceUpdated               application/made-up-work                                         Updated sync status: OutOfSync -> Synced
+website              14m         Normal    Pulling                       pod/made-up-work-dgr9p                                           Pulling image "ghcr.io/sridharshini2030/field-service-made-up-work:a3fa0ff"
+argocd               14m         Normal    ResourceUpdated               application/made-up-work                                         Updated health status: Progressing -> Missing
+argocd               14m         Normal    ResourceUpdated               application/made-up-work                                         Updated sync status: Synced -> OutOfSync
+website              14m         Normal    Scheduled                     pod/made-up-work-zpwqr                                           Successfully assigned website/made-up-work-zpwqr to live-worker2
+website              14m         Normal    Pulling                       pod/made-up-work-zpwqr                                           Pulling image "ghcr.io/sridharshini2030/field-service-made-up-work:a3fa0ff"
+website              14m         Normal    Completed                     backup/nightly-a-20261229090358                                  Backup completed
+website              14m         Normal    Pulled                        pod/made-up-work-zpwqr                                           Successfully pulled image "ghcr.io/sridharshini2030/field-service-made-up-work:a3fa0ff" in 3.02s (3.02s including waiting). Image size: 52225182 bytes.
+website              14m         Normal    Created                       pod/made-up-work-zpwqr                                           Container created
+website              14m         Normal    Started                       pod/made-up-work-zpwqr                                           Container started
+website              14m         Normal    Created                       pod/made-up-work-dgr9p                                           Container created
+website              14m         Normal    Pulled                        pod/made-up-work-dgr9p                                           Successfully pulled image "ghcr.io/sridharshini2030/field-service-made-up-work:a3fa0ff" in 2.917s (2.917s including waiting). Image size: 52225182 bytes.
+website              14m         Normal    Started                       pod/made-up-work-dgr9p                                           Container started
+website              14m         Normal    Killing                       pod/made-up-work-dgr9p                                           Stopping container made-up-work
+website              14m         Normal    SuccessfulCreate              job/can-it-start-29975585                                        Created pod: can-it-start-29975585-5t2kv
+website              14m         Normal    Started                       pod/can-it-start-29975585-5t2kv                                  Container started
+website              14m         Normal    SuccessfulCreate              cronjob/can-it-start                                             Created job can-it-start-29975585
+website              14m         Normal    Scheduled                     pod/can-it-start-29975585-5t2kv                                  Successfully assigned website/can-it-start-29975585-5t2kv to live-worker3
+website              14m         Normal    Pulled                        pod/can-it-start-29975585-5t2kv                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              14m         Normal    Created                       pod/can-it-start-29975585-5t2kv                                  Container created
+website              13m         Normal    Completed                     job/can-it-start-29975585                                        Job completed
+website              13m         Normal    SuccessfulDelete              cronjob/can-it-start                                             Deleted job can-it-start-29975584
+website              13m         Normal    SawCompletedJob               cronjob/can-it-start                                             Saw completed job: can-it-start-29975585, condition: Complete
+website              13m         Normal    Created                       pod/can-it-start-29975586-slrgd                                  Container created
+website              13m         Normal    SuccessfulCreate              cronjob/can-it-start                                             Created job can-it-start-29975586
+website              13m         Normal    Scheduled                     pod/can-it-start-29975586-slrgd                                  Successfully assigned website/can-it-start-29975586-slrgd to live-worker3
+website              13m         Normal    Pulled                        pod/can-it-start-29975586-slrgd                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              13m         Normal    Started                       pod/can-it-start-29975586-slrgd                                  Container started
+website              13m         Normal    SuccessfulCreate              job/can-it-start-29975586                                        Created pod: can-it-start-29975586-slrgd
+website              12m         Normal    SawCompletedJob               cronjob/can-it-start                                             Saw completed job: can-it-start-29975586, condition: Complete
+website              12m         Normal    SuccessfulDelete              cronjob/can-it-start                                             Deleted job can-it-start-29975585
+website              12m         Normal    Completed                     job/can-it-start-29975586                                        Job completed
+website              12m         Normal    Created                       pod/can-it-start-29975587-ksb8x                                  Container created
+website              12m         Normal    SuccessfulCreate              cronjob/can-it-start                                             Created job can-it-start-29975587
+website              12m         Normal    Scheduled                     pod/can-it-start-29975587-ksb8x                                  Successfully assigned website/can-it-start-29975587-ksb8x to live-worker3
+website              12m         Normal    Started                       pod/can-it-start-29975587-ksb8x                                  Container started
+website              12m         Normal    SuccessfulCreate              job/can-it-start-29975587                                        Created pod: can-it-start-29975587-ksb8x
+website              12m         Normal    Pulled                        pod/can-it-start-29975587-ksb8x                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              11m         Normal    SawCompletedJob               cronjob/can-it-start                                             Saw completed job: can-it-start-29975587, condition: Complete
+website              11m         Normal    Completed                     job/can-it-start-29975587                                        Job completed
+website              11m         Normal    SuccessfulDelete              cronjob/can-it-start                                             Deleted job can-it-start-29975586
+website              11m         Normal    Scheduled                     pod/can-it-start-29975588-s5lkg                                  Successfully assigned website/can-it-start-29975588-s5lkg to live-worker3
+website              11m         Normal    Started                       pod/can-it-start-29975588-s5lkg                                  Container started
+website              11m         Normal    SuccessfulCreate              job/can-it-start-29975588                                        Created pod: can-it-start-29975588-s5lkg
+website              11m         Normal    Created                       pod/can-it-start-29975588-s5lkg                                  Container created
+website              11m         Normal    Pulled                        pod/can-it-start-29975588-s5lkg                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              11m         Normal    SuccessfulCreate              cronjob/can-it-start                                             Created job can-it-start-29975588
+website              10m         Normal    SuccessfulDelete              cronjob/can-it-start                                             Deleted job can-it-start-29975587
+website              10m         Normal    SawCompletedJob               cronjob/can-it-start                                             Saw completed job: can-it-start-29975588, condition: Complete
+website              10m         Normal    Completed                     job/can-it-start-29975588                                        Job completed
+website              10m         Normal    SuccessfulCreate              cronjob/can-it-start                                             Created job can-it-start-29975589
+website              10m         Normal    Scheduled                     pod/can-it-start-29975589-mlwhz                                  Successfully assigned website/can-it-start-29975589-mlwhz to live-worker3
+website              10m         Normal    Pulled                        pod/can-it-start-29975589-mlwhz                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              10m         Normal    Created                       pod/can-it-start-29975589-mlwhz                                  Container created
+website              10m         Normal    Started                       pod/can-it-start-29975589-mlwhz                                  Container started
+website              10m         Normal    SuccessfulCreate              job/can-it-start-29975589                                        Created pod: can-it-start-29975589-mlwhz
+website              9m58s       Normal    SuccessfulDelete              cronjob/can-it-start                                             Deleted job can-it-start-29975588
+website              9m58s       Normal    SawCompletedJob               cronjob/can-it-start                                             Saw completed job: can-it-start-29975589, condition: Complete
+website              9m58s       Normal    Completed                     job/can-it-start-29975589                                        Job completed
+website              9m          Normal    Started                       pod/can-it-start-29975590-cdhxx                                  Container started
+website              9m          Normal    SuccessfulCreate              cronjob/can-it-start                                             Created job can-it-start-29975590
+website              9m          Normal    Created                       pod/can-it-start-29975590-cdhxx                                  Container created
+website              9m          Normal    Pulled                        pod/can-it-start-29975590-cdhxx                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              9m          Normal    Scheduled                     pod/can-it-start-29975590-cdhxx                                  Successfully assigned website/can-it-start-29975590-cdhxx to live-worker3
+website              9m          Normal    SuccessfulCreate              job/can-it-start-29975590                                        Created pod: can-it-start-29975590-cdhxx
+website              8m58s       Normal    Completed                     job/can-it-start-29975590                                        Job completed
+website              8m58s       Normal    SawCompletedJob               cronjob/can-it-start                                             Saw completed job: can-it-start-29975590, condition: Complete
+website              8m58s       Normal    SuccessfulDelete              cronjob/can-it-start                                             Deleted job can-it-start-29975589
+website              8m          Normal    Pulled                        pod/can-it-start-29975591-p6rkc                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              8m          Normal    SuccessfulCreate              job/can-it-start-29975591                                        Created pod: can-it-start-29975591-p6rkc
+website              8m          Normal    SuccessfulCreate              cronjob/can-it-start                                             Created job can-it-start-29975591
+website              8m          Normal    Started                       pod/can-it-start-29975591-p6rkc                                  Container started
+website              8m          Normal    Created                       pod/can-it-start-29975591-p6rkc                                  Container created
+website              8m          Normal    Scheduled                     pod/can-it-start-29975591-p6rkc                                  Successfully assigned website/can-it-start-29975591-p6rkc to live-worker3
+website              7m57s       Normal    Completed                     job/can-it-start-29975591                                        Job completed
+website              7m57s       Normal    SuccessfulDelete              cronjob/can-it-start                                             Deleted job can-it-start-29975590
+website              7m57s       Normal    SawCompletedJob               cronjob/can-it-start                                             Saw completed job: can-it-start-29975591, condition: Complete
+website              7m          Normal    Scheduled                     pod/can-it-start-29975592-6svhx                                  Successfully assigned website/can-it-start-29975592-6svhx to live-worker3
+website              7m          Normal    Pulled                        pod/can-it-start-29975592-6svhx                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              7m          Normal    Created                       pod/can-it-start-29975592-6svhx                                  Container created
+website              7m          Normal    Started                       pod/can-it-start-29975592-6svhx                                  Container started
+website              7m          Normal    SuccessfulCreate              job/can-it-start-29975592                                        Created pod: can-it-start-29975592-6svhx
+website              6m57s       Normal    Completed                     job/can-it-start-29975592                                        Job completed
+website              6m          Normal    Pulled                        pod/can-it-start-29975593-fhh84                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              6m          Normal    Created                       pod/can-it-start-29975593-fhh84                                  Container created
+website              6m          Normal    Started                       pod/can-it-start-29975593-fhh84                                  Container started
+website              6m          Normal    SuccessfulCreate              job/can-it-start-29975593                                        Created pod: can-it-start-29975593-fhh84
+website              6m          Normal    Scheduled                     pod/can-it-start-29975593-fhh84                                  Successfully assigned website/can-it-start-29975593-fhh84 to live-worker3
+website              5m57s       Normal    Completed                     job/can-it-start-29975593                                        Job completed
+website              5m          Normal    Created                       pod/can-it-start-29975594-cg6zl                                  Container created
+website              5m          Normal    Started                       pod/can-it-start-29975594-cg6zl                                  Container started
+website              5m          Normal    SuccessfulCreate              job/can-it-start-29975594                                        Created pod: can-it-start-29975594-cg6zl
+website              5m          Normal    Pulled                        pod/can-it-start-29975594-cg6zl                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              5m          Normal    Scheduled                     pod/can-it-start-29975594-cg6zl                                  Successfully assigned website/can-it-start-29975594-cg6zl to live-worker3
+website              4m57s       Normal    SuccessfulDelete              cronjob/can-it-start                                             (combined from similar events): Deleted job can-it-start-29975593
+website              4m57s       Normal    Completed                     job/can-it-start-29975594                                        Job completed
+website              4m          Normal    Started                       pod/can-it-start-29975595-m79mg                                  Container started
+website              4m          Normal    Created                       pod/can-it-start-29975595-m79mg                                  Container created
+website              4m          Normal    SuccessfulCreate              job/can-it-start-29975595                                        Created pod: can-it-start-29975595-m79mg
+website              4m          Normal    Pulled                        pod/can-it-start-29975595-m79mg                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              4m          Normal    Scheduled                     pod/can-it-start-29975595-m79mg                                  Successfully assigned website/can-it-start-29975595-m79mg to live-worker3
+website              3m58s       Normal    Completed                     job/can-it-start-29975595                                        Job completed
+website              3m          Normal    Scheduled                     pod/can-it-start-29975596-bsjn4                                  Successfully assigned website/can-it-start-29975596-bsjn4 to live-worker3
+website              3m          Normal    Pulled                        pod/can-it-start-29975596-bsjn4                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              3m          Normal    Created                       pod/can-it-start-29975596-bsjn4                                  Container created
+website              3m          Normal    Started                       pod/can-it-start-29975596-bsjn4                                  Container started
+website              3m          Normal    SuccessfulCreate              job/can-it-start-29975596                                        Created pod: can-it-start-29975596-bsjn4
+website              2m58s       Normal    Completed                     job/can-it-start-29975596                                        Job completed
+website              2m          Normal    Pulled                        pod/can-it-start-29975597-qt5xq                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              2m          Normal    Started                       pod/can-it-start-29975597-qt5xq                                  Container started
+website              2m          Normal    Created                       pod/can-it-start-29975597-qt5xq                                  Container created
+website              2m          Normal    Scheduled                     pod/can-it-start-29975597-qt5xq                                  Successfully assigned website/can-it-start-29975597-qt5xq to live-worker3
+website              2m          Normal    SuccessfulCreate              job/can-it-start-29975597                                        Created pod: can-it-start-29975597-qt5xq
+website              117s        Normal    Completed                     job/can-it-start-29975597                                        Job completed
+website              60s         Normal    Started                       pod/can-it-start-29975598-sk7jh                                  Container started
+website              60s         Normal    SuccessfulCreate              job/can-it-start-29975598                                        Created pod: can-it-start-29975598-sk7jh
+website              60s         Normal    Created                       pod/can-it-start-29975598-sk7jh                                  Container created
+website              60s         Normal    Pulled                        pod/can-it-start-29975598-sk7jh                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              60s         Normal    Scheduled                     pod/can-it-start-29975598-sk7jh                                  Successfully assigned website/can-it-start-29975598-sk7jh to live-worker3
+website              58s         Normal    Completed                     job/can-it-start-29975598                                        Job completed
+website              0s          Normal    Started                       pod/can-it-start-29975599-vzlvc                                  Container started
+website              0s          Normal    Created                       pod/can-it-start-29975599-vzlvc                                  Container created
+website              0s          Normal    Pulled                        pod/can-it-start-29975599-vzlvc                                  Container image "ghcr.io/sridharshini2030/field-service-website:a3fa0ff" already present on machine and can be accessed by the pod
+website              0s          Normal    Scheduled                     pod/can-it-start-29975599-vzlvc                                  Successfully assigned website/can-it-start-29975599-vzlvc to live-worker3
+website              0s          Normal    SuccessfulCreate              job/can-it-start-29975599                                        Created pod: can-it-start-29975599-vzlvc
