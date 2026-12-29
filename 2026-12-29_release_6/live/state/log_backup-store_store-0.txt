@@ -1,0 +1,400 @@
+[pod/store-0/store] I1229 09:10:58.382981 filer_grpc_server_sub_meta.go:1285  + s3@@ local subscribe /etc/ from {Time:2026-12-29 09:10:58.353184055 +0000 UTC Offset:-7 IsOffsetBased:false} clientId:795639998
+[pod/store-0/store] I1229 09:10:58.383148 s3.go:1001 Start Lance Namespace Server at http://0.0.0.0:9101
+[pod/store-0/store] I1229 09:10:58.383335 masterclient.go:741 + master@127.0.0.1:9333 noticed .master 127.0.0.1:9333.19333
+[pod/store-0/store] I1229 09:10:58.383733 grpc_client_server.go:174 gRPC also listening on Unix socket /tmp/seaweedfs-s3-grpc-18333.sock
+[pod/store-0/store] I1229 09:10:58.383758 s3.go:644 Start Seaweed S3 API Server 30GB 4.59 60e76eee9 at http port 8333
+[pod/store-0/store] I1229 09:10:58.389157 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 09:10:58.463944 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 09:10:59.389690 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 09:11:00.392778 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 09:11:01.397180 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 09:11:01.397404 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 09:11:01.397478 filer_server.go:693 127.0.0.1:8888 embedded master minted a fresh topology id; shortening the empty-scan confirm
+[pod/store-0/store] I1229 09:11:02.398602 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 09:11:03.403367 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 09:11:04.404166 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 09:11:05.404944 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 09:11:05.405238 master_client.go:27 the cluster has 0 filers
+[pod/store-0/store] I1229 09:11:05.405328 master_grpc_server.go:1047 + client .filer@127.0.0.1:8888.18888
+[pod/store-0/store] I1229 09:11:05.405470 masterclient.go:741 + s3@127.0.0.1:18333 noticed .filer 127.0.0.1:8888.18888
+[pod/store-0/store] I1229 09:11:05.405494 masterclient.go:741 + filer@127.0.0.1:8888 noticed .filer 127.0.0.1:8888.18888
+[pod/store-0/store] I1229 09:11:05.405508 masterclient.go:741 + filer@127.0.0.1:8888 noticed .filer 127.0.0.1:8888.18888
+[pod/store-0/store] I1229 09:11:05.405623 masterclient.go:741 + master@127.0.0.1:9333 noticed .filer 127.0.0.1:8888.18888
+[pod/store-0/store] I1229 09:11:06.406438 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798535466406390561: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:11:06.406754 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798535466406390561: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:11:06.406775 filer.go:377 LockRing: applying master ring update v1798535466406390561: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:11:06.406864 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798535466406390561: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:11:30.644903 master_grpc_server_volume.go:225 volume grow &{Option:{"collection":"backups","replication":{},"ttl":{"Count":0,"Unit":0},"version":3} Count:0 Force:false Reason:grpc assign}
+[pod/store-0/store] I1229 09:11:30.650853 store.go:492 In dir /data (disk ID 0) adds volume:1 collection:backups replicaPlacement:000 ttl:
+[pod/store-0/store] I1229 09:11:30.652092 store.go:497 add volume 1 on disk ID 0
+[pod/store-0/store] I1229 09:11:30.652249 volume_grpc_client_to_master.go:721 volume server 127.0.0.1:8080 adds volume 1
+[pod/store-0/store] I1229 09:11:30.652514 volume_growth.go:502 Created Volume 1 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:11:30.652564 volume_growth.go:515 Registered Volume 1 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:11:30.656135 store.go:492 In dir /data (disk ID 0) adds volume:2 collection:backups replicaPlacement:000 ttl:
+[pod/store-0/store] I1229 09:11:30.656912 store.go:497 add volume 2 on disk ID 0
+[pod/store-0/store] I1229 09:11:30.657123 volume_grpc_client_to_master.go:721 volume server 127.0.0.1:8080 adds volume 2
+[pod/store-0/store] I1229 09:11:30.657245 volume_growth.go:502 Created Volume 2 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:11:30.657382 volume_growth.go:515 Registered Volume 2 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:11:30.661934 store.go:492 In dir /data (disk ID 0) adds volume:3 collection:backups replicaPlacement:000 ttl:
+[pod/store-0/store] I1229 09:11:30.662884 store.go:497 add volume 3 on disk ID 0
+[pod/store-0/store] I1229 09:11:30.663097 volume_growth.go:502 Created Volume 3 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:11:30.663128 volume_growth.go:515 Registered Volume 3 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:11:30.663609 volume_grpc_client_to_master.go:721 volume server 127.0.0.1:8080 adds volume 3
+[pod/store-0/store] I1229 09:11:30.666641 store.go:492 In dir /data (disk ID 0) adds volume:4 collection:backups replicaPlacement:000 ttl:
+[pod/store-0/store] I1229 09:11:30.667576 store.go:497 add volume 4 on disk ID 0
+[pod/store-0/store] I1229 09:11:30.667762 volume_growth.go:502 Created Volume 4 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:11:30.667789 volume_growth.go:515 Registered Volume 4 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:11:30.668668 volume_grpc_client_to_master.go:721 volume server 127.0.0.1:8080 adds volume 4
+[pod/store-0/store] I1229 09:11:30.674741 store.go:492 In dir /data (disk ID 0) adds volume:5 collection:backups replicaPlacement:000 ttl:
+[pod/store-0/store] I1229 09:11:30.682669 store.go:497 add volume 5 on disk ID 0
+[pod/store-0/store] I1229 09:11:30.682810 volume_grpc_client_to_master.go:721 volume server 127.0.0.1:8080 adds volume 5
+[pod/store-0/store] I1229 09:11:30.684084 volume_growth.go:502 Created Volume 5 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:11:30.686897 volume_growth.go:515 Registered Volume 5 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:11:30.693930 store.go:492 In dir /data (disk ID 0) adds volume:6 collection:backups replicaPlacement:000 ttl:
+[pod/store-0/store] I1229 09:11:30.697066 store.go:497 add volume 6 on disk ID 0
+[pod/store-0/store] I1229 09:11:30.697221 volume_grpc_client_to_master.go:721 volume server 127.0.0.1:8080 adds volume 6
+[pod/store-0/store] I1229 09:11:30.699002 volume_growth.go:502 Created Volume 6 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:11:30.699334 volume_growth.go:515 Registered Volume 6 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:11:30.703369 store.go:492 In dir /data (disk ID 0) adds volume:7 collection:backups replicaPlacement:000 ttl:
+[pod/store-0/store] I1229 09:11:30.704549 store.go:497 add volume 7 on disk ID 0
+[pod/store-0/store] I1229 09:11:30.704673 volume_grpc_client_to_master.go:721 volume server 127.0.0.1:8080 adds volume 7
+[pod/store-0/store] I1229 09:11:30.704909 volume_growth.go:502 Created Volume 7 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:11:30.704974 volume_growth.go:515 Registered Volume 7 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:11:36.406701 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798535496406669666: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:11:36.407007 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798535496406669666: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:11:36.407069 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798535496406669666: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:11:36.407227 filer.go:377 LockRing: applying master ring update v1798535496406669666: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:11:38.366196 lock_client.go:341 Lock owner changed from  to 127.0.0.1:8888.18888-s3-metrics
+[pod/store-0/store] I1229 09:11:57.368907 master_grpc_server_volume.go:225 volume grow &{Option:{"collection":"_meta","replication":{},"ttl":{"Count":0,"Unit":0},"version":3} Count:2 Force:false Reason:grpc assign}
+[pod/store-0/store] I1229 09:11:57.371134 store.go:492 In dir /data (disk ID 0) adds volume:8 collection:_meta replicaPlacement:000 ttl:
+[pod/store-0/store] I1229 09:11:57.371905 store.go:497 add volume 8 on disk ID 0
+[pod/store-0/store] I1229 09:11:57.371982 volume_grpc_client_to_master.go:721 volume server 127.0.0.1:8080 adds volume 8
+[pod/store-0/store] I1229 09:11:57.372116 volume_growth.go:502 Created Volume 8 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:11:57.372183 volume_growth.go:515 Registered Volume 8 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:11:57.374157 store.go:492 In dir /data (disk ID 0) adds volume:9 collection:_meta replicaPlacement:000 ttl:
+[pod/store-0/store] I1229 09:11:57.375421 store.go:497 add volume 9 on disk ID 0
+[pod/store-0/store] I1229 09:11:57.375493 volume_grpc_client_to_master.go:721 volume server 127.0.0.1:8080 adds volume 9
+[pod/store-0/store] I1229 09:11:57.375558 volume_growth.go:502 Created Volume 9 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:11:57.375597 volume_growth.go:515 Registered Volume 9 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:12:06.407341 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798535526407306976: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:12:06.407536 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798535526407306976: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:12:06.407573 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798535526407306976: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:12:06.407606 filer.go:377 LockRing: applying master ring update v1798535526407306976: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:12:36.408167 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798535556408128539: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:12:36.408427 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798535556408128539: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:12:36.408469 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798535556408128539: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:12:36.408479 filer.go:377 LockRing: applying master ring update v1798535556408128539: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:13:06.412658 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798535586409638376: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:13:06.413648 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798535586409638376: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:13:06.414027 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798535586409638376: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:13:06.415779 filer.go:377 LockRing: applying master ring update v1798535586409638376: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:13:36.410075 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798535616410032032: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:13:36.410301 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798535616410032032: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:13:36.410337 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798535616410032032: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:13:36.410354 filer.go:377 LockRing: applying master ring update v1798535616410032032: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:14:06.410879 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798535646410842695: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:14:06.411206 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798535646410842695: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:14:06.412043 filer.go:377 LockRing: applying master ring update v1798535646410842695: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:14:06.411232 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798535646410842695: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:14:36.414549 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798535676414511645: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:14:36.414785 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798535676414511645: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:14:36.414806 filer.go:377 LockRing: applying master ring update v1798535676414511645: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:14:36.415007 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798535676414511645: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:15:06.414682 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798535706414644366: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:15:06.415748 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798535706414644366: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:15:06.416310 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798535706414644366: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:15:06.417246 filer.go:377 LockRing: applying master ring update v1798535706414644366: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:15:36.415384 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798535736415345717: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:15:36.416800 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798535736415345717: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:15:36.416844 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798535736415345717: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:15:36.416855 filer.go:377 LockRing: applying master ring update v1798535736415345717: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:15:58.465952 master_client.go:27 the cluster has 1 filer
+[pod/store-0/store] I1229 09:16:06.415913 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798535766415875139: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:16:06.417154 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798535766415875139: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:16:06.417304 filer.go:377 LockRing: applying master ring update v1798535766415875139: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:16:06.417377 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798535766415875139: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:16:20.357056 store.go:492 In dir /data (disk ID 0) adds volume:10 collection:_meta replicaPlacement:000 ttl:
+[pod/store-0/store] I1229 09:16:20.365063 store.go:497 add volume 10 on disk ID 0
+[pod/store-0/store] I1229 09:16:20.365675 volume_growth.go:502 Created Volume 10 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:16:20.366109 volume_growth.go:515 Registered Volume 10 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:16:20.367296 volume_grpc_client_to_master.go:721 volume server 127.0.0.1:8080 adds volume 10
+[pod/store-0/store] I1229 09:16:20.371654 store.go:492 In dir /data (disk ID 0) adds volume:11 collection:_meta replicaPlacement:000 ttl:
+[pod/store-0/store] I1229 09:16:20.373093 store.go:497 add volume 11 on disk ID 0
+[pod/store-0/store] I1229 09:16:20.374741 volume_grpc_client_to_master.go:721 volume server 127.0.0.1:8080 adds volume 11
+[pod/store-0/store] I1229 09:16:20.375296 volume_growth.go:502 Created Volume 11 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:16:20.375604 volume_growth.go:515 Registered Volume 11 on topo:DefaultDataCenter:DefaultRack:127.0.0.1:8080
+[pod/store-0/store] I1229 09:16:36.417017 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798535796416977817: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:16:36.417259 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798535796416977817: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:16:36.417299 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798535796416977817: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:16:36.417310 filer.go:377 LockRing: applying master ring update v1798535796416977817: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:17:06.418149 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798535826418108162: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:17:06.418491 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798535826418108162: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:17:06.419714 filer.go:377 LockRing: applying master ring update v1798535826418108162: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:17:06.418672 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798535826418108162: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:17:36.419704 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798535856419666226: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:17:36.421994 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798535856419666226: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:17:36.423189 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798535856419666226: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:17:36.423288 filer.go:377 LockRing: applying master ring update v1798535856419666226: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:18:06.420278 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798535886420240892: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:18:06.420596 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798535886420240892: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:18:06.420611 filer.go:377 LockRing: applying master ring update v1798535886420240892: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:18:06.421386 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798535886420240892: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:18:36.420854 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798535916420816070: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:18:36.421097 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798535916420816070: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:18:36.421171 filer.go:377 LockRing: applying master ring update v1798535916420816070: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:18:36.421432 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798535916420816070: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:19:06.421756 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798535946421714822: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:19:06.421987 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798535946421714822: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:19:06.422035 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798535946421714822: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:19:06.422046 filer.go:377 LockRing: applying master ring update v1798535946421714822: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:19:36.422077 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798535976422036625: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:19:36.423425 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798535976422036625: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:19:36.423447 filer.go:377 LockRing: applying master ring update v1798535976422036625: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:19:36.423900 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798535976422036625: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:20:06.422784 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536006422743426: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:20:06.423554 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536006422743426: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:20:06.423595 filer.go:377 LockRing: applying master ring update v1798536006422743426: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:20:06.423640 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536006422743426: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:20:36.423872 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536036423835580: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:20:36.424121 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536036423835580: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:20:36.424168 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536036423835580: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:20:36.424181 filer.go:377 LockRing: applying master ring update v1798536036423835580: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:20:58.465254 master_client.go:27 the cluster has 1 filer
+[pod/store-0/store] I1229 09:21:06.424250 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536066424211630: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:21:06.424630 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536066424211630: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:21:06.424776 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536066424211630: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:21:06.424831 filer.go:377 LockRing: applying master ring update v1798536066424211630: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:21:36.426689 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536096426646552: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:21:36.426923 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536096426646552: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:21:36.426960 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536096426646552: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:21:36.426970 filer.go:377 LockRing: applying master ring update v1798536096426646552: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:22:06.427889 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536126427849963: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:22:06.428285 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536126427849963: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:22:06.428398 filer.go:377 LockRing: applying master ring update v1798536126427849963: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:22:06.428570 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536126427849963: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:22:36.428488 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536156428450659: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:22:36.428749 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536156428450659: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:22:36.428771 filer.go:377 LockRing: applying master ring update v1798536156428450659: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:22:36.428809 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536156428450659: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:23:06.428761 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536186428722271: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:23:06.428970 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536186428722271: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:23:06.429005 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536186428722271: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:23:06.429014 filer.go:377 LockRing: applying master ring update v1798536186428722271: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:23:36.429475 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536216429436359: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:23:36.429714 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536216429436359: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:23:36.429752 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536216429436359: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:23:36.429762 filer.go:377 LockRing: applying master ring update v1798536216429436359: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:24:06.430643 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536246430604881: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:24:06.431047 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536246430604881: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:24:06.432460 filer.go:377 LockRing: applying master ring update v1798536246430604881: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:24:06.431130 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536246430604881: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:24:36.431273 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536276431236033: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:24:36.433265 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536276431236033: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:24:36.433651 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536276431236033: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:24:36.437904 filer.go:377 LockRing: applying master ring update v1798536276431236033: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:25:06.431696 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536306431656146: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:25:06.431895 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536306431656146: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:25:06.431928 filer.go:377 LockRing: applying master ring update v1798536306431656146: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:25:06.431986 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536306431656146: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:25:36.432514 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536336432474909: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:25:36.432757 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536336432474909: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:25:36.432802 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536336432474909: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:25:36.432813 filer.go:377 LockRing: applying master ring update v1798536336432474909: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:25:58.464724 master_client.go:27 the cluster has 1 filer
+[pod/store-0/store] I1229 09:26:06.433040 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536366433000874: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:26:06.433246 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536366433000874: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:26:06.433250 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536366433000874: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:26:06.433274 filer.go:377 LockRing: applying master ring update v1798536366433000874: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:26:36.433806 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536396433768295: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:26:36.434412 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536396433768295: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:26:36.434970 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536396433768295: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:26:36.436252 filer.go:377 LockRing: applying master ring update v1798536396433768295: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:27:06.434072 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536426433992624: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:27:06.434809 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536426433992624: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:27:06.435139 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536426433992624: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:27:06.435433 filer.go:377 LockRing: applying master ring update v1798536426433992624: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:27:36.434476 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536456434436899: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:27:36.437847 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536456434436899: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:27:36.437873 filer.go:377 LockRing: applying master ring update v1798536456434436899: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:27:36.437927 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536456434436899: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:28:06.435010 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536486434969963: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:28:06.435704 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536486434969963: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:28:06.435755 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536486434969963: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:28:06.435766 filer.go:377 LockRing: applying master ring update v1798536486434969963: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:28:36.435562 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536516435525452: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:28:36.435847 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536516435525452: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:28:36.435927 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536516435525452: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:28:36.436157 filer.go:377 LockRing: applying master ring update v1798536516435525452: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:29:06.436676 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536546436636935: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:29:06.436907 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536546436636935: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:29:06.436948 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536546436636935: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:29:06.436968 filer.go:377 LockRing: applying master ring update v1798536546436636935: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:29:36.436980 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536576436931961: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:29:36.437168 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536576436931961: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:29:36.437184 filer.go:377 LockRing: applying master ring update v1798536576436931961: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:29:36.437290 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536576436931961: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:30:06.437279 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536606437237261: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:30:06.437551 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536606437237261: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:30:06.437608 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536606437237261: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:30:06.437618 filer.go:377 LockRing: applying master ring update v1798536606437237261: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:30:36.437954 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536636437916304: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:30:36.438223 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536636437916304: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:30:36.438238 filer.go:377 LockRing: applying master ring update v1798536636437916304: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:30:36.438278 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536636437916304: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:30:56.345604 metrics.go:1605 delete inactive bucket metrics, : 2
+[pod/store-0/store] I1229 09:30:58.465535 master_client.go:27 the cluster has 1 filer
+[pod/store-0/store] I1229 09:31:06.438715 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536666438676628: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:31:06.438929 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536666438676628: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:31:06.438965 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536666438676628: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:31:06.438975 filer.go:377 LockRing: applying master ring update v1798536666438676628: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:31:36.439214 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536696439174777: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:31:36.439377 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536696439174777: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:31:36.439419 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536696439174777: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:31:36.439428 filer.go:377 LockRing: applying master ring update v1798536696439174777: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:32:06.439302 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536726439261778: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:32:06.439523 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536726439261778: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:32:06.439557 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536726439261778: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:32:06.439567 filer.go:377 LockRing: applying master ring update v1798536726439261778: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:32:36.439405 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536756439366212: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:32:36.439675 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536756439366212: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:32:36.439722 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536756439366212: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:32:36.439732 filer.go:377 LockRing: applying master ring update v1798536756439366212: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:33:06.439655 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536786439617103: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:33:06.439902 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536786439617103: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:33:06.439938 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536786439617103: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:33:06.439948 filer.go:377 LockRing: applying master ring update v1798536786439617103: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:33:36.439724 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536816439676910: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:33:36.440006 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536816439676910: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:33:36.440062 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536816439676910: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:33:36.440073 filer.go:377 LockRing: applying master ring update v1798536816439676910: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:34:06.440084 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536846440045579: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:34:06.440956 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536846440045579: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:34:06.441341 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536846440045579: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:34:06.441353 filer.go:377 LockRing: applying master ring update v1798536846440045579: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:34:36.440367 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536876440327856: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:34:36.440565 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536876440327856: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:34:36.440600 filer.go:377 LockRing: applying master ring update v1798536876440327856: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:34:36.440640 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536876440327856: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:35:06.440831 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536906440787133: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:35:06.442760 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536906440787133: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:35:06.447167 filer.go:377 LockRing: applying master ring update v1798536906440787133: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:35:06.445329 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536906440787133: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:35:36.441369 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536936441328854: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:35:36.445623 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536936441328854: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:35:36.443268 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536936441328854: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:35:36.447920 filer.go:377 LockRing: applying master ring update v1798536936441328854: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:35:58.465518 master_client.go:27 the cluster has 1 filer
+[pod/store-0/store] I1229 09:36:06.441667 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536966441632674: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:36:06.441962 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536966441632674: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:36:06.442259 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536966441632674: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:36:06.442613 filer.go:377 LockRing: applying master ring update v1798536966441632674: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:36:36.442019 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798536996441970632: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:36:36.442516 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798536996441970632: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:36:36.442565 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798536996441970632: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:36:36.442599 filer.go:377 LockRing: applying master ring update v1798536996441970632: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:37:06.442862 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537026442821653: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:37:06.443231 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537026442821653: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:37:06.443370 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537026442821653: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:37:06.443649 filer.go:377 LockRing: applying master ring update v1798537026442821653: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:37:36.443669 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537056443629260: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:37:36.443883 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537056443629260: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:37:36.443923 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537056443629260: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:37:36.443937 filer.go:377 LockRing: applying master ring update v1798537056443629260: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:38:06.443917 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537086443878095: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:38:06.444422 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537086443878095: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:38:06.445025 filer.go:377 LockRing: applying master ring update v1798537086443878095: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:38:06.445200 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537086443878095: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:38:36.444612 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537116444556187: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:38:36.444855 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537116444556187: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:38:36.444890 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537116444556187: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:38:36.444900 filer.go:377 LockRing: applying master ring update v1798537116444556187: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:39:06.446743 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537146446700728: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:39:06.447325 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537146446700728: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:39:06.447439 filer.go:377 LockRing: applying master ring update v1798537146446700728: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:39:06.447387 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537146446700728: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:39:36.450554 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537176450516455: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:39:36.450886 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537176450516455: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:39:36.456932 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537176450516455: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:39:36.456957 filer.go:377 LockRing: applying master ring update v1798537176450516455: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:40:06.451320 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537206451276744: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:40:06.452861 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537206451276744: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:40:06.452946 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537206451276744: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:40:06.453314 filer.go:377 LockRing: applying master ring update v1798537206451276744: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:40:36.451653 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537236451616225: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:40:36.451892 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537236451616225: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:40:36.451933 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537236451616225: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:40:36.451943 filer.go:377 LockRing: applying master ring update v1798537236451616225: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:40:58.465030 master_client.go:27 the cluster has 1 filer
+[pod/store-0/store] I1229 09:41:06.451734 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537266451698145: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:41:06.452009 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537266451698145: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:41:06.452145 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537266451698145: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:41:06.452207 filer.go:377 LockRing: applying master ring update v1798537266451698145: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:41:36.457122 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537296457062259: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:41:36.457563 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537296457062259: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:41:36.458433 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537296457062259: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:41:36.462372 filer.go:377 LockRing: applying master ring update v1798537296457062259: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:42:06.458239 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537326458183214: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:42:06.458949 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537326458183214: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:42:06.458972 filer.go:377 LockRing: applying master ring update v1798537326458183214: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:42:06.459526 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537326458183214: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:42:36.458687 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537356458649547: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:42:36.459088 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537356458649547: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:42:36.459276 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537356458649547: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:42:36.459495 filer.go:377 LockRing: applying master ring update v1798537356458649547: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:43:06.458991 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537386458927236: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:43:06.459653 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537386458927236: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:43:06.461416 filer.go:377 LockRing: applying master ring update v1798537386458927236: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:43:06.461381 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537386458927236: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:43:36.459359 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537416459319894: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:43:36.459612 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537416459319894: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:43:36.459653 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537416459319894: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:43:36.459662 filer.go:377 LockRing: applying master ring update v1798537416459319894: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:44:06.460322 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537446460285135: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:44:06.460557 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537446460285135: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:44:06.460729 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537446460285135: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:44:06.460747 filer.go:377 LockRing: applying master ring update v1798537446460285135: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:44:36.460518 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537476460406633: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:44:36.461017 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537476460406633: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:44:36.461406 filer.go:377 LockRing: applying master ring update v1798537476460406633: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:44:36.461327 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537476460406633: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:45:06.461296 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537506461260965: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:45:06.463704 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537506461260965: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:45:06.463926 filer.go:377 LockRing: applying master ring update v1798537506461260965: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:45:06.463728 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537506461260965: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:45:36.462018 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537536461979359: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:45:36.462284 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537536461979359: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:45:36.462301 filer.go:377 LockRing: applying master ring update v1798537536461979359: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:45:36.462336 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537536461979359: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:45:58.466307 master_client.go:27 the cluster has 1 filer
+[pod/store-0/store] I1229 09:46:06.463118 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537566463077282: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:46:06.463302 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537566463077282: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:46:06.463323 filer.go:377 LockRing: applying master ring update v1798537566463077282: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:46:06.463642 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537566463077282: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:46:36.463968 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537596463929988: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:46:36.464341 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537596463929988: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:46:36.464361 filer.go:377 LockRing: applying master ring update v1798537596463929988: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:46:36.464341 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537596463929988: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:47:06.464765 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537626464725866: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:47:06.464984 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537626464725866: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:47:06.465004 filer.go:377 LockRing: applying master ring update v1798537626464725866: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:47:06.465046 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537626464725866: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:47:36.465692 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537656465650519: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:47:36.466282 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537656465650519: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:47:36.466296 filer.go:377 LockRing: applying master ring update v1798537656465650519: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:47:36.466120 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537656465650519: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:48:06.465800 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537686465757038: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:48:06.466020 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537686465757038: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:48:06.466034 filer.go:377 LockRing: applying master ring update v1798537686465757038: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:48:06.466071 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537686465757038: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:48:36.466512 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537716466474993: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:48:36.466791 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537716466474993: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:48:36.466824 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537716466474993: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:48:36.466833 filer.go:377 LockRing: applying master ring update v1798537716466474993: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:49:06.466770 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537746466731157: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:49:06.467447 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537746466731157: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:49:06.467652 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537746466731157: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:49:06.467789 filer.go:377 LockRing: applying master ring update v1798537746466731157: [127.0.0.1:8888]
+[pod/store-0/store] I1229 09:49:36.467854 lock_ring_manager.go:158 LockRing: broadcasting ring update for group "" version 1798537776467813710: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:49:36.468064 masterclient.go:756 LockRing: s3@127.0.0.1:18333 received ring update v1798537776467813710: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:49:36.468069 masterclient.go:756 LockRing: filer@127.0.0.1:8888 received ring update v1798537776467813710: [127.0.0.1:8888.18888]
+[pod/store-0/store] I1229 09:49:36.468149 filer.go:377 LockRing: applying master ring update v1798537776467813710: [127.0.0.1:8888]

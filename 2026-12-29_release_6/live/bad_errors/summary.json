@@ -1,0 +1,67 @@
+{
+  "command": "systems/release.sh live a3fa0ff-errors https://github.com/SRIDHARSHINI2030/field-service-production.git live-52486261451 results/bad_errors/times.json",
+  "ended with": 3,
+  "seconds": 133,
+  "people": {
+    "requests": 1423,
+    "failed": 4,
+    "slower than a second": 23,
+    "by version": {
+      "a3fa0ff": {
+        "requests": 1419,
+        "failed": 0,
+        "slow": 23,
+        "what": {
+          "sign in": 19,
+          "page: board": 1,
+          "search": 1,
+          "page: day": 1,
+          "overview": 1
+        },
+        "first affected": "09:32:00",
+        "last affected": "09:35:17",
+        "seconds from the first to the last": 196.1
+      },
+      "no answer": {
+        "requests": 4,
+        "failed": 4,
+        "slow": 0,
+        "what": {
+          "board: news": 4
+        },
+        "first affected": "09:34:30",
+        "last affected": "09:34:38",
+        "seconds from the first to the last": 8.0
+      }
+    }
+  },
+  "browsers": {
+    "rounds": 221,
+    "rounds that went wrong": 19,
+    "requests": 25742,
+    "requests that failed": 47,
+    "numbers written down": 219,
+    "numbers lost": 0,
+    "saved numbers missing at the end": 0,
+    "had to click again": 0,
+    "pages by version": {
+      "a3fa0ff": 657,
+      "?": 3
+    },
+    "what went wrong": {
+      "500 /messages from ?": 2,
+      "500 /board from ?": 5,
+      "500 /jobs/N from ?": 16,
+      "500 /account from ?": 4,
+      "500 /customers/N from ?": 5,
+      "500 /invoices from ?": 5,
+      "500 /customers/N/new-job from ?": 4,
+      "500 /customers/new from ?": 5,
+      "500 /search from ?": 1,
+      "stuck: locator.fill: Timeout 20000ms exceeded.": 1,
+      "stuck: locator.waitFor: Timeout 20000ms exceeded.": 1,
+      "stuck: locator.innerText: Timeout 20000ms exceeded.": 1
+    },
+    "customers looked at again at the end": 177
+  }
+}

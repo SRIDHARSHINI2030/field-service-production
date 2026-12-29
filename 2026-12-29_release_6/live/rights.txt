@@ -1,0 +1,25 @@
+works      release run of GitHub: look at a release
+refused    release run of GitHub: read the secrets of the website                   Error from server (Forbidden): secrets is forbidden: User "github:release" cannot list resource "secrets" in A
+refused    release run of GitHub: change the release directly                       Error from server (Forbidden): rollouts.argoproj.io "website" is forbidden: User "github:release" cannot patch
+refused    release run of GitHub: delete a copy of the website                      Error from server (Forbidden): pods is forbidden: User "github:release" cannot list resource "pods" in API gro
+refused    release run of GitHub: open a shell in the database                      Error from server (Forbidden): pods "database-a-1" is forbidden: User "github:release" cannot get resource "po
+works      website: reach its database
+refused    website: reach the backup store                                          no answer
+refused    website: reach Kubernetes                                                no answer
+refused    website: reach the internet                                              no answer
+refused    website: reach the monitoring                                            no answer
+refused    website: write to its own disk                                           Node.js v24.24.0
+refused    website: be administrator in its container                               it is user 1000
+refused    website's account in the database: read jobs without a person signed in  permission denied for table job
+refused    website's account in the database: change a table                        must be owner of table job
+refused    Argo CD: change its own rights (its own role)                            no
+refused    Argo CD: give itself all rights                                          error: failed to create clusterrolebinding: clusterrolebindings.rbac.authorization.k8s.io "argocd-more" is for
+refused    job that makes secrets: read one                                         no
+refused    job that makes secrets: write one somewhere else                         no
+refused    job of the backup store: read the secrets of the website                 no
+refused    monitoring: read secrets                                                 no
+refused    monitoring: open a shell anywhere                                        no
+works      key of the backups: see what is there
+refused    key of the backups: destroy a backup                                     botocore.errorfactory.AccessDenied: An error occurred (AccessDenied) when calling the DeleteObject operation: 
+refused    key of the backups: end the lock                                         botocore.errorfactory.AccessDenied: An error occurred (AccessDenied) when calling the PutObjectLockConfigurati
+21 tried, 0 succeeded that must not
