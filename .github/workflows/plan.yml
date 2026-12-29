@@ -31,7 +31,7 @@ jobs:
             state=$(gh run list --workflow systems.yml --commit "$GITHUB_SHA" --json databaseId --jq '.[0].databaseId // ""')
             if [ -n "$state" ]; then
               images=$(gh run view "$state" --json jobs --jq '.jobs[] | select(.name == "images") | .conclusion')
-              case $images in success) exit 0 ;; failure | cancelled) echo "The images were not built."; exit 1 ;; esac
+              case $images in success) exit 0 ;; failure | cancelled | skipped) echo "The images were not built."; exit 1 ;; esac
             fi
             sleep 30
           done

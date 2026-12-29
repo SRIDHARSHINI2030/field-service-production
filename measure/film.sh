@@ -21,7 +21,8 @@ ended=0
 "$@" || ended=$?
 printf '{"ends": %s}\n' "$(date +%s%3N)" >>"$folder/film.json"
 sleep 20
-kill -TERM "$film" && wait "$film" || true
+kill -TERM "$film"
+wait "$film" || true
 for kind in board dashboard; do
   ffmpeg -y -loglevel error -framerate 10 -i "$work/$kind/%05d.jpg" -vf 'scale=trunc(iw/2)*2:trunc(ih/2)*2' -c:v libx264 -crf 20 -pix_fmt yuv420p "$folder/$kind.mp4"
   cp "$work/$kind.jsonl" "$folder/"
