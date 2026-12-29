@@ -41,10 +41,11 @@ spec:
       tcp_user_timeout: 25s
       # When each row was changed. After a restore this shows what somebody has to enter again.
       track_commit_timestamp: "on"
-  # A standby that has been away first reads what it has missed, which can take minutes. Until then it does not count, or
-  # every booking would wait for it.
+  # A standby that has been away first reads what it has missed, which can take minutes. It counts as started only after
+  # that, or every booking would wait for it. This must not be a question of "ready": when the main database is lost, no
+  # standby receives anything any more, and none would be allowed to take over.
   probes:
-    readiness: {type: streaming, maximumLag: 16Mi, periodSeconds: 5}
+    startup: {type: streaming, maximumLag: 16Mi, periodSeconds: 5}
   plugins:
     - name: barman-cloud.cloudnative-pg.io
       isWALArchiver: true
