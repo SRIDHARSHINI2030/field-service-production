@@ -53,6 +53,7 @@ start
 echo "$(date -u +%T) done"
 
 wait $working || true
-kill $asking && wait $asking || true
+kill $asking || true
+wait $asking || true
 tail -40 "$results/locust.txt"
 cat "$results/offline.json"

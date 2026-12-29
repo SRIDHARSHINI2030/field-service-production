@@ -31,8 +31,7 @@ jobs:
       - name: The code for Azure, against a stand-in
         run: terraform -chdir=azure init -backend=false -input=false && terraform -chdir=azure validate && terraform -chdir=azure test
       - run: terraform -chdir=systems init -backend=false -input=false && terraform -chdir=systems validate
-      - run: for part in parts/*/; do helm template "$(basename "$part")" "$part" --include-crds >/dev/null; done
-      - run: for system in test live; do kubectl kustomize "website/$system" >/dev/null; kubectl kustomize made-up-work >/dev/null; helm template apps --set "system=$system,repository=https://example.com,revision=main" >/dev/null; done
+      - run: measure/readable.sh
       - run: shellcheck -x systems/*.sh measure/*.sh measure/drills/*.sh
 
   images:
@@ -81,6 +80,7 @@ jobs:
       - name: Make, look, delete
         run: |
           mkdir -p "$RESULTS"
+          exec > >(tee -a "$RESULTS/log.txt") 2>&1
           for round in $(seq "${{ inputs.rounds || 1 }}"); do
             start=$SECONDS
             systems/make.sh "$SYSTEM"
