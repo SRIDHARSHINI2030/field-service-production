@@ -41,6 +41,29 @@ env:
   STORE: ghcr.io/sridharshini2030
 
 jobs:
+  # The website's own repository tests what is pushed there, but only the last one of several changes. The others are tested here.
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/people
+      - name: Are the tests of each version green?
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          for version in $VERSIONS; do
+            if measure/gate.sh tests "$version"; then continue; fi
+            git -C website-code checkout -q "$version"
+            (cd website-code && npm ci --no-audit --no-fund --silent && npm run lint && npm run types && npm test && npm run test:browser)
+            echo "Tests of $version: passed here"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: tests
+          path: results
+
   images:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -58,12 +81,9 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ github.token }}
       - run: measure/tools.sh tools
-      - name: Are the tests green, and is there no password in the history?
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
+      - name: Is there no password in the history?
         run: |
-          for version in $VERSIONS; do measure/gate.sh tests "$version"; done
-          measure/gate.sh passwords .
+          measure/gate.sh passwords . HEAD
           git clone -q https://github.com/SRIDHARSHINI2030/field-service-platform.git website-history
           measure/gate.sh passwords website-history
       - name: Build, sign, look for known holes
@@ -95,7 +115,7 @@ jobs:
           path: results
 
   side-by-side:
-    needs: images
+    needs: [tests, images]
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     permissions:
@@ -225,7 +245,7 @@ jobs:
           git push -q origin main
 
   keep:
-    needs: [images, side-by-side, live]
+    needs: [tests, images, side-by-side, live]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -234,7 +254,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: |
-          for part in images side-by-side live; do
+          for part in tests images side-by-side live; do
             gh run download "$GITHUB_RUN_ID" -n "$part" -D "results/$part" || true
           done
           measure/keep.sh results

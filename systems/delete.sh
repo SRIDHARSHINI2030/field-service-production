@@ -9,7 +9,7 @@ terraform workspace select "$system" >/dev/null
 for part in helm_release.start helm_release.argo_cd; do
   if grep -qx "$part" <<<"$(terraform state list)"; then terraform state rm "$part" >/dev/null; fi
 done
-terraform destroy -input=false -auto-approve -var-file="$system.tfvars"
+terraform destroy -input=false -auto-approve -var-file="$system.tfvars" | ./quiet.sh
 
 rm -f "$system.kubeconfig" "$system.release.kubeconfig"
 

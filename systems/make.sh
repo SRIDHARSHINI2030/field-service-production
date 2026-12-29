@@ -5,5 +5,5 @@ cd "$(dirname "$0")"
 system=$1
 terraform init -input=false >/dev/null
 terraform workspace select -or-create "$system" >/dev/null
-terraform apply -input=false -auto-approve -var-file="$system.tfvars"
+terraform apply -input=false -auto-approve -var-file="$system.tfvars" | ./quiet.sh
 ./wait.sh "$system"
