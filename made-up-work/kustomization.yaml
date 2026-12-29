@@ -1,6 +1,9 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: website
+# A job that is done cannot be changed, so each version of the data has a job of its own. Replacing it instead went wrong once:
+# Argo CD began twice within a second and killed the job in the middle of its work.
+nameSuffix: -a3fa0ff
 resources:
   - job.yaml
 images:

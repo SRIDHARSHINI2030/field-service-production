@@ -34,6 +34,11 @@ spec:
       archive_timeout: 30s
       # Who changed or deleted a table, and when. Without this line nobody knows to which minute to go back.
       log_statement: ddl
+      # A program that disappears in the middle of its work, because its machine is lost, must not hold its locks for hours.
+      tcp_keepalives_idle: "10"
+      tcp_keepalives_interval: "5"
+      tcp_keepalives_count: "3"
+      tcp_user_timeout: 25s
       # When each row was changed. After a restore this shows what somebody has to enter again.
       track_commit_timestamp: "on"
   # A standby that has been away first reads what it has missed, which can take minutes. Until then it does not count, or

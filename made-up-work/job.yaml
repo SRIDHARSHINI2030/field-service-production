@@ -3,9 +3,6 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: made-up-work
-  annotations:
-    # A job that is done cannot be changed. With another version it is deleted and made anew, and finds nothing to do.
-    argocd.argoproj.io/sync-options: Force=true,Replace=true
 spec:
   backoffLimit: 3
   template:

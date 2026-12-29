@@ -196,7 +196,7 @@ jobs:
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -q -c "$BRANCH"
           sed -i -e "s/^  now: .*/  now: \"$START\"/" -e 's/^  before: .*/  before: "none"/' website/live/versions.yaml
-          if [ -n "$DATA" ]; then sed -i "s/newTag: .*/newTag: $DATA/" made-up-work/kustomization.yaml; fi
+          if [ -n "$DATA" ]; then sed -i -e "s/newTag: .*/newTag: $DATA/" -e "s/^nameSuffix: .*/nameSuffix: -$DATA/" made-up-work/kustomization.yaml; fi
           git commit -qam "Begin with $START" --allow-empty
           git push -q origin "$BRANCH"
       - name: The live system from nothing
