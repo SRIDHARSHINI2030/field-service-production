@@ -1,0 +1,39 @@
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/locust/user/users.py:35: DeprecationWarning: geventhttpclient.useragent.ConnectionError is deprecated, use RequestError
+  from geventhttpclient.useragent import ConnectionError
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/locust/contrib/fasthttp.py:30: DeprecationWarning: geventhttpclient.useragent.ConnectionError is deprecated, use RequestError
+  from geventhttpclient.useragent import CompatRequest, CompatResponse, ConnectionError, UserAgent
+[2026-12-29 10:52:10,647] runnervmdxvd2/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-29 10:52:10,648] runnervmdxvd2/INFO/locust.main: Run time limit set to 300 seconds
+[2026-12-29 10:52:10,648] runnervmdxvd2/INFO/locust.runners: Ramping to 639 users at a rate of 11.00 per second
+[2026-12-29 10:53:08,707] runnervmdxvd2/INFO/locust.runners: All users spawned: {"Dispatcher": 90, "Technician": 549} (639 total users)
+[2026-12-29 10:57:10,420] runnervmdxvd2/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-29 10:57:10,479] runnervmdxvd2/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     sign in                                                                           17  17(100.00%) |  15002   15001   15006  15001 |    0.06        0.06
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                        17  17(100.00%) |  15002   15001   15006  15001 |    0.06        0.06
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     sign in                                                                             15001  15001  15001  15001  15001  15001  15001  15001  15001  15001  15001     17
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                          15001  15001  15001  15001  15001  15001  15001  15001  15001  15001  15001     17
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+17                 POST sign in: HTTPError('504 Server Error: Gateway Timeout for url: sign in')                       
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
+
+People at work: 90 dispatchers, 549 technicians, 1 owner
+                      requests  failed   median     95 %     99 %  slowest
+sign in                     17      17 15000 ms 15000 ms 15000 ms 15000 ms
+
+board and search             0       0     0 ms     0 ms     0 ms     0 ms
+  95 of 100 within 300 ms: NO
+overview                     0       0     0 ms     0 ms     0 ms     0 ms
+  95 of 100 within 1000 ms: NO
+Requests per second: 0.1
