@@ -7,7 +7,7 @@
 # Everything happens in containers that are thrown away: a database with data, the tables of the new version, and then
 # both versions on it, with people in real browsers. Ends with 1 if anything goes wrong for them.
 set -euo pipefail
-before=$1 new=$2 data=$3 browsers=$4
+before=$1 new=$2 data=$3 browsers=$(cd "$4" && pwd)
 store=${STORE:-ghcr.io/sridharshini2030}
 cd "$(dirname "$0")"
 net=side-by-side
