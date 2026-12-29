@@ -1,0 +1,5161 @@
+apiVersion: v1
+items:
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: "2"
+      argocd.argoproj.io/tracking-id: system:argoproj.io/Application:argocd/backup
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"argoproj.io/v1alpha1","kind":"Application","metadata":{"annotations":{"argocd.argoproj.io/sync-wave":"2","argocd.argoproj.io/tracking-id":"system:argoproj.io/Application:argocd/backup"},"finalizers":["resources-finalizer.argocd.argoproj.io"],"name":"backup","namespace":"argocd"},"spec":{"destination":{"namespace":"database-operator","server":"https://kubernetes.default.svc"},"project":"default","source":{"path":"parts/backup","repoURL":"https://github.com/SRIDHARSHINI2030/field-service-production.git","targetRevision":"071dac68a41868ba3f36257cb646d1542c568426"},"syncPolicy":{"automated":{"prune":true,"selfHeal":true},"syncOptions":["CreateNamespace=true","ServerSideApply=true"]}}}
+    creationTimestamp: "2026-12-29T14:09:00Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 19
+    name: backup
+    namespace: argocd
+    resourceVersion: "5189"
+    uid: 18203809-72e2-4e2e-b0b4-ccdf68496d72
+  spec:
+    destination:
+      namespace: database-operator
+      server: https://kubernetes.default.svc
+    project: default
+    source:
+      path: parts/backup
+      repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+      targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-29T14:09:16Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-29T14:09:00Z"
+      deployedAt: "2026-12-29T14:09:01Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      source:
+        path: parts/backup
+        repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+        targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    operationState:
+      finishedAt: "2026-12-29T14:09:05Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRole
+            name: barman-plugin-metrics-auth-role
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRole
+            name: barman-plugin-metrics-reader
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRoleBinding
+            name: plugin-barman-cloud-binding
+          - group: cert-manager.io
+            kind: Certificate
+            name: barman-cloud-client
+          - group: rbac.authorization.k8s.io
+            kind: Role
+            name: barman-plugin-leader-election-role
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRole
+            name: barman-plugin-objectstore-viewer-role
+          - group: rbac.authorization.k8s.io
+            kind: RoleBinding
+            name: barman-plugin-leader-election-rolebinding
+          - kind: Secret
+            name: plugin-barman-cloud-5kkd8f288d
+          - group: cert-manager.io
+            kind: Certificate
+            name: barman-cloud-server
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRole
+            name: plugin-barman-cloud
+          - kind: Service
+            name: barman-cloud
+          - group: cert-manager.io
+            kind: Issuer
+            name: selfsigned-issuer
+          - group: apps
+            kind: Deployment
+            name: barman-cloud
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: objectstores.barmancloud.cnpg.io
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRole
+            name: barman-plugin-objectstore-editor-role
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRoleBinding
+            name: barman-plugin-metrics-auth-rolebinding
+          revision: 071dac68a41868ba3f36257cb646d1542c568426
+          source:
+            path: parts/backup
+            repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+            targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+          syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
+      phase: Succeeded
+      startedAt: "2026-12-29T14:09:03Z"
+      syncResult:
+        resources:
+        - group: ""
+          hookPhase: Running
+          kind: Secret
+          message: secret/plugin-barman-cloud-5kkd8f288d serverside-applied
+          name: plugin-barman-cloud-5kkd8f288d
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/objectstores.barmancloud.cnpg.io
+            serverside-applied
+          name: objectstores.barmancloud.cnpg.io
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/barman-plugin-objectstore-editor-role
+            serverside-applied
+          name: barman-plugin-objectstore-editor-role
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/barman-plugin-metrics-reader
+            serverside-applied
+          name: barman-plugin-metrics-reader
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/barman-plugin-objectstore-viewer-role
+            serverside-applied
+          name: barman-plugin-objectstore-viewer-role
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/barman-plugin-metrics-auth-role
+            serverside-applied
+          name: barman-plugin-metrics-auth-role
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/plugin-barman-cloud serverside-applied
+          name: plugin-barman-cloud
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRoleBinding
+          message: clusterrolebinding.rbac.authorization.k8s.io/barman-plugin-metrics-auth-rolebinding
+            serverside-applied
+          name: barman-plugin-metrics-auth-rolebinding
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRoleBinding
+          message: clusterrolebinding.rbac.authorization.k8s.io/plugin-barman-cloud-binding
+            serverside-applied
+          name: plugin-barman-cloud-binding
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: Role
+          message: role.rbac.authorization.k8s.io/barman-plugin-leader-election-role
+            serverside-applied
+          name: barman-plugin-leader-election-role
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: RoleBinding
+          message: rolebinding.rbac.authorization.k8s.io/barman-plugin-leader-election-rolebinding
+            serverside-applied
+          name: barman-plugin-leader-election-rolebinding
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Running
+          kind: Service
+          message: service/barman-cloud serverside-applied
+          name: barman-cloud
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apps
+          hookPhase: Running
+          images:
+          - ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.16.0
+          kind: Deployment
+          message: deployment.apps/barman-cloud serverside-applied
+          name: barman-cloud
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: cert-manager.io
+          hookPhase: Running
+          kind: Certificate
+          message: certificate.cert-manager.io/barman-cloud-client serverside-applied
+          name: barman-cloud-client
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: cert-manager.io
+          hookPhase: Running
+          kind: Certificate
+          message: certificate.cert-manager.io/barman-cloud-server serverside-applied
+          name: barman-cloud-server
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: cert-manager.io
+          hookPhase: Running
+          kind: Issuer
+          message: issuer.cert-manager.io/selfsigned-issuer serverside-applied
+          name: selfsigned-issuer
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 071dac68a41868ba3f36257cb646d1542c568426
+        source:
+          path: parts/backup
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    reconciledAt: "2026-12-29T14:11:52Z"
+    resourceHealthSource: appTree
+    resources:
+    - kind: Secret
+      name: plugin-barman-cloud-5kkd8f288d
+      namespace: database-operator
+      status: Synced
+      version: v1
+    - kind: Service
+      name: barman-cloud
+      namespace: database-operator
+      status: Synced
+      version: v1
+    - kind: ServiceAccount
+      name: plugin-barman-cloud
+      namespace: database-operator
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: objectstores.barmancloud.cnpg.io
+      status: Synced
+      version: v1
+    - group: apps
+      kind: Deployment
+      name: barman-cloud
+      namespace: database-operator
+      status: Synced
+      version: v1
+    - group: cert-manager.io
+      kind: Certificate
+      name: barman-cloud-client
+      namespace: database-operator
+      status: Synced
+      version: v1
+    - group: cert-manager.io
+      kind: Certificate
+      name: barman-cloud-server
+      namespace: database-operator
+      status: Synced
+      version: v1
+    - group: cert-manager.io
+      kind: Issuer
+      name: selfsigned-issuer
+      namespace: database-operator
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: barman-plugin-metrics-auth-role
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: barman-plugin-metrics-reader
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: barman-plugin-objectstore-editor-role
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: barman-plugin-objectstore-viewer-role
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: plugin-barman-cloud
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: barman-plugin-metrics-auth-rolebinding
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: plugin-barman-cloud-binding
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: Role
+      name: barman-plugin-leader-election-role
+      namespace: database-operator
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: RoleBinding
+      name: barman-plugin-leader-election-rolebinding
+      namespace: database-operator
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Kustomize
+    summary:
+      images:
+      - ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.16.0
+    sync:
+      comparedTo:
+        destination:
+          namespace: database-operator
+          server: https://kubernetes.default.svc
+        source:
+          path: parts/backup
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: "2"
+      argocd.argoproj.io/tracking-id: system:argoproj.io/Application:argocd/backup-store
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"argoproj.io/v1alpha1","kind":"Application","metadata":{"annotations":{"argocd.argoproj.io/sync-wave":"2","argocd.argoproj.io/tracking-id":"system:argoproj.io/Application:argocd/backup-store"},"finalizers":["resources-finalizer.argocd.argoproj.io"],"name":"backup-store","namespace":"argocd"},"spec":{"destination":{"namespace":"backup-store","server":"https://kubernetes.default.svc"},"project":"default","source":{"path":"parts/backup-store","repoURL":"https://github.com/SRIDHARSHINI2030/field-service-production.git","targetRevision":"071dac68a41868ba3f36257cb646d1542c568426"},"syncPolicy":{"automated":{"prune":true,"selfHeal":true},"syncOptions":["CreateNamespace=true","ServerSideApply=true"]}}}
+    creationTimestamp: "2026-12-29T14:09:00Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 24
+    name: backup-store
+    namespace: argocd
+    resourceVersion: "5375"
+    uid: d4e3804f-541e-4bfd-a437-ee217b59868d
+  spec:
+    destination:
+      namespace: backup-store
+      server: https://kubernetes.default.svc
+    project: default
+    source:
+      path: parts/backup-store
+      repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+      targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-29T14:09:34Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-29T14:09:00Z"
+      deployedAt: "2026-12-29T14:09:48Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      source:
+        path: parts/backup-store
+        repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+        targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    operationState:
+      finishedAt: "2026-12-29T14:09:48Z"
+      message: successfully synced (no more tasks)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          limit: 5
+        sync:
+          prune: true
+          revision: 071dac68a41868ba3f36257cb646d1542c568426
+          source:
+            path: parts/backup-store
+            repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+            targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+          syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
+      phase: Succeeded
+      startedAt: "2026-12-29T14:09:00Z"
+      syncResult:
+        resources:
+        - group: ""
+          hookPhase: Succeeded
+          kind: ServiceAccount
+          message: serviceaccount/make-keys serverside-applied
+          name: make-keys
+          namespace: backup-store
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: networking.k8s.io
+          hookPhase: Succeeded
+          kind: NetworkPolicy
+          message: networkpolicy.networking.k8s.io/make-keys serverside-applied
+          name: make-keys
+          namespace: backup-store
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: networking.k8s.io
+          hookPhase: Succeeded
+          kind: NetworkPolicy
+          message: networkpolicy.networking.k8s.io/make-bucket serverside-applied
+          name: make-bucket
+          namespace: backup-store
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: networking.k8s.io
+          hookPhase: Succeeded
+          kind: NetworkPolicy
+          message: networkpolicy.networking.k8s.io/store serverside-applied
+          name: store
+          namespace: backup-store
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: networking.k8s.io
+          hookPhase: Succeeded
+          kind: NetworkPolicy
+          message: networkpolicy.networking.k8s.io/nobody serverside-applied
+          name: nobody
+          namespace: backup-store
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: networking.k8s.io
+          hookPhase: Succeeded
+          kind: NetworkPolicy
+          message: networkpolicy.networking.k8s.io/names serverside-applied
+          name: names
+          namespace: backup-store
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Succeeded
+          kind: ConfigMap
+          message: configmap/scripts serverside-applied
+          name: scripts
+          namespace: backup-store
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: batch
+          hookPhase: Succeeded
+          hookType: Sync
+          images:
+          - ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.16.0
+          kind: Job
+          message: Reached expected number of succeeded pods
+          name: make-keys
+          namespace: backup-store
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Succeeded
+          kind: Service
+          message: service/store serverside-applied
+          name: store
+          namespace: backup-store
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apps
+          hookPhase: Succeeded
+          images:
+          - docker.io/chrislusf/seaweedfs:4.59
+          kind: StatefulSet
+          message: 'partitioned roll out complete: 1 new pods have been updated...'
+          name: store
+          namespace: backup-store
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: batch
+          hookPhase: Succeeded
+          hookType: Sync
+          images:
+          - ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.16.0
+          kind: Job
+          message: Reached expected number of succeeded pods
+          name: make-bucket
+          namespace: backup-store
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 071dac68a41868ba3f36257cb646d1542c568426
+        source:
+          path: parts/backup-store
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    reconciledAt: "2026-12-29T14:12:22Z"
+    resourceHealthSource: appTree
+    resources:
+    - kind: ConfigMap
+      name: scripts
+      namespace: backup-store
+      status: Synced
+      version: v1
+    - kind: Service
+      name: store
+      namespace: backup-store
+      status: Synced
+      syncWave: 1
+      version: v1
+    - kind: ServiceAccount
+      name: make-keys
+      namespace: backup-store
+      status: Synced
+      syncWave: -1
+      version: v1
+    - group: apps
+      kind: StatefulSet
+      name: store
+      namespace: backup-store
+      status: Synced
+      syncWave: 1
+      version: v1
+    - group: batch
+      hook: true
+      kind: Job
+      name: make-bucket
+      namespace: backup-store
+      requiresPruning: true
+      syncWave: 2
+      version: v1
+    - group: batch
+      hook: true
+      kind: Job
+      name: make-keys
+      namespace: backup-store
+      requiresPruning: true
+      version: v1
+    - group: networking.k8s.io
+      kind: NetworkPolicy
+      name: make-bucket
+      namespace: backup-store
+      status: Synced
+      version: v1
+    - group: networking.k8s.io
+      kind: NetworkPolicy
+      name: make-keys
+      namespace: backup-store
+      status: Synced
+      version: v1
+    - group: networking.k8s.io
+      kind: NetworkPolicy
+      name: names
+      namespace: backup-store
+      status: Synced
+      version: v1
+    - group: networking.k8s.io
+      kind: NetworkPolicy
+      name: nobody
+      namespace: backup-store
+      status: Synced
+      version: v1
+    - group: networking.k8s.io
+      kind: NetworkPolicy
+      name: store
+      namespace: backup-store
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Kustomize
+    summary:
+      images:
+      - docker.io/chrislusf/seaweedfs:4.59
+      - ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.16.0
+    sync:
+      comparedTo:
+        destination:
+          namespace: backup-store
+          server: https://kubernetes.default.svc
+        source:
+          path: parts/backup-store
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: "1"
+      argocd.argoproj.io/tracking-id: system:argoproj.io/Application:argocd/certificates
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"argoproj.io/v1alpha1","kind":"Application","metadata":{"annotations":{"argocd.argoproj.io/sync-wave":"1","argocd.argoproj.io/tracking-id":"system:argoproj.io/Application:argocd/certificates"},"finalizers":["resources-finalizer.argocd.argoproj.io"],"name":"certificates","namespace":"argocd"},"spec":{"destination":{"namespace":"cert-manager","server":"https://kubernetes.default.svc"},"project":"default","source":{"path":"parts/certificates","repoURL":"https://github.com/SRIDHARSHINI2030/field-service-production.git","targetRevision":"071dac68a41868ba3f36257cb646d1542c568426"},"syncPolicy":{"automated":{"prune":true,"selfHeal":true},"syncOptions":["CreateNamespace=true","ServerSideApply=true"]}}}
+    creationTimestamp: "2026-12-29T14:05:43Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 26
+    name: certificates
+    namespace: argocd
+    resourceVersion: "5369"
+    uid: bb81917e-7e63-4b82-89fe-583c8d7b3c1a
+  spec:
+    destination:
+      namespace: cert-manager
+      server: https://kubernetes.default.svc
+    project: default
+    source:
+      path: parts/certificates
+      repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+      targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-29T14:07:06Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-29T14:05:44Z"
+      deployedAt: "2026-12-29T14:05:53Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      source:
+        path: parts/certificates
+        repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+        targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    operationState:
+      finishedAt: "2026-12-29T14:06:13Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRole
+            name: cert-manager-view
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRole
+            name: cert-manager-controller-approve:cert-manager-io
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRole
+            name: cert-manager-controller-certificatesigningrequests
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRoleBinding
+            name: cert-manager-controller-issuers
+          - group: apps
+            kind: Deployment
+            name: cert-manager-webhook
+          - group: admissionregistration.k8s.io
+            kind: MutatingWebhookConfiguration
+            name: cert-manager-webhook
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: issuers.cert-manager.io
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRole
+            name: cert-manager-cainjector
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRole
+            name: cert-manager-edit
+          - group: rbac.authorization.k8s.io
+            kind: Role
+            name: cert-manager-cainjector:leaderelection
+          - group: rbac.authorization.k8s.io
+            kind: RoleBinding
+            name: cert-manager-cainjector:leaderelection
+          - group: rbac.authorization.k8s.io
+            kind: RoleBinding
+            name: cert-manager:leaderelection
+          - group: rbac.authorization.k8s.io
+            kind: RoleBinding
+            name: cert-manager-webhook:dynamic-serving
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRole
+            name: cert-manager-webhook:subjectaccessreviews
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRoleBinding
+            name: cert-manager-controller-approve:cert-manager-io
+          - kind: Service
+            name: cert-manager-webhook
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRole
+            name: cert-manager-controller-orders
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRole
+            name: cert-manager-cluster-view
+          - group: rbac.authorization.k8s.io
+            kind: Role
+            name: cert-manager-webhook:dynamic-serving
+          - kind: Service
+            name: cert-manager
+          - group: apps
+            kind: Deployment
+            name: cert-manager
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRoleBinding
+            name: cert-manager-controller-ingress-shim
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRoleBinding
+            name: cert-manager-controller-certificatesigningrequests
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRoleBinding
+            name: cert-manager-webhook:subjectaccessreviews
+          - group: apps
+            kind: Deployment
+            name: cert-manager-cainjector
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRole
+            name: cert-manager-controller-challenges
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRole
+            name: cert-manager-controller-ingress-shim
+          - group: rbac.authorization.k8s.io
+            kind: Role
+            name: cert-manager:leaderelection
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: certificaterequests.cert-manager.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: clusterissuers.cert-manager.io
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRole
+            name: cert-manager-controller-issuers
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRole
+            name: cert-manager-controller-certificates
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRoleBinding
+            name: cert-manager-cainjector
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRoleBinding
+            name: cert-manager-controller-clusterissuers
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRoleBinding
+            name: cert-manager-controller-certificates
+          - group: admissionregistration.k8s.io
+            kind: ValidatingWebhookConfiguration
+            name: cert-manager-webhook
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: challenges.acme.cert-manager.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: certificates.cert-manager.io
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRole
+            name: cert-manager-controller-clusterissuers
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRoleBinding
+            name: cert-manager-controller-orders
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRoleBinding
+            name: cert-manager-controller-challenges
+          - kind: Service
+            name: cert-manager-cainjector
+          revision: 071dac68a41868ba3f36257cb646d1542c568426
+          source:
+            path: parts/certificates
+            repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+            targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+          syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
+      phase: Succeeded
+      startedAt: "2026-12-29T14:06:03Z"
+      syncResult:
+        resources:
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/certificaterequests.cert-manager.io
+            serverside-applied
+          name: certificaterequests.cert-manager.io
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/certificates.cert-manager.io
+            serverside-applied
+          name: certificates.cert-manager.io
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/challenges.acme.cert-manager.io
+            serverside-applied
+          name: challenges.acme.cert-manager.io
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/clusterissuers.cert-manager.io
+            serverside-applied
+          name: clusterissuers.cert-manager.io
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/issuers.cert-manager.io
+            serverside-applied
+          name: issuers.cert-manager.io
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/cert-manager-controller-certificates
+            serverside-applied
+          name: cert-manager-controller-certificates
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/cert-manager-cainjector serverside-applied
+          name: cert-manager-cainjector
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/cert-manager-controller-certificatesigningrequests
+            serverside-applied
+          name: cert-manager-controller-certificatesigningrequests
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/cert-manager-controller-orders
+            serverside-applied
+          name: cert-manager-controller-orders
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/cert-manager-controller-challenges
+            serverside-applied
+          name: cert-manager-controller-challenges
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/cert-manager-controller-approve:cert-manager-io
+            serverside-applied
+          name: cert-manager-controller-approve:cert-manager-io
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/cert-manager-webhook:subjectaccessreviews
+            serverside-applied
+          name: cert-manager-webhook:subjectaccessreviews
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/cert-manager-controller-issuers
+            serverside-applied
+          name: cert-manager-controller-issuers
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/cert-manager-cluster-view
+            serverside-applied
+          name: cert-manager-cluster-view
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/cert-manager-edit serverside-applied
+          name: cert-manager-edit
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/cert-manager-controller-ingress-shim
+            serverside-applied
+          name: cert-manager-controller-ingress-shim
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/cert-manager-controller-clusterissuers
+            serverside-applied
+          name: cert-manager-controller-clusterissuers
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/cert-manager-view serverside-applied
+          name: cert-manager-view
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRoleBinding
+          message: clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-clusterissuers
+            serverside-applied
+          name: cert-manager-controller-clusterissuers
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRoleBinding
+          message: clusterrolebinding.rbac.authorization.k8s.io/cert-manager-cainjector
+            serverside-applied
+          name: cert-manager-cainjector
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRoleBinding
+          message: clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-issuers
+            serverside-applied
+          name: cert-manager-controller-issuers
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRoleBinding
+          message: clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-orders
+            serverside-applied
+          name: cert-manager-controller-orders
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRoleBinding
+          message: clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-challenges
+            serverside-applied
+          name: cert-manager-controller-challenges
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRoleBinding
+          message: clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-certificates
+            serverside-applied
+          name: cert-manager-controller-certificates
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRoleBinding
+          message: clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-ingress-shim
+            serverside-applied
+          name: cert-manager-controller-ingress-shim
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRoleBinding
+          message: clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-certificatesigningrequests
+            serverside-applied
+          name: cert-manager-controller-certificatesigningrequests
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRoleBinding
+          message: clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-approve:cert-manager-io
+            serverside-applied
+          name: cert-manager-controller-approve:cert-manager-io
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRoleBinding
+          message: clusterrolebinding.rbac.authorization.k8s.io/cert-manager-webhook:subjectaccessreviews
+            serverside-applied
+          name: cert-manager-webhook:subjectaccessreviews
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: Role
+          message: role.rbac.authorization.k8s.io/cert-manager-webhook:dynamic-serving
+            serverside-applied
+          name: cert-manager-webhook:dynamic-serving
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: Role
+          message: role.rbac.authorization.k8s.io/cert-manager-cainjector:leaderelection
+            serverside-applied
+          name: cert-manager-cainjector:leaderelection
+          namespace: kube-system
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: Role
+          message: role.rbac.authorization.k8s.io/cert-manager:leaderelection serverside-applied
+          name: cert-manager:leaderelection
+          namespace: kube-system
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: RoleBinding
+          message: rolebinding.rbac.authorization.k8s.io/cert-manager-webhook:dynamic-serving
+            serverside-applied
+          name: cert-manager-webhook:dynamic-serving
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: RoleBinding
+          message: rolebinding.rbac.authorization.k8s.io/cert-manager-cainjector:leaderelection
+            serverside-applied
+          name: cert-manager-cainjector:leaderelection
+          namespace: kube-system
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: RoleBinding
+          message: rolebinding.rbac.authorization.k8s.io/cert-manager:leaderelection
+            serverside-applied
+          name: cert-manager:leaderelection
+          namespace: kube-system
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Running
+          kind: Service
+          message: service/cert-manager-cainjector serverside-applied
+          name: cert-manager-cainjector
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Running
+          kind: Service
+          message: service/cert-manager-webhook serverside-applied
+          name: cert-manager-webhook
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Running
+          kind: Service
+          message: service/cert-manager serverside-applied
+          name: cert-manager
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apps
+          hookPhase: Running
+          images:
+          - quay.io/jetstack/cert-manager-controller:v1.22.0
+          kind: Deployment
+          message: deployment.apps/cert-manager serverside-applied
+          name: cert-manager
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apps
+          hookPhase: Running
+          images:
+          - quay.io/jetstack/cert-manager-webhook:v1.22.0
+          kind: Deployment
+          message: deployment.apps/cert-manager-webhook serverside-applied
+          name: cert-manager-webhook
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apps
+          hookPhase: Running
+          images:
+          - quay.io/jetstack/cert-manager-cainjector:v1.22.0
+          kind: Deployment
+          message: deployment.apps/cert-manager-cainjector serverside-applied
+          name: cert-manager-cainjector
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: admissionregistration.k8s.io
+          hookPhase: Running
+          kind: ValidatingWebhookConfiguration
+          message: validatingwebhookconfiguration.admissionregistration.k8s.io/cert-manager-webhook
+            serverside-applied
+          name: cert-manager-webhook
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: admissionregistration.k8s.io
+          hookPhase: Running
+          kind: MutatingWebhookConfiguration
+          message: mutatingwebhookconfiguration.admissionregistration.k8s.io/cert-manager-webhook
+            serverside-applied
+          name: cert-manager-webhook
+          namespace: cert-manager
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 071dac68a41868ba3f36257cb646d1542c568426
+        source:
+          path: parts/certificates
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    reconciledAt: "2026-12-29T14:12:21Z"
+    resourceHealthSource: appTree
+    resources:
+    - kind: Namespace
+      name: cert-manager
+      status: Synced
+      version: v1
+    - kind: Service
+      name: cert-manager
+      namespace: cert-manager
+      status: Synced
+      version: v1
+    - kind: Service
+      name: cert-manager-cainjector
+      namespace: cert-manager
+      status: Synced
+      version: v1
+    - kind: Service
+      name: cert-manager-webhook
+      namespace: cert-manager
+      status: Synced
+      version: v1
+    - kind: ServiceAccount
+      name: cert-manager
+      namespace: cert-manager
+      status: Synced
+      version: v1
+    - kind: ServiceAccount
+      name: cert-manager-cainjector
+      namespace: cert-manager
+      status: Synced
+      version: v1
+    - kind: ServiceAccount
+      name: cert-manager-webhook
+      namespace: cert-manager
+      status: Synced
+      version: v1
+    - group: admissionregistration.k8s.io
+      kind: MutatingWebhookConfiguration
+      name: cert-manager-webhook
+      status: Synced
+      version: v1
+    - group: admissionregistration.k8s.io
+      kind: ValidatingWebhookConfiguration
+      name: cert-manager-webhook
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: certificaterequests.cert-manager.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: certificates.cert-manager.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: challenges.acme.cert-manager.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: clusterissuers.cert-manager.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: issuers.cert-manager.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: orders.acme.cert-manager.io
+      status: Synced
+      version: v1
+    - group: apps
+      kind: Deployment
+      name: cert-manager
+      namespace: cert-manager
+      status: Synced
+      version: v1
+    - group: apps
+      kind: Deployment
+      name: cert-manager-cainjector
+      namespace: cert-manager
+      status: Synced
+      version: v1
+    - group: apps
+      kind: Deployment
+      name: cert-manager-webhook
+      namespace: cert-manager
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-cainjector
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-cluster-view
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-controller-approve:cert-manager-io
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-controller-certificates
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-controller-certificatesigningrequests
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-controller-challenges
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-controller-clusterissuers
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-controller-ingress-shim
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-controller-issuers
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-controller-orders
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-edit
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-view
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: cert-manager-webhook:subjectaccessreviews
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: cert-manager-cainjector
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: cert-manager-controller-approve:cert-manager-io
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: cert-manager-controller-certificates
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: cert-manager-controller-certificatesigningrequests
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: cert-manager-controller-challenges
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: cert-manager-controller-clusterissuers
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: cert-manager-controller-ingress-shim
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: cert-manager-controller-issuers
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: cert-manager-controller-orders
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: cert-manager-webhook:subjectaccessreviews
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: Role
+      name: cert-manager-webhook:dynamic-serving
+      namespace: cert-manager
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: Role
+      name: cert-manager-cainjector:leaderelection
+      namespace: kube-system
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: Role
+      name: cert-manager:leaderelection
+      namespace: kube-system
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: RoleBinding
+      name: cert-manager-webhook:dynamic-serving
+      namespace: cert-manager
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: RoleBinding
+      name: cert-manager-cainjector:leaderelection
+      namespace: kube-system
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: RoleBinding
+      name: cert-manager:leaderelection
+      namespace: kube-system
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary:
+      images:
+      - quay.io/jetstack/cert-manager-cainjector:v1.22.0
+      - quay.io/jetstack/cert-manager-controller:v1.22.0
+      - quay.io/jetstack/cert-manager-webhook:v1.22.0
+    sync:
+      comparedTo:
+        destination:
+          namespace: cert-manager
+          server: https://kubernetes.default.svc
+        source:
+          path: parts/certificates
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: "1"
+      argocd.argoproj.io/tracking-id: system:argoproj.io/Application:argocd/dashboard
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"argoproj.io/v1alpha1","kind":"Application","metadata":{"annotations":{"argocd.argoproj.io/sync-wave":"1","argocd.argoproj.io/tracking-id":"system:argoproj.io/Application:argocd/dashboard"},"finalizers":["resources-finalizer.argocd.argoproj.io"],"name":"dashboard","namespace":"argocd"},"spec":{"destination":{"namespace":"dashboard","server":"https://kubernetes.default.svc"},"project":"default","source":{"path":"parts/dashboard","repoURL":"https://github.com/SRIDHARSHINI2030/field-service-production.git","targetRevision":"071dac68a41868ba3f36257cb646d1542c568426"},"syncPolicy":{"automated":{"prune":true,"selfHeal":true},"syncOptions":["CreateNamespace=true","ServerSideApply=true"]}}}
+    creationTimestamp: "2026-12-29T14:05:43Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 20
+    name: dashboard
+    namespace: argocd
+    resourceVersion: "5358"
+    uid: 652aeab7-8c25-4bf3-85c2-7d58fa770592
+  spec:
+    destination:
+      namespace: dashboard
+      server: https://kubernetes.default.svc
+    project: default
+    source:
+      path: parts/dashboard
+      repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+      targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-29T14:06:41Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-29T14:05:43Z"
+      deployedAt: "2026-12-29T14:05:44Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      source:
+        path: parts/dashboard
+        repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+        targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    operationState:
+      finishedAt: "2026-12-29T14:05:44Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          limit: 5
+        sync:
+          prune: true
+          revision: 071dac68a41868ba3f36257cb646d1542c568426
+          source:
+            path: parts/dashboard
+            repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+            targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+          syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
+      phase: Succeeded
+      startedAt: "2026-12-29T14:05:43Z"
+      syncResult:
+        resources:
+        - group: ""
+          hookPhase: Running
+          kind: Namespace
+          message: namespace/dashboard serverside-applied
+          name: dashboard
+          namespace: ""
+          status: Synced
+          syncPhase: PreSync
+          version: v1
+        - group: ""
+          hookPhase: Running
+          kind: ConfigMap
+          message: configmap/sources-d79hcg7tkc serverside-applied
+          name: sources-d79hcg7tkc
+          namespace: dashboard
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Running
+          kind: ConfigMap
+          message: configmap/pages-bkk24f85t6 serverside-applied
+          name: pages-bkk24f85t6
+          namespace: dashboard
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apps
+          hookPhase: Running
+          images:
+          - docker.io/grafana/grafana:13.4.1
+          kind: Deployment
+          message: deployment.apps/grafana serverside-applied
+          name: grafana
+          namespace: dashboard
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 071dac68a41868ba3f36257cb646d1542c568426
+        source:
+          path: parts/dashboard
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    reconciledAt: "2026-12-29T14:12:19Z"
+    resourceHealthSource: appTree
+    resources:
+    - kind: ConfigMap
+      name: pages-bkk24f85t6
+      namespace: dashboard
+      status: Synced
+      version: v1
+    - kind: ConfigMap
+      name: sources-d79hcg7tkc
+      namespace: dashboard
+      status: Synced
+      version: v1
+    - group: apps
+      kind: Deployment
+      name: grafana
+      namespace: dashboard
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Kustomize
+    summary:
+      images:
+      - docker.io/grafana/grafana:13.4.1
+    sync:
+      comparedTo:
+        destination:
+          namespace: dashboard
+          server: https://kubernetes.default.svc
+        source:
+          path: parts/dashboard
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: "1"
+      argocd.argoproj.io/tracking-id: system:argoproj.io/Application:argocd/database-operator
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"argoproj.io/v1alpha1","kind":"Application","metadata":{"annotations":{"argocd.argoproj.io/sync-wave":"1","argocd.argoproj.io/tracking-id":"system:argoproj.io/Application:argocd/database-operator"},"finalizers":["resources-finalizer.argocd.argoproj.io"],"name":"database-operator","namespace":"argocd"},"spec":{"destination":{"namespace":"database-operator","server":"https://kubernetes.default.svc"},"project":"default","source":{"path":"parts/database-operator","repoURL":"https://github.com/SRIDHARSHINI2030/field-service-production.git","targetRevision":"071dac68a41868ba3f36257cb646d1542c568426"},"syncPolicy":{"automated":{"prune":true,"selfHeal":true},"syncOptions":["CreateNamespace=true","ServerSideApply=true"]}}}
+    creationTimestamp: "2026-12-29T14:05:43Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 41
+    name: database-operator
+    namespace: argocd
+    resourceVersion: "5196"
+    uid: fcc2404c-2dd1-4a5a-bb30-59f3eca0531b
+  spec:
+    destination:
+      namespace: database-operator
+      server: https://kubernetes.default.svc
+    project: default
+    source:
+      path: parts/database-operator
+      repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+      targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-29T14:07:34Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-29T14:05:45Z"
+      deployedAt: "2026-12-29T14:05:58Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      source:
+        path: parts/database-operator
+        repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+        targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    operationState:
+      finishedAt: "2026-12-29T14:07:03Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 4
+          prune: true
+          resources:
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: clusters.postgresql.cnpg.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: databaseroles.postgresql.cnpg.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: poolers.postgresql.cnpg.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: subscriptions.postgresql.cnpg.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: backups.postgresql.cnpg.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: clusterimagecatalogs.postgresql.cnpg.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: scheduledbackups.postgresql.cnpg.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: databases.postgresql.cnpg.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: failoverquorums.postgresql.cnpg.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: imagecatalogs.postgresql.cnpg.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: publications.postgresql.cnpg.io
+          revision: 071dac68a41868ba3f36257cb646d1542c568426
+          source:
+            path: parts/database-operator
+            repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+            targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+          syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
+      phase: Succeeded
+      startedAt: "2026-12-29T14:07:01Z"
+      syncResult:
+        resources:
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/backups.postgresql.cnpg.io
+            serverside-applied
+          name: backups.postgresql.cnpg.io
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/failoverquorums.postgresql.cnpg.io
+            serverside-applied
+          name: failoverquorums.postgresql.cnpg.io
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/clusterimagecatalogs.postgresql.cnpg.io
+            serverside-applied
+          name: clusterimagecatalogs.postgresql.cnpg.io
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/imagecatalogs.postgresql.cnpg.io
+            serverside-applied
+          name: imagecatalogs.postgresql.cnpg.io
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/subscriptions.postgresql.cnpg.io
+            serverside-applied
+          name: subscriptions.postgresql.cnpg.io
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/publications.postgresql.cnpg.io
+            serverside-applied
+          name: publications.postgresql.cnpg.io
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/scheduledbackups.postgresql.cnpg.io
+            serverside-applied
+          name: scheduledbackups.postgresql.cnpg.io
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/databases.postgresql.cnpg.io
+            serverside-applied
+          name: databases.postgresql.cnpg.io
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/databaseroles.postgresql.cnpg.io
+            serverside-applied
+          name: databaseroles.postgresql.cnpg.io
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/clusters.postgresql.cnpg.io
+            serverside-applied
+          name: clusters.postgresql.cnpg.io
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/poolers.postgresql.cnpg.io
+            serverside-applied
+          name: poolers.postgresql.cnpg.io
+          namespace: database-operator
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 071dac68a41868ba3f36257cb646d1542c568426
+        source:
+          path: parts/database-operator
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    reconciledAt: "2026-12-29T14:11:52Z"
+    resourceHealthSource: appTree
+    resources:
+    - kind: ConfigMap
+      name: cnpg-controller-manager-config
+      namespace: database-operator
+      status: Synced
+      version: v1
+    - kind: ConfigMap
+      name: cnpg-default-monitoring
+      namespace: database-operator
+      status: Synced
+      version: v1
+    - kind: Service
+      name: cnpg-webhook-service
+      namespace: database-operator
+      status: Synced
+      version: v1
+    - kind: ServiceAccount
+      name: database-operator-cloudnative-pg
+      namespace: database-operator
+      status: Synced
+      version: v1
+    - group: admissionregistration.k8s.io
+      kind: MutatingWebhookConfiguration
+      name: cnpg-mutating-webhook-configuration
+      status: Synced
+      version: v1
+    - group: admissionregistration.k8s.io
+      kind: ValidatingWebhookConfiguration
+      name: cnpg-validating-webhook-configuration
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: backups.postgresql.cnpg.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: clusterimagecatalogs.postgresql.cnpg.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: clusters.postgresql.cnpg.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: databaseroles.postgresql.cnpg.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: databases.postgresql.cnpg.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: failoverquorums.postgresql.cnpg.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: imagecatalogs.postgresql.cnpg.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: poolers.postgresql.cnpg.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: publications.postgresql.cnpg.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: scheduledbackups.postgresql.cnpg.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: subscriptions.postgresql.cnpg.io
+      status: Synced
+      version: v1
+    - group: apps
+      kind: Deployment
+      name: database-operator-cloudnative-pg
+      namespace: database-operator
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: database-operator-cloudnative-pg
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: database-operator-cloudnative-pg-edit
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: database-operator-cloudnative-pg-view
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: database-operator-cloudnative-pg
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Helm
+    summary:
+      images:
+      - ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0
+    sync:
+      comparedTo:
+        destination:
+          namespace: database-operator
+          server: https://kubernetes.default.svc
+        source:
+          path: parts/database-operator
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: "1"
+      argocd.argoproj.io/tracking-id: system:argoproj.io/Application:argocd/gateway
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"argoproj.io/v1alpha1","kind":"Application","metadata":{"annotations":{"argocd.argoproj.io/sync-wave":"1","argocd.argoproj.io/tracking-id":"system:argoproj.io/Application:argocd/gateway"},"finalizers":["resources-finalizer.argocd.argoproj.io"],"name":"gateway","namespace":"argocd"},"spec":{"destination":{"namespace":"gateway","server":"https://kubernetes.default.svc"},"project":"default","source":{"path":"parts/gateway","repoURL":"https://github.com/SRIDHARSHINI2030/field-service-production.git","targetRevision":"071dac68a41868ba3f36257cb646d1542c568426"},"syncPolicy":{"automated":{"prune":true,"selfHeal":true},"syncOptions":["CreateNamespace=true","ServerSideApply=true"]}}}
+    creationTimestamp: "2026-12-29T14:05:43Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 54
+    name: gateway
+    namespace: argocd
+    resourceVersion: "5374"
+    uid: e1567b93-13c5-43a5-a5e3-30c8c7dc3144
+  spec:
+    destination:
+      namespace: gateway
+      server: https://kubernetes.default.svc
+    project: default
+    source:
+      path: parts/gateway
+      repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+      targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-29T14:08:42Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-29T14:05:46Z"
+      deployedAt: "2026-12-29T14:06:55Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      source:
+        path: parts/gateway
+        repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+        targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    operationState:
+      finishedAt: "2026-12-29T14:07:50Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 4
+          prune: true
+          resources:
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: httproutefilters.gateway.envoyproxy.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: httproutes.gateway.networking.k8s.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: envoypatchpolicies.gateway.envoyproxy.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: xbackends.gateway.networking.x-k8s.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: tcproutes.gateway.networking.k8s.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: listenersets.gateway.networking.k8s.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: clienttrafficpolicies.gateway.envoyproxy.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: envoyextensionpolicies.gateway.envoyproxy.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: gatewayclasses.gateway.networking.k8s.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: referencegrants.gateway.networking.k8s.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: tlsroutes.gateway.networking.k8s.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: udproutes.gateway.networking.k8s.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: envoyproxies.gateway.envoyproxy.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: gateways.gateway.networking.k8s.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: xmeshes.gateway.networking.x-k8s.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: backendtrafficpolicies.gateway.envoyproxy.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: backends.gateway.envoyproxy.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: grpcroutes.gateway.networking.k8s.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: xbackendtrafficpolicies.gateway.networking.x-k8s.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: securitypolicies.gateway.envoyproxy.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: backendtlspolicies.gateway.networking.k8s.io
+          - kind: ServiceAccount
+            name: gateway-gateway-helm-certgen
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRole
+            name: gateway-gateway-helm-certgen:gateway
+          - group: admissionregistration.k8s.io
+            kind: MutatingWebhookConfiguration
+            name: envoy-gateway-topology-injector.gateway
+          - group: rbac.authorization.k8s.io
+            kind: ClusterRoleBinding
+            name: gateway-gateway-helm-certgen:gateway
+          - group: rbac.authorization.k8s.io
+            kind: RoleBinding
+            name: gateway-gateway-helm-certgen
+          - group: rbac.authorization.k8s.io
+            kind: Role
+            name: gateway-gateway-helm-certgen
+          revision: 071dac68a41868ba3f36257cb646d1542c568426
+          source:
+            path: parts/gateway
+            repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+            targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+          syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
+      phase: Succeeded
+      startedAt: "2026-12-29T14:07:44Z"
+      syncResult:
+        resources:
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/referencegrants.gateway.networking.k8s.io
+            serverside-applied
+          name: referencegrants.gateway.networking.k8s.io
+          namespace: gateway
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/xbackendtrafficpolicies.gateway.networking.x-k8s.io
+            serverside-applied
+          name: xbackendtrafficpolicies.gateway.networking.x-k8s.io
+          namespace: gateway
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/backendtlspolicies.gateway.networking.k8s.io
+            serverside-applied
+          name: backendtlspolicies.gateway.networking.k8s.io
+          namespace: gateway
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/backends.gateway.envoyproxy.io
+            serverside-applied
+          name: backends.gateway.envoyproxy.io
+          namespace: gateway
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/httproutefilters.gateway.envoyproxy.io
+            serverside-applied
+          name: httproutefilters.gateway.envoyproxy.io
+          namespace: gateway
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/gatewayclasses.gateway.networking.k8s.io
+            serverside-applied
+          name: gatewayclasses.gateway.networking.k8s.io
+          namespace: gateway
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/xmeshes.gateway.networking.x-k8s.io
+            serverside-applied
+          name: xmeshes.gateway.networking.x-k8s.io
+          namespace: gateway
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/envoypatchpolicies.gateway.envoyproxy.io
+            serverside-applied
+          name: envoypatchpolicies.gateway.envoyproxy.io
+          namespace: gateway
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/tcproutes.gateway.networking.k8s.io
+            serverside-applied
+          name: tcproutes.gateway.networking.k8s.io
+          namespace: gateway
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/listenersets.gateway.networking.k8s.io
+            serverside-applied
+          name: listenersets.gateway.networking.k8s.io
+          namespace: gateway
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/xbackends.gateway.networking.x-k8s.io
+            serverside-applied
+          name: xbackends.gateway.networking.x-k8s.io
+          namespace: gateway
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/udproutes.gateway.networking.k8s.io
+            serverside-applied
+          name: udproutes.gateway.networking.k8s.io
+          namespace: gateway
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/gateways.gateway.networking.k8s.io
+            serverside-applied
+          name: gateways.gateway.networking.k8s.io
+          namespace: gateway
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/tlsroutes.gateway.networking.k8s.io
+            serverside-applied
+          name: tlsroutes.gateway.networking.k8s.io
+          namespace: gateway
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/backendtrafficpolicies.gateway.envoyproxy.io
+            serverside-applied
+          name: backendtrafficpolicies.gateway.envoyproxy.io
+          namespace: gateway
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/grpcroutes.gateway.networking.k8s.io
+            serverside-applied
+          name: grpcroutes.gateway.networking.k8s.io
+          namespace: gateway
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/clienttrafficpolicies.gateway.envoyproxy.io
+            serverside-applied
+          name: clienttrafficpolicies.gateway.envoyproxy.io
+          namespace: gateway
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/envoyextensionpolicies.gateway.envoyproxy.io
+            serverside-applied
+          name: envoyextensionpolicies.gateway.envoyproxy.io
+          namespace: gateway
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/httproutes.gateway.networking.k8s.io
+            serverside-applied
+          name: httproutes.gateway.networking.k8s.io
+          namespace: gateway
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/securitypolicies.gateway.envoyproxy.io
+            serverside-applied
+          name: securitypolicies.gateway.envoyproxy.io
+          namespace: gateway
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/envoyproxies.gateway.envoyproxy.io
+            serverside-applied
+          name: envoyproxies.gateway.envoyproxy.io
+          namespace: gateway
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 071dac68a41868ba3f36257cb646d1542c568426
+        source:
+          path: parts/gateway
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    reconciledAt: "2026-12-29T14:12:21Z"
+    resourceHealthSource: appTree
+    resources:
+    - kind: ConfigMap
+      name: envoy-gateway-config
+      namespace: gateway
+      status: Synced
+      version: v1
+    - kind: Service
+      name: envoy-gateway
+      namespace: gateway
+      status: Synced
+      version: v1
+    - kind: ServiceAccount
+      name: envoy-gateway
+      namespace: gateway
+      status: Synced
+      version: v1
+    - hook: true
+      kind: ServiceAccount
+      name: gateway-gateway-helm-certgen
+      namespace: gateway
+      requiresPruning: true
+      syncWave: -1
+      version: v1
+    - group: admissionregistration.k8s.io
+      hook: true
+      kind: MutatingWebhookConfiguration
+      name: envoy-gateway-topology-injector.gateway
+      requiresPruning: true
+      syncWave: -1
+      version: v1
+    - group: admissionregistration.k8s.io
+      kind: ValidatingAdmissionPolicy
+      name: safe-upgrades.gateway.networking.k8s.io
+      status: Synced
+      version: v1
+    - group: admissionregistration.k8s.io
+      kind: ValidatingAdmissionPolicyBinding
+      name: safe-upgrades.gateway.networking.k8s.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: backends.gateway.envoyproxy.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: backendtlspolicies.gateway.networking.k8s.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: backendtrafficpolicies.gateway.envoyproxy.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: clienttrafficpolicies.gateway.envoyproxy.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: envoyextensionpolicies.gateway.envoyproxy.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: envoypatchpolicies.gateway.envoyproxy.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: envoyproxies.gateway.envoyproxy.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: gatewayclasses.gateway.networking.k8s.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: gateways.gateway.networking.k8s.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: grpcroutes.gateway.networking.k8s.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: httproutefilters.gateway.envoyproxy.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: httproutes.gateway.networking.k8s.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: listenersets.gateway.networking.k8s.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: referencegrants.gateway.networking.k8s.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: securitypolicies.gateway.envoyproxy.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: tcproutes.gateway.networking.k8s.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: tlsroutes.gateway.networking.k8s.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: udproutes.gateway.networking.k8s.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: xbackends.gateway.networking.x-k8s.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: xbackendtrafficpolicies.gateway.networking.x-k8s.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: xmeshes.gateway.networking.x-k8s.io
+      status: Synced
+      version: v1
+    - group: apps
+      kind: Deployment
+      name: envoy-gateway
+      namespace: gateway
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      hook: true
+      kind: ClusterRole
+      name: gateway-gateway-helm-certgen:gateway
+      requiresPruning: true
+      syncWave: -1
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: gateway-gateway-helm-envoy-gateway-role
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      hook: true
+      kind: ClusterRoleBinding
+      name: gateway-gateway-helm-certgen:gateway
+      requiresPruning: true
+      syncWave: -1
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: gateway-gateway-helm-envoy-gateway-rolebinding
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      hook: true
+      kind: Role
+      name: gateway-gateway-helm-certgen
+      namespace: gateway
+      requiresPruning: true
+      syncWave: -1
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: Role
+      name: gateway-gateway-helm-infra-manager
+      namespace: gateway
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: Role
+      name: gateway-gateway-helm-leader-election-role
+      namespace: gateway
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      hook: true
+      kind: RoleBinding
+      name: gateway-gateway-helm-certgen
+      namespace: gateway
+      requiresPruning: true
+      syncWave: -1
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: RoleBinding
+      name: gateway-gateway-helm-infra-manager
+      namespace: gateway
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: RoleBinding
+      name: gateway-gateway-helm-leader-election-rolebinding
+      namespace: gateway
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Helm
+    summary:
+      images:
+      - docker.io/envoyproxy/gateway:v1.10.1
+    sync:
+      comparedTo:
+        destination:
+          namespace: gateway
+          server: https://kubernetes.default.svc
+        source:
+          path: parts/gateway
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: "1"
+      argocd.argoproj.io/tracking-id: system:argoproj.io/Application:argocd/logs
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"argoproj.io/v1alpha1","kind":"Application","metadata":{"annotations":{"argocd.argoproj.io/sync-wave":"1","argocd.argoproj.io/tracking-id":"system:argoproj.io/Application:argocd/logs"},"finalizers":["resources-finalizer.argocd.argoproj.io"],"name":"logs","namespace":"argocd"},"spec":{"destination":{"namespace":"logs","server":"https://kubernetes.default.svc"},"project":"default","source":{"path":"parts/logs","repoURL":"https://github.com/SRIDHARSHINI2030/field-service-production.git","targetRevision":"071dac68a41868ba3f36257cb646d1542c568426"},"syncPolicy":{"automated":{"prune":true,"selfHeal":true},"syncOptions":["CreateNamespace=true","ServerSideApply=true"]}}}
+    creationTimestamp: "2026-12-29T14:05:43Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 23
+    name: logs
+    namespace: argocd
+    resourceVersion: "5195"
+    uid: 73417446-651c-45f9-84f2-a3f950485e6c
+  spec:
+    destination:
+      namespace: logs
+      server: https://kubernetes.default.svc
+    project: default
+    source:
+      path: parts/logs
+      repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+      targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-29T14:06:43Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-29T14:05:43Z"
+      deployedAt: "2026-12-29T14:05:47Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      source:
+        path: parts/logs
+        repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+        targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    operationState:
+      finishedAt: "2026-12-29T14:05:47Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          limit: 5
+        sync:
+          prune: true
+          revision: 071dac68a41868ba3f36257cb646d1542c568426
+          source:
+            path: parts/logs
+            repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+            targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+          syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
+      phase: Succeeded
+      startedAt: "2026-12-29T14:05:43Z"
+      syncResult:
+        resources:
+        - group: ""
+          hookPhase: Running
+          kind: Namespace
+          message: namespace/logs serverside-applied
+          name: logs
+          namespace: ""
+          status: Synced
+          syncPhase: PreSync
+          version: v1
+        - group: ""
+          hookPhase: Running
+          kind: ServiceAccount
+          message: serviceaccount/collect serverside-applied
+          name: collect
+          namespace: logs
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Running
+          kind: ConfigMap
+          message: configmap/store-c964tm24gh serverside-applied
+          name: store-c964tm24gh
+          namespace: logs
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Running
+          kind: ConfigMap
+          message: configmap/collect-m78b4g4bmk serverside-applied
+          name: collect-m78b4g4bmk
+          namespace: logs
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/collect-logs serverside-applied
+          name: collect-logs
+          namespace: logs
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRoleBinding
+          message: clusterrolebinding.rbac.authorization.k8s.io/collect-logs serverside-applied
+          name: collect-logs
+          namespace: logs
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Running
+          kind: Service
+          message: service/store serverside-applied
+          name: store
+          namespace: logs
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apps
+          hookPhase: Running
+          images:
+          - docker.io/grafana/alloy:v1.23.0
+          kind: Deployment
+          message: deployment.apps/collect serverside-applied
+          name: collect
+          namespace: logs
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apps
+          hookPhase: Running
+          images:
+          - docker.io/grafana/loki:3.7.11
+          kind: StatefulSet
+          message: statefulset.apps/store serverside-applied
+          name: store
+          namespace: logs
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 071dac68a41868ba3f36257cb646d1542c568426
+        source:
+          path: parts/logs
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    reconciledAt: "2026-12-29T14:11:52Z"
+    resourceHealthSource: appTree
+    resources:
+    - kind: ConfigMap
+      name: collect-m78b4g4bmk
+      namespace: logs
+      status: Synced
+      version: v1
+    - kind: ConfigMap
+      name: store-c964tm24gh
+      namespace: logs
+      status: Synced
+      version: v1
+    - kind: Service
+      name: store
+      namespace: logs
+      status: Synced
+      version: v1
+    - kind: ServiceAccount
+      name: collect
+      namespace: logs
+      status: Synced
+      version: v1
+    - group: apps
+      kind: Deployment
+      name: collect
+      namespace: logs
+      status: Synced
+      version: v1
+    - group: apps
+      kind: StatefulSet
+      name: store
+      namespace: logs
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: collect-logs
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: collect-logs
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Kustomize
+    summary:
+      images:
+      - docker.io/grafana/alloy:v1.23.0
+      - docker.io/grafana/loki:3.7.11
+    sync:
+      comparedTo:
+        destination:
+          namespace: logs
+          server: https://kubernetes.default.svc
+        source:
+          path: parts/logs
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    annotations:
+      argocd.argoproj.io/compare-options: ServerSideDiff=false
+      argocd.argoproj.io/sync-wave: "4"
+      argocd.argoproj.io/tracking-id: system:argoproj.io/Application:argocd/made-up-work
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"argoproj.io/v1alpha1","kind":"Application","metadata":{"annotations":{"argocd.argoproj.io/compare-options":"ServerSideDiff=false","argocd.argoproj.io/sync-wave":"4","argocd.argoproj.io/tracking-id":"system:argoproj.io/Application:argocd/made-up-work"},"finalizers":["resources-finalizer.argocd.argoproj.io"],"name":"made-up-work","namespace":"argocd"},"spec":{"destination":{"namespace":"website","server":"https://kubernetes.default.svc"},"project":"default","source":{"path":"made-up-work","repoURL":"https://github.com/SRIDHARSHINI2030/field-service-production.git","targetRevision":"071dac68a41868ba3f36257cb646d1542c568426"},"syncPolicy":{"automated":{"prune":true,"selfHeal":true},"syncOptions":["CreateNamespace=true","ServerSideApply=true"]}}}
+    creationTimestamp: "2026-12-29T14:11:06Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 11
+    name: made-up-work
+    namespace: argocd
+    resourceVersion: "5452"
+    uid: a54900c1-b563-4073-b52d-c2aa78b34532
+  spec:
+    destination:
+      namespace: website
+      server: https://kubernetes.default.svc
+    project: default
+    source:
+      path: made-up-work
+      repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+      targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-29T14:12:36Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-29T14:11:06Z"
+      deployedAt: "2026-12-29T14:11:07Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      source:
+        path: made-up-work
+        repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+        targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    operationState:
+      finishedAt: "2026-12-29T14:11:07Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          limit: 5
+        sync:
+          prune: true
+          revision: 071dac68a41868ba3f36257cb646d1542c568426
+          source:
+            path: made-up-work
+            repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+            targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+          syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
+      phase: Succeeded
+      startedAt: "2026-12-29T14:11:06Z"
+      syncResult:
+        resources:
+        - group: batch
+          hookPhase: Running
+          images:
+          - ghcr.io/sridharshini2030/field-service-made-up-work:a3fa0ff
+          kind: Job
+          message: job.batch/made-up-work-a3fa0ff serverside-applied
+          name: made-up-work-a3fa0ff
+          namespace: website
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 071dac68a41868ba3f36257cb646d1542c568426
+        source:
+          path: made-up-work
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    reconciledAt: "2026-12-29T14:12:19Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: batch
+      kind: Job
+      name: made-up-work-a3fa0ff
+      namespace: website
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Kustomize
+    summary:
+      images:
+      - ghcr.io/sridharshini2030/field-service-made-up-work:a3fa0ff
+    sync:
+      comparedTo:
+        destination:
+          namespace: website
+          server: https://kubernetes.default.svc
+        source:
+          path: made-up-work
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: "1"
+      argocd.argoproj.io/tracking-id: system:argoproj.io/Application:argocd/metrics-server
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"argoproj.io/v1alpha1","kind":"Application","metadata":{"annotations":{"argocd.argoproj.io/sync-wave":"1","argocd.argoproj.io/tracking-id":"system:argoproj.io/Application:argocd/metrics-server"},"finalizers":["resources-finalizer.argocd.argoproj.io"],"name":"metrics-server","namespace":"argocd"},"spec":{"destination":{"namespace":"kube-system","server":"https://kubernetes.default.svc"},"project":"default","source":{"path":"parts/metrics-server","repoURL":"https://github.com/SRIDHARSHINI2030/field-service-production.git","targetRevision":"071dac68a41868ba3f36257cb646d1542c568426"},"syncPolicy":{"automated":{"prune":true,"selfHeal":true},"syncOptions":["CreateNamespace=true","ServerSideApply=true"]}}}
+    creationTimestamp: "2026-12-29T14:05:43Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 22
+    name: metrics-server
+    namespace: argocd
+    resourceVersion: "5364"
+    uid: cae89b8a-b8ab-4195-93cc-6a4e63e024f1
+  spec:
+    destination:
+      namespace: kube-system
+      server: https://kubernetes.default.svc
+    project: default
+    source:
+      path: parts/metrics-server
+      repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+      targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-29T14:06:19Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-29T14:05:43Z"
+      deployedAt: "2026-12-29T14:05:45Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      source:
+        path: parts/metrics-server
+        repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+        targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    operationState:
+      finishedAt: "2026-12-29T14:05:45Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          limit: 5
+        sync:
+          prune: true
+          revision: 071dac68a41868ba3f36257cb646d1542c568426
+          source:
+            path: parts/metrics-server
+            repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+            targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+          syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
+      phase: Succeeded
+      startedAt: "2026-12-29T14:05:43Z"
+      syncResult:
+        resources:
+        - group: ""
+          hookPhase: Running
+          kind: ServiceAccount
+          message: serviceaccount/metrics-server serverside-applied
+          name: metrics-server
+          namespace: kube-system
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/system:metrics-server serverside-applied
+          name: system:metrics-server
+          namespace: kube-system
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/system:aggregated-metrics-reader
+            serverside-applied
+          name: system:aggregated-metrics-reader
+          namespace: kube-system
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRoleBinding
+          message: clusterrolebinding.rbac.authorization.k8s.io/metrics-server:system:auth-delegator
+            serverside-applied
+          name: metrics-server:system:auth-delegator
+          namespace: kube-system
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: ClusterRoleBinding
+          message: clusterrolebinding.rbac.authorization.k8s.io/system:metrics-server
+            serverside-applied
+          name: system:metrics-server
+          namespace: kube-system
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Running
+          kind: RoleBinding
+          message: rolebinding.rbac.authorization.k8s.io/metrics-server-auth-reader
+            serverside-applied
+          name: metrics-server-auth-reader
+          namespace: kube-system
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Running
+          kind: Service
+          message: service/metrics-server serverside-applied
+          name: metrics-server
+          namespace: kube-system
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apps
+          hookPhase: Running
+          images:
+          - registry.k8s.io/metrics-server/metrics-server:v0.9.2
+          kind: Deployment
+          message: deployment.apps/metrics-server serverside-applied
+          name: metrics-server
+          namespace: kube-system
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiregistration.k8s.io
+          hookPhase: Running
+          kind: APIService
+          message: apiservice.apiregistration.k8s.io/v1beta1.metrics.k8s.io serverside-applied
+          name: v1beta1.metrics.k8s.io
+          namespace: kube-system
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 071dac68a41868ba3f36257cb646d1542c568426
+        source:
+          path: parts/metrics-server
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    reconciledAt: "2026-12-29T14:12:20Z"
+    resourceHealthSource: appTree
+    resources:
+    - kind: Service
+      name: metrics-server
+      namespace: kube-system
+      status: Synced
+      version: v1
+    - kind: ServiceAccount
+      name: metrics-server
+      namespace: kube-system
+      status: Synced
+      version: v1
+    - group: apiregistration.k8s.io
+      kind: APIService
+      name: v1beta1.metrics.k8s.io
+      status: Synced
+      version: v1
+    - group: apps
+      kind: Deployment
+      name: metrics-server
+      namespace: kube-system
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:aggregated-metrics-reader
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: system:metrics-server
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: metrics-server:system:auth-delegator
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: system:metrics-server
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: RoleBinding
+      name: metrics-server-auth-reader
+      namespace: kube-system
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Kustomize
+    summary:
+      images:
+      - registry.k8s.io/metrics-server/metrics-server:v0.9.2
+    sync:
+      comparedTo:
+        destination:
+          namespace: kube-system
+          server: https://kubernetes.default.svc
+        source:
+          path: parts/metrics-server
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: "1"
+      argocd.argoproj.io/tracking-id: system:argoproj.io/Application:argocd/monitoring
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"argoproj.io/v1alpha1","kind":"Application","metadata":{"annotations":{"argocd.argoproj.io/sync-wave":"1","argocd.argoproj.io/tracking-id":"system:argoproj.io/Application:argocd/monitoring"},"finalizers":["resources-finalizer.argocd.argoproj.io"],"name":"monitoring","namespace":"argocd"},"spec":{"destination":{"namespace":"monitoring","server":"https://kubernetes.default.svc"},"project":"default","source":{"path":"parts/monitoring","repoURL":"https://github.com/SRIDHARSHINI2030/field-service-production.git","targetRevision":"071dac68a41868ba3f36257cb646d1542c568426"},"syncPolicy":{"automated":{"prune":true,"selfHeal":true},"syncOptions":["CreateNamespace=true","ServerSideApply=true"]}}}
+    creationTimestamp: "2026-12-29T14:05:43Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 54
+    name: monitoring
+    namespace: argocd
+    resourceVersion: "5368"
+    uid: 775a21d5-ebbd-456a-877e-cd86572b5092
+  spec:
+    destination:
+      namespace: monitoring
+      server: https://kubernetes.default.svc
+    project: default
+    source:
+      path: parts/monitoring
+      repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+      targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-29T14:07:57Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-29T14:05:46Z"
+      deployedAt: "2026-12-29T14:08:45Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      source:
+        path: parts/monitoring
+        repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+        targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    operationState:
+      finishedAt: "2026-12-29T14:08:45Z"
+      message: successfully synced (no more tasks)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          limit: 5
+        sync:
+          prune: true
+          revision: 071dac68a41868ba3f36257cb646d1542c568426
+          source:
+            path: parts/monitoring
+            repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+            targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+          syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
+      phase: Succeeded
+      retryCount: 1
+      startedAt: "2026-12-29T14:05:46Z"
+      syncResult:
+        resources:
+        - group: ""
+          hookPhase: Succeeded
+          hookType: PreSync
+          kind: ServiceAccount
+          message: monitoring-admission created
+          name: monitoring-admission
+          namespace: monitoring
+          status: Synced
+          syncPhase: PreSync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          hookType: PreSync
+          kind: ClusterRole
+          message: monitoring-admission created
+          name: monitoring-admission
+          namespace: monitoring
+          status: Synced
+          syncPhase: PreSync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          hookType: PreSync
+          kind: ClusterRoleBinding
+          message: monitoring-admission created
+          name: monitoring-admission
+          namespace: monitoring
+          status: Synced
+          syncPhase: PreSync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          hookType: PreSync
+          kind: Role
+          message: monitoring-admission created
+          name: monitoring-admission
+          namespace: monitoring
+          status: Synced
+          syncPhase: PreSync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          hookType: PreSync
+          kind: RoleBinding
+          message: monitoring-admission created
+          name: monitoring-admission
+          namespace: monitoring
+          status: Synced
+          syncPhase: PreSync
+          version: v1
+        - group: batch
+          hookPhase: Succeeded
+          hookType: PreSync
+          images:
+          - ghcr.io/jkroepke/kube-webhook-certgen:1.11.4
+          kind: Job
+          message: Reached expected number of succeeded pods
+          name: monitoring-admission-create
+          namespace: monitoring
+          status: Synced
+          syncPhase: PreSync
+          version: v1
+        - group: ""
+          hookPhase: Succeeded
+          kind: ServiceAccount
+          message: serviceaccount/monitoring-prometheus-node-exporter serverside-applied
+          name: monitoring-prometheus-node-exporter
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Succeeded
+          kind: ServiceAccount
+          message: serviceaccount/monitoring-alertmanager serverside-applied
+          name: monitoring-alertmanager
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Succeeded
+          kind: ServiceAccount
+          message: serviceaccount/monitoring-operator serverside-applied
+          name: monitoring-operator
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Succeeded
+          kind: ServiceAccount
+          message: serviceaccount/monitoring-kube-state-metrics serverside-applied
+          name: monitoring-kube-state-metrics
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Succeeded
+          kind: ServiceAccount
+          message: serviceaccount/monitoring-prometheus serverside-applied
+          name: monitoring-prometheus
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Succeeded
+          kind: Secret
+          message: secret/monitoring-prometheus-token serverside-applied
+          name: monitoring-prometheus-token
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Succeeded
+          kind: Secret
+          message: secret/alertmanager-monitoring-alertmanager serverside-applied
+          name: alertmanager-monitoring-alertmanager
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Succeeded
+          kind: ConfigMap
+          message: configmap/phone serverside-applied
+          name: phone
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Succeeded
+          kind: CustomResourceDefinition
+          message: CRD is healthy
+          name: prometheusrules.monitoring.coreos.com
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Succeeded
+          kind: CustomResourceDefinition
+          message: CRD is healthy
+          name: podmonitors.monitoring.coreos.com
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Succeeded
+          kind: CustomResourceDefinition
+          message: CRD is healthy
+          name: probes.monitoring.coreos.com
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Succeeded
+          kind: CustomResourceDefinition
+          message: CRD is healthy
+          name: servicemonitors.monitoring.coreos.com
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Succeeded
+          kind: CustomResourceDefinition
+          message: CRD is healthy
+          name: thanosrulers.monitoring.coreos.com
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Succeeded
+          kind: CustomResourceDefinition
+          message: CRD is healthy
+          name: alertmanagers.monitoring.coreos.com
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Succeeded
+          kind: CustomResourceDefinition
+          message: CRD is healthy
+          name: scrapeconfigs.monitoring.coreos.com
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Succeeded
+          kind: CustomResourceDefinition
+          message: CRD is healthy
+          name: alertmanagerconfigs.monitoring.coreos.com
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Succeeded
+          kind: CustomResourceDefinition
+          message: CRD is healthy
+          name: prometheusagents.monitoring.coreos.com
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Succeeded
+          kind: CustomResourceDefinition
+          message: CRD is healthy
+          name: prometheuses.monitoring.coreos.com
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/monitoring-operator serverside-applied
+          name: monitoring-operator
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/monitoring-prometheus serverside-applied
+          name: monitoring-prometheus
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          kind: ClusterRole
+          message: clusterrole.rbac.authorization.k8s.io/monitoring-kube-state-metrics
+            serverside-applied
+          name: monitoring-kube-state-metrics
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          kind: ClusterRoleBinding
+          message: clusterrolebinding.rbac.authorization.k8s.io/monitoring-prometheus
+            serverside-applied
+          name: monitoring-prometheus
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          kind: ClusterRoleBinding
+          message: clusterrolebinding.rbac.authorization.k8s.io/monitoring-kube-state-metrics
+            serverside-applied
+          name: monitoring-kube-state-metrics
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          kind: ClusterRoleBinding
+          message: clusterrolebinding.rbac.authorization.k8s.io/monitoring-operator
+            serverside-applied
+          name: monitoring-operator
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Succeeded
+          kind: Service
+          message: service/monitoring-prometheus-node-exporter serverside-applied
+          name: monitoring-prometheus-node-exporter
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Succeeded
+          kind: Service
+          message: service/monitoring-operator serverside-applied
+          name: monitoring-operator
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Succeeded
+          kind: Service
+          message: service/monitoring-prometheus serverside-applied
+          name: monitoring-prometheus
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Succeeded
+          kind: Service
+          message: service/monitoring-alertmanager serverside-applied
+          name: monitoring-alertmanager
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Succeeded
+          kind: Service
+          message: service/phone serverside-applied
+          name: phone
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Succeeded
+          kind: Service
+          message: service/monitoring-kube-state-metrics serverside-applied
+          name: monitoring-kube-state-metrics
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apps
+          hookPhase: Succeeded
+          images:
+          - quay.io/prometheus/node-exporter:v1.13.1-distroless
+          kind: DaemonSet
+          message: daemonset.apps/monitoring-prometheus-node-exporter serverside-applied
+          name: monitoring-prometheus-node-exporter
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apps
+          hookPhase: Succeeded
+          images:
+          - registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0
+          kind: Deployment
+          message: deployment.apps/monitoring-kube-state-metrics serverside-applied
+          name: monitoring-kube-state-metrics
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apps
+          hookPhase: Succeeded
+          images:
+          - docker.io/library/node:24.24.0-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+          kind: Deployment
+          message: deployment.apps/phone serverside-applied
+          name: phone
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apps
+          hookPhase: Succeeded
+          images:
+          - quay.io/prometheus-operator/prometheus-operator:v0.96.0
+          kind: Deployment
+          message: deployment.apps/monitoring-operator serverside-applied
+          name: monitoring-operator
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: monitoring.coreos.com
+          hookPhase: Succeeded
+          kind: PrometheusRule
+          message: prometheusrule.monitoring.coreos.com/alerts serverside-applied
+          name: alerts
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: admissionregistration.k8s.io
+          hookPhase: Succeeded
+          kind: MutatingWebhookConfiguration
+          message: mutatingwebhookconfiguration.admissionregistration.k8s.io/monitoring-admission
+            serverside-applied
+          name: monitoring-admission
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: admissionregistration.k8s.io
+          hookPhase: Succeeded
+          kind: ValidatingWebhookConfiguration
+          message: validatingwebhookconfiguration.admissionregistration.k8s.io/monitoring-admission
+            serverside-applied
+          name: monitoring-admission
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: monitoring.coreos.com
+          hookPhase: Succeeded
+          kind: Alertmanager
+          message: All instances are available
+          name: monitoring-alertmanager
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: monitoring.coreos.com
+          hookPhase: Succeeded
+          kind: ServiceMonitor
+          message: servicemonitor.monitoring.coreos.com/monitoring-prometheus serverside-applied
+          name: monitoring-prometheus
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: monitoring.coreos.com
+          hookPhase: Succeeded
+          kind: ServiceMonitor
+          message: servicemonitor.monitoring.coreos.com/monitoring-operator serverside-applied
+          name: monitoring-operator
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: monitoring.coreos.com
+          hookPhase: Succeeded
+          kind: ServiceMonitor
+          message: servicemonitor.monitoring.coreos.com/monitoring-kube-state-metrics
+            serverside-applied
+          name: monitoring-kube-state-metrics
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: monitoring.coreos.com
+          hookPhase: Succeeded
+          kind: ServiceMonitor
+          message: servicemonitor.monitoring.coreos.com/monitoring-alertmanager serverside-applied
+          name: monitoring-alertmanager
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: monitoring.coreos.com
+          hookPhase: Succeeded
+          kind: Prometheus
+          message: All instances are available
+          name: monitoring-prometheus
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: monitoring.coreos.com
+          hookPhase: Succeeded
+          kind: ServiceMonitor
+          message: servicemonitor.monitoring.coreos.com/monitoring-prometheus-node-exporter
+            serverside-applied
+          name: monitoring-prometheus-node-exporter
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: monitoring.coreos.com
+          hookPhase: Succeeded
+          kind: PodMonitor
+          message: podmonitor.monitoring.coreos.com/others serverside-applied
+          name: others
+          namespace: monitoring
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Succeeded
+          hookType: PostSync
+          kind: ServiceAccount
+          message: monitoring-admission created
+          name: monitoring-admission
+          namespace: monitoring
+          status: Synced
+          syncPhase: PostSync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          hookType: PostSync
+          kind: ClusterRole
+          message: monitoring-admission created
+          name: monitoring-admission
+          namespace: monitoring
+          status: Synced
+          syncPhase: PostSync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          hookType: PostSync
+          kind: ClusterRoleBinding
+          message: monitoring-admission created
+          name: monitoring-admission
+          namespace: monitoring
+          status: Synced
+          syncPhase: PostSync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          hookType: PostSync
+          kind: Role
+          message: monitoring-admission created
+          name: monitoring-admission
+          namespace: monitoring
+          status: Synced
+          syncPhase: PostSync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          hookType: PostSync
+          kind: RoleBinding
+          message: monitoring-admission created
+          name: monitoring-admission
+          namespace: monitoring
+          status: Synced
+          syncPhase: PostSync
+          version: v1
+        - group: batch
+          hookPhase: Succeeded
+          hookType: PostSync
+          images:
+          - ghcr.io/jkroepke/kube-webhook-certgen:1.11.4
+          kind: Job
+          message: Reached expected number of succeeded pods
+          name: monitoring-admission-patch
+          namespace: monitoring
+          status: Synced
+          syncPhase: PostSync
+          version: v1
+        revision: 071dac68a41868ba3f36257cb646d1542c568426
+        source:
+          path: parts/monitoring
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    reconciledAt: "2026-12-29T14:12:20Z"
+    resourceHealthSource: appTree
+    resources:
+    - kind: ConfigMap
+      name: phone
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - kind: Secret
+      name: alertmanager-monitoring-alertmanager
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - kind: Secret
+      name: monitoring-prometheus-token
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - kind: Service
+      name: monitoring-alertmanager
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - kind: Service
+      name: monitoring-kube-state-metrics
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - kind: Service
+      name: monitoring-operator
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - kind: Service
+      name: monitoring-prometheus
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - kind: Service
+      name: monitoring-prometheus-node-exporter
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - kind: Service
+      name: phone
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - kind: ServiceAccount
+      name: monitoring-alertmanager
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - kind: ServiceAccount
+      name: monitoring-kube-state-metrics
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - kind: ServiceAccount
+      name: monitoring-operator
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - kind: ServiceAccount
+      name: monitoring-prometheus
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - kind: ServiceAccount
+      name: monitoring-prometheus-node-exporter
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - group: admissionregistration.k8s.io
+      kind: MutatingWebhookConfiguration
+      name: monitoring-admission
+      status: Synced
+      version: v1
+    - group: admissionregistration.k8s.io
+      kind: ValidatingWebhookConfiguration
+      name: monitoring-admission
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: alertmanagerconfigs.monitoring.coreos.com
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: alertmanagers.monitoring.coreos.com
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: podmonitors.monitoring.coreos.com
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: probes.monitoring.coreos.com
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: prometheusagents.monitoring.coreos.com
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: prometheuses.monitoring.coreos.com
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: prometheusrules.monitoring.coreos.com
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: scrapeconfigs.monitoring.coreos.com
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: servicemonitors.monitoring.coreos.com
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: thanosrulers.monitoring.coreos.com
+      status: Synced
+      version: v1
+    - group: apps
+      kind: DaemonSet
+      name: monitoring-prometheus-node-exporter
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - group: apps
+      kind: Deployment
+      name: monitoring-kube-state-metrics
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - group: apps
+      kind: Deployment
+      name: monitoring-operator
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - group: apps
+      kind: Deployment
+      name: phone
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - group: monitoring.coreos.com
+      kind: Alertmanager
+      name: monitoring-alertmanager
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - group: monitoring.coreos.com
+      kind: PodMonitor
+      name: others
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - group: monitoring.coreos.com
+      kind: Prometheus
+      name: monitoring-prometheus
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - group: monitoring.coreos.com
+      kind: PrometheusRule
+      name: alerts
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - group: monitoring.coreos.com
+      kind: ServiceMonitor
+      name: monitoring-alertmanager
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - group: monitoring.coreos.com
+      kind: ServiceMonitor
+      name: monitoring-kube-state-metrics
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - group: monitoring.coreos.com
+      kind: ServiceMonitor
+      name: monitoring-operator
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - group: monitoring.coreos.com
+      kind: ServiceMonitor
+      name: monitoring-prometheus
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - group: monitoring.coreos.com
+      kind: ServiceMonitor
+      name: monitoring-prometheus-node-exporter
+      namespace: monitoring
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: monitoring-kube-state-metrics
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: monitoring-operator
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: monitoring-prometheus
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: monitoring-kube-state-metrics
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: monitoring-operator
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: monitoring-prometheus
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Helm
+    summary:
+      images:
+      - docker.io/library/node:24.24.0-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+      - quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0
+      - quay.io/prometheus-operator/prometheus-operator:v0.96.0
+      - quay.io/prometheus/alertmanager:v0.35.1-distroless
+      - quay.io/prometheus/node-exporter:v1.13.1-distroless
+      - quay.io/prometheus/prometheus:v3.17.0-distroless
+      - registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0
+    sync:
+      comparedTo:
+        destination:
+          namespace: monitoring
+          server: https://kubernetes.default.svc
+        source:
+          path: parts/monitoring
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: "1"
+      argocd.argoproj.io/tracking-id: system:argoproj.io/Application:argocd/rollouts
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"argoproj.io/v1alpha1","kind":"Application","metadata":{"annotations":{"argocd.argoproj.io/sync-wave":"1","argocd.argoproj.io/tracking-id":"system:argoproj.io/Application:argocd/rollouts"},"finalizers":["resources-finalizer.argocd.argoproj.io"],"name":"rollouts","namespace":"argocd"},"spec":{"destination":{"namespace":"rollouts","server":"https://kubernetes.default.svc"},"project":"default","source":{"path":"parts/rollouts","repoURL":"https://github.com/SRIDHARSHINI2030/field-service-production.git","targetRevision":"071dac68a41868ba3f36257cb646d1542c568426"},"syncPolicy":{"automated":{"prune":true,"selfHeal":true},"syncOptions":["CreateNamespace=true","ServerSideApply=true"]}}}
+    creationTimestamp: "2026-12-29T14:05:43Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 35
+    name: rollouts
+    namespace: argocd
+    resourceVersion: "5377"
+    uid: c7f88913-50b7-44bc-b668-c80382b6f40c
+  spec:
+    destination:
+      namespace: rollouts
+      server: https://kubernetes.default.svc
+    project: default
+    source:
+      path: parts/rollouts
+      repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+      targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-29T14:07:16Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-29T14:05:44Z"
+      deployedAt: "2026-12-29T14:05:53Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      source:
+        path: parts/rollouts
+        repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+        targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    operationState:
+      finishedAt: "2026-12-29T14:06:43Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 3
+          prune: true
+          resources:
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: analysistemplates.argoproj.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: experiments.argoproj.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: rollouts.argoproj.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: analysisruns.argoproj.io
+          - group: apiextensions.k8s.io
+            kind: CustomResourceDefinition
+            name: clusteranalysistemplates.argoproj.io
+          revision: 071dac68a41868ba3f36257cb646d1542c568426
+          source:
+            path: parts/rollouts
+            repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+            targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+          syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
+      phase: Succeeded
+      startedAt: "2026-12-29T14:06:37Z"
+      syncResult:
+        resources:
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/analysisruns.argoproj.io
+            serverside-applied
+          name: analysisruns.argoproj.io
+          namespace: rollouts
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/experiments.argoproj.io
+            serverside-applied
+          name: experiments.argoproj.io
+          namespace: rollouts
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/clusteranalysistemplates.argoproj.io
+            serverside-applied
+          name: clusteranalysistemplates.argoproj.io
+          namespace: rollouts
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/analysistemplates.argoproj.io
+            serverside-applied
+          name: analysistemplates.argoproj.io
+          namespace: rollouts
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: apiextensions.k8s.io
+          hookPhase: Running
+          kind: CustomResourceDefinition
+          message: customresourcedefinition.apiextensions.k8s.io/rollouts.argoproj.io
+            serverside-applied
+          name: rollouts.argoproj.io
+          namespace: rollouts
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 071dac68a41868ba3f36257cb646d1542c568426
+        source:
+          path: parts/rollouts
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    reconciledAt: "2026-12-29T14:12:22Z"
+    resourceHealthSource: appTree
+    resources:
+    - kind: ConfigMap
+      name: argo-rollouts-config
+      namespace: rollouts
+      status: Synced
+      version: v1
+    - kind: ConfigMap
+      name: argo-rollouts-notification-configmap
+      namespace: rollouts
+      status: Synced
+      version: v1
+    - kind: ServiceAccount
+      name: rollouts-argo-rollouts
+      namespace: rollouts
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: analysisruns.argoproj.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: analysistemplates.argoproj.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: clusteranalysistemplates.argoproj.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: experiments.argoproj.io
+      status: Synced
+      version: v1
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+      name: rollouts.argoproj.io
+      status: Synced
+      version: v1
+    - group: apps
+      kind: Deployment
+      name: rollouts-argo-rollouts
+      namespace: rollouts
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: rollouts-argo-rollouts
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: rollouts-argo-rollouts-aggregate-to-admin
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: rollouts-argo-rollouts-aggregate-to-edit
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRole
+      name: rollouts-argo-rollouts-aggregate-to-view
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: ClusterRoleBinding
+      name: rollouts-argo-rollouts
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Helm
+    summary:
+      images:
+      - ghcr.io/argoproj-labs/rollouts-plugin-trafficrouter-gatewayapi:v0.18.0
+      - quay.io/argoproj/argo-rollouts:v1.11.0
+    sync:
+      comparedTo:
+        destination:
+          namespace: rollouts
+          server: https://kubernetes.default.svc
+        source:
+          path: parts/rollouts
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: start
+      meta.helm.sh/release-namespace: argocd
+    creationTimestamp: "2026-12-29T14:04:05Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 46
+    labels:
+      app.kubernetes.io/managed-by: Helm
+    name: system
+    namespace: argocd
+    resourceVersion: "5454"
+    uid: 7c4d4d2d-1ab1-46aa-b600-791d3c7f633c
+  spec:
+    destination:
+      namespace: argocd
+      server: https://kubernetes.default.svc
+    project: default
+    source:
+      helm:
+        valuesObject:
+          repository: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          revision: 071dac68a41868ba3f36257cb646d1542c568426
+          system: live
+      path: apps
+      repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+      targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-29T14:12:36Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-29T14:05:39Z"
+      deployedAt: "2026-12-29T14:11:06Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      source:
+        helm:
+          valuesObject:
+            repository: https://github.com/SRIDHARSHINI2030/field-service-production.git
+            revision: 071dac68a41868ba3f36257cb646d1542c568426
+            system: live
+        path: apps
+        repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+        targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    operationState:
+      finishedAt: "2026-12-29T14:11:06Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          limit: 5
+        sync:
+          prune: true
+          revision: 071dac68a41868ba3f36257cb646d1542c568426
+          source:
+            helm:
+              valuesObject:
+                repository: https://github.com/SRIDHARSHINI2030/field-service-production.git
+                revision: 071dac68a41868ba3f36257cb646d1542c568426
+                system: live
+            path: apps
+            repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+            targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+      phase: Succeeded
+      retryCount: 1
+      startedAt: "2026-12-29T14:05:39Z"
+      syncResult:
+        resources:
+        - group: ""
+          hookPhase: Succeeded
+          kind: Namespace
+          message: namespace/website unchanged
+          name: website
+          namespace: argocd
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: ""
+          hookPhase: Succeeded
+          kind: Namespace
+          message: namespace/backup-store unchanged
+          name: backup-store
+          namespace: argocd
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          kind: Role
+          message: role.rbac.authorization.k8s.io/make-keys reconciledrole.rbac.authorization.k8s.io/make-keys
+            unchanged
+          name: make-keys
+          namespace: backup-store
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          kind: Role
+          message: role.rbac.authorization.k8s.io/make-keys reconciledrole.rbac.authorization.k8s.io/make-keys
+            unchanged
+          name: make-keys
+          namespace: website
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          kind: RoleBinding
+          message: rolebinding.rbac.authorization.k8s.io/make-keys reconciledrolebinding.rbac.authorization.k8s.io/make-keys
+            unchanged
+          name: make-keys
+          namespace: website
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          kind: RoleBinding
+          message: rolebinding.rbac.authorization.k8s.io/make-keys reconciledrolebinding.rbac.authorization.k8s.io/make-keys
+            unchanged
+          name: make-keys
+          namespace: backup-store
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          kind: Role
+          message: role.rbac.authorization.k8s.io/watch-a-release reconciledrole.rbac.authorization.k8s.io/watch-a-release
+            unchanged
+          name: watch-a-release
+          namespace: website
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          kind: Role
+          message: role.rbac.authorization.k8s.io/watch-a-release reconciledrole.rbac.authorization.k8s.io/watch-a-release
+            unchanged
+          name: watch-a-release
+          namespace: argocd
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          kind: RoleBinding
+          message: rolebinding.rbac.authorization.k8s.io/watch-a-release reconciledrolebinding.rbac.authorization.k8s.io/watch-a-release
+            unchanged
+          name: watch-a-release
+          namespace: website
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: rbac.authorization.k8s.io
+          hookPhase: Succeeded
+          kind: RoleBinding
+          message: rolebinding.rbac.authorization.k8s.io/watch-a-release reconciledrolebinding.rbac.authorization.k8s.io/watch-a-release
+            unchanged
+          name: watch-a-release
+          namespace: argocd
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: argoproj.io
+          hookPhase: Succeeded
+          kind: Application
+          message: application.argoproj.io/certificates unchanged
+          name: certificates
+          namespace: argocd
+          status: Synced
+          syncPhase: Sync
+          version: v1alpha1
+        - group: argoproj.io
+          hookPhase: Succeeded
+          kind: Application
+          message: application.argoproj.io/monitoring unchanged
+          name: monitoring
+          namespace: argocd
+          status: Synced
+          syncPhase: Sync
+          version: v1alpha1
+        - group: argoproj.io
+          hookPhase: Succeeded
+          kind: Application
+          message: application.argoproj.io/logs unchanged
+          name: logs
+          namespace: argocd
+          status: Synced
+          syncPhase: Sync
+          version: v1alpha1
+        - group: argoproj.io
+          hookPhase: Succeeded
+          kind: Application
+          message: application.argoproj.io/database-operator unchanged
+          name: database-operator
+          namespace: argocd
+          status: Synced
+          syncPhase: Sync
+          version: v1alpha1
+        - group: argoproj.io
+          hookPhase: Succeeded
+          kind: Application
+          message: application.argoproj.io/gateway unchanged
+          name: gateway
+          namespace: argocd
+          status: Synced
+          syncPhase: Sync
+          version: v1alpha1
+        - group: argoproj.io
+          hookPhase: Succeeded
+          kind: Application
+          message: application.argoproj.io/dashboard unchanged
+          name: dashboard
+          namespace: argocd
+          status: Synced
+          syncPhase: Sync
+          version: v1alpha1
+        - group: argoproj.io
+          hookPhase: Succeeded
+          kind: Application
+          message: application.argoproj.io/metrics-server unchanged
+          name: metrics-server
+          namespace: argocd
+          status: Synced
+          syncPhase: Sync
+          version: v1alpha1
+        - group: argoproj.io
+          hookPhase: Succeeded
+          kind: Application
+          message: application.argoproj.io/rollouts unchanged
+          name: rollouts
+          namespace: argocd
+          status: Synced
+          syncPhase: Sync
+          version: v1alpha1
+        - group: argoproj.io
+          hookPhase: Succeeded
+          kind: Application
+          message: application.argoproj.io/backup-store created
+          name: backup-store
+          namespace: argocd
+          status: Synced
+          syncPhase: Sync
+          version: v1alpha1
+        - group: argoproj.io
+          hookPhase: Succeeded
+          kind: Application
+          message: application.argoproj.io/backup created
+          name: backup
+          namespace: argocd
+          status: Synced
+          syncPhase: Sync
+          version: v1alpha1
+        - group: argoproj.io
+          hookPhase: Succeeded
+          kind: Application
+          message: application.argoproj.io/website created
+          name: website
+          namespace: argocd
+          status: Synced
+          syncPhase: Sync
+          version: v1alpha1
+        - group: argoproj.io
+          hookPhase: Running
+          kind: Application
+          message: application.argoproj.io/made-up-work created
+          name: made-up-work
+          namespace: argocd
+          status: Synced
+          syncPhase: Sync
+          version: v1alpha1
+        revision: 071dac68a41868ba3f36257cb646d1542c568426
+        source:
+          helm:
+            valuesObject:
+              repository: https://github.com/SRIDHARSHINI2030/field-service-production.git
+              revision: 071dac68a41868ba3f36257cb646d1542c568426
+              system: live
+          path: apps
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    reconciledAt: "2026-12-29T14:12:22Z"
+    resourceHealthSource: appTree
+    resources:
+    - kind: Namespace
+      name: backup-store
+      status: Synced
+      version: v1
+    - kind: Namespace
+      name: website
+      status: Synced
+      version: v1
+    - group: argoproj.io
+      kind: Application
+      name: backup
+      namespace: argocd
+      status: Synced
+      syncWave: 2
+      version: v1alpha1
+    - group: argoproj.io
+      kind: Application
+      name: backup-store
+      namespace: argocd
+      status: Synced
+      syncWave: 2
+      version: v1alpha1
+    - group: argoproj.io
+      kind: Application
+      name: certificates
+      namespace: argocd
+      status: Synced
+      syncWave: 1
+      version: v1alpha1
+    - group: argoproj.io
+      kind: Application
+      name: dashboard
+      namespace: argocd
+      status: Synced
+      syncWave: 1
+      version: v1alpha1
+    - group: argoproj.io
+      kind: Application
+      name: database-operator
+      namespace: argocd
+      status: Synced
+      syncWave: 1
+      version: v1alpha1
+    - group: argoproj.io
+      kind: Application
+      name: gateway
+      namespace: argocd
+      status: Synced
+      syncWave: 1
+      version: v1alpha1
+    - group: argoproj.io
+      kind: Application
+      name: logs
+      namespace: argocd
+      status: Synced
+      syncWave: 1
+      version: v1alpha1
+    - group: argoproj.io
+      kind: Application
+      name: made-up-work
+      namespace: argocd
+      status: Synced
+      syncWave: 4
+      version: v1alpha1
+    - group: argoproj.io
+      kind: Application
+      name: metrics-server
+      namespace: argocd
+      status: Synced
+      syncWave: 1
+      version: v1alpha1
+    - group: argoproj.io
+      kind: Application
+      name: monitoring
+      namespace: argocd
+      status: Synced
+      syncWave: 1
+      version: v1alpha1
+    - group: argoproj.io
+      kind: Application
+      name: rollouts
+      namespace: argocd
+      status: Synced
+      syncWave: 1
+      version: v1alpha1
+    - group: argoproj.io
+      kind: Application
+      name: website
+      namespace: argocd
+      status: Synced
+      syncWave: 3
+      version: v1alpha1
+    - group: rbac.authorization.k8s.io
+      kind: Role
+      name: watch-a-release
+      namespace: argocd
+      status: Synced
+      syncWave: 1
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: Role
+      name: make-keys
+      namespace: backup-store
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: Role
+      name: make-keys
+      namespace: website
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: Role
+      name: watch-a-release
+      namespace: website
+      status: Synced
+      syncWave: 1
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: RoleBinding
+      name: watch-a-release
+      namespace: argocd
+      status: Synced
+      syncWave: 1
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: RoleBinding
+      name: make-keys
+      namespace: backup-store
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: RoleBinding
+      name: make-keys
+      namespace: website
+      status: Synced
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: RoleBinding
+      name: watch-a-release
+      namespace: website
+      status: Synced
+      syncWave: 1
+      version: v1
+    sourceHydrator: {}
+    sourceType: Helm
+    summary:
+      isAppOfApps: true
+    sync:
+      comparedTo:
+        destination:
+          namespace: argocd
+          server: https://kubernetes.default.svc
+        source:
+          helm:
+            valuesObject:
+              repository: https://github.com/SRIDHARSHINI2030/field-service-production.git
+              revision: 071dac68a41868ba3f36257cb646d1542c568426
+              system: live
+          path: apps
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    annotations:
+      argocd.argoproj.io/compare-options: ServerSideDiff=false
+      argocd.argoproj.io/sync-wave: "3"
+      argocd.argoproj.io/tracking-id: system:argoproj.io/Application:argocd/website
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"argoproj.io/v1alpha1","kind":"Application","metadata":{"annotations":{"argocd.argoproj.io/compare-options":"ServerSideDiff=false","argocd.argoproj.io/sync-wave":"3","argocd.argoproj.io/tracking-id":"system:argoproj.io/Application:argocd/website"},"finalizers":["resources-finalizer.argocd.argoproj.io"],"name":"website","namespace":"argocd"},"spec":{"destination":{"namespace":"website","server":"https://kubernetes.default.svc"},"ignoreDifferences":[{"group":"gateway.networking.k8s.io","jqPathExpressions":[".spec.rules[].backendRefs[].weight"],"kind":"HTTPRoute"}],"project":"default","source":{"path":"website/live","repoURL":"https://github.com/SRIDHARSHINI2030/field-service-production.git","targetRevision":"071dac68a41868ba3f36257cb646d1542c568426"},"syncPolicy":{"automated":{"prune":true,"selfHeal":true},"retry":{"backoff":{"duration":"5s","factor":1},"limit":10,"refresh":true},"syncOptions":["ApplyOutOfSyncOnly=true","RespectIgnoreDifferences=true"]}}}
+    creationTimestamp: "2026-12-29T14:09:34Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 51
+    name: website
+    namespace: argocd
+    resourceVersion: "5379"
+    uid: 4541a680-d570-4c28-80a8-801366abaa9f
+  spec:
+    destination:
+      namespace: website
+      server: https://kubernetes.default.svc
+    ignoreDifferences:
+    - group: gateway.networking.k8s.io
+      jqPathExpressions:
+      - .spec.rules[].backendRefs[].weight
+      kind: HTTPRoute
+    project: default
+    source:
+      path: website/live
+      repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+      targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 1
+        limit: 10
+        refresh: true
+      syncOptions:
+      - ApplyOutOfSyncOnly=true
+      - RespectIgnoreDifferences=true
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-29T14:11:06Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-29T14:09:34Z"
+      deployedAt: "2026-12-29T14:10:58Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      source:
+        path: website/live
+        repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+        targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    operationState:
+      finishedAt: "2026-12-29T14:11:00Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 1
+          limit: 10
+          refresh: true
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: argoproj.io
+            kind: Rollout
+            name: website
+          - group: batch
+            kind: Job
+            name: make-secrets
+          - group: batch
+            kind: Job
+            name: change-tables
+          revision: 071dac68a41868ba3f36257cb646d1542c568426
+          source:
+            path: website/live
+            repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+            targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+          syncOptions:
+          - ApplyOutOfSyncOnly=true
+          - RespectIgnoreDifferences=true
+      phase: Succeeded
+      startedAt: "2026-12-29T14:10:58Z"
+      syncResult:
+        resources:
+        - group: argoproj.io
+          hookPhase: Running
+          images:
+          - ghcr.io/sridharshini2030/field-service-website:a3fa0ff
+          kind: Rollout
+          message: rollout.argoproj.io/website configured
+          name: website
+          namespace: website
+          status: Synced
+          syncPhase: Sync
+          version: v1alpha1
+        revision: 071dac68a41868ba3f36257cb646d1542c568426
+        source:
+          path: website/live
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+    reconciledAt: "2026-12-29T14:12:22Z"
+    resourceHealthSource: appTree
+    resources:
+    - kind: ConfigMap
+      name: make-secrets
+      namespace: website
+      status: Synced
+      version: v1
+    - kind: ConfigMap
+      name: versions
+      namespace: website
+      status: Synced
+      version: v1
+    - kind: Service
+      name: database
+      namespace: website
+      status: Synced
+      syncWave: 1
+      version: v1
+    - kind: Service
+      name: website
+      namespace: website
+      status: Synced
+      syncWave: 3
+      version: v1
+    - kind: Service
+      name: website-5e45645
+      namespace: website
+      status: Synced
+      syncWave: 3
+      version: v1
+    - kind: Service
+      name: website-a3fa0ff
+      namespace: website
+      status: Synced
+      syncWave: 3
+      version: v1
+    - kind: Service
+      name: website-new
+      namespace: website
+      status: Synced
+      syncWave: 3
+      version: v1
+    - kind: ServiceAccount
+      name: make-secrets
+      namespace: website
+      status: Synced
+      syncWave: -1
+      version: v1
+    - group: argoproj.io
+      kind: AnalysisTemplate
+      name: new-version
+      namespace: website
+      status: Synced
+      version: v1alpha1
+    - group: argoproj.io
+      kind: Rollout
+      name: website
+      namespace: website
+      status: Synced
+      syncWave: 3
+      version: v1alpha1
+    - group: autoscaling
+      kind: HorizontalPodAutoscaler
+      name: website
+      namespace: website
+      status: Synced
+      syncWave: 4
+      version: v2
+    - group: barmancloud.cnpg.io
+      kind: ObjectStore
+      name: backup-store
+      namespace: website
+      status: Synced
+      version: v1
+    - group: batch
+      kind: CronJob
+      name: can-it-start
+      namespace: website
+      status: Synced
+      syncWave: 4
+      version: v1
+    - group: batch
+      hook: true
+      kind: Job
+      name: change-tables
+      namespace: website
+      requiresPruning: true
+      syncWave: 2
+      version: v1
+    - group: batch
+      hook: true
+      kind: Job
+      name: make-secrets
+      namespace: website
+      requiresPruning: true
+      version: v1
+    - group: gateway.envoyproxy.io
+      kind: BackendTrafficPolicy
+      name: read-again
+      namespace: website
+      status: Synced
+      syncWave: 3
+      version: v1alpha1
+    - group: gateway.envoyproxy.io
+      kind: BackendTrafficPolicy
+      name: website
+      namespace: website
+      status: Synced
+      syncWave: 3
+      version: v1alpha1
+    - group: gateway.envoyproxy.io
+      kind: EnvoyProxy
+      name: gateway
+      namespace: website
+      status: Synced
+      version: v1alpha1
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: gateway
+      namespace: website
+      status: Synced
+      syncWave: 3
+      version: v1
+    - group: gateway.networking.k8s.io
+      kind: GatewayClass
+      name: envoy
+      status: Synced
+      version: v1
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: ask-for-a-version
+      namespace: website
+      status: Synced
+      syncWave: 3
+      version: v1
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: scripts
+      namespace: website
+      status: Synced
+      syncWave: 3
+      version: v1
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: website
+      namespace: website
+      status: Synced
+      syncWave: 3
+      version: v1
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: website-read
+      namespace: website
+      status: Synced
+      syncWave: 3
+      version: v1
+    - group: monitoring.coreos.com
+      kind: PodMonitor
+      name: gateway
+      namespace: website
+      status: Synced
+      version: v1
+    - group: networking.k8s.io
+      kind: NetworkPolicy
+      name: database
+      namespace: website
+      status: Synced
+      version: v1
+    - group: networking.k8s.io
+      kind: NetworkPolicy
+      name: jobs
+      namespace: website
+      status: Synced
+      version: v1
+    - group: networking.k8s.io
+      kind: NetworkPolicy
+      name: make-secrets
+      namespace: website
+      status: Synced
+      version: v1
+    - group: networking.k8s.io
+      kind: NetworkPolicy
+      name: names
+      namespace: website
+      status: Synced
+      version: v1
+    - group: networking.k8s.io
+      kind: NetworkPolicy
+      name: nobody
+      namespace: website
+      status: Synced
+      version: v1
+    - group: networking.k8s.io
+      kind: NetworkPolicy
+      name: website
+      namespace: website
+      status: Synced
+      version: v1
+    - group: policy
+      kind: PodDisruptionBudget
+      name: website
+      namespace: website
+      status: Synced
+      version: v1
+    - group: postgresql.cnpg.io
+      kind: Cluster
+      name: database-a
+      namespace: website
+      status: Synced
+      syncWave: 1
+      version: v1
+    - group: postgresql.cnpg.io
+      kind: ScheduledBackup
+      name: nightly-a
+      namespace: website
+      status: Synced
+      syncWave: 4
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: Role
+      name: make-secrets
+      namespace: website
+      status: Synced
+      syncWave: -1
+      version: v1
+    - group: rbac.authorization.k8s.io
+      kind: RoleBinding
+      name: make-secrets
+      namespace: website
+      status: Synced
+      syncWave: -1
+      version: v1
+    sourceHydrator: {}
+    sourceType: Kustomize
+    summary:
+      externalURLs:
+      - http://172.18.0.2
+      - http://172.18.0.3
+      - http://172.18.0.4
+      - http://172.18.0.5
+      images:
+      - docker.io/envoyproxy/envoy:distroless-v1.40.2@sha256:09ca6f2140a61ad8df11779a4a30d52b48433d444466328494f9188c9c35eded
+      - docker.io/envoyproxy/gateway:v1.10.1
+      - ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0
+      - ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.16.0
+      - ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie
+      - ghcr.io/sridharshini2030/field-service-website:a3fa0ff
+    sync:
+      comparedTo:
+        destination:
+          namespace: website
+          server: https://kubernetes.default.svc
+        ignoreDifferences:
+        - group: gateway.networking.k8s.io
+          jqPathExpressions:
+          - .spec.rules[].backendRefs[].weight
+          kind: HTTPRoute
+        source:
+          path: website/live
+          repoURL: https://github.com/SRIDHARSHINI2030/field-service-production.git
+          targetRevision: 071dac68a41868ba3f36257cb646d1542c568426
+      revision: 071dac68a41868ba3f36257cb646d1542c568426
+      status: Synced
+kind: List
+metadata:
+  resourceVersion: ""
