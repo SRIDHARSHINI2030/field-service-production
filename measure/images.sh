@@ -5,6 +5,9 @@
 #   images.sh [push] <version> <before>   one version of the website, and the version that is running until now
 #   images.sh [push] data <version>       the made-up data as it was in that version
 #
+# A version is a commit of the website. With a number behind it, like a3fa0ff-3, the same code is built once more as a version
+# of its own: for measuring many releases in a row.
+#
 # With REPAIR=yes an image that is already there is built again when a hole has become known in it for which there is a repair.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -37,7 +40,7 @@ website() {
   fi
   local with=(--build-arg "VERSION=$version")
   if there field-service-website "$before"; then with+=(--build-arg "BEFORE=$store/field-service-website:$before"); fi
-  docker build -q -t website-as-written "${with[@]}" "$(source_of "$version")"
+  docker build -q -t website-as-written "${with[@]}" "$(source_of "${version%%-*}")"
   docker build -q -t "$image" --no-cache --build-arg IMAGE=website-as-written measure/repaired
   finish "$image"
 }

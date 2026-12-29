@@ -26,6 +26,16 @@ What was chosen, why, and what it costs. Where a first choice turned out to be w
 
 **Whoever decides runs twice, whoever watches stands apart.** In the first drills the program that switches the databases over and the one that sends the alerts stood on the machine that was lost. For five minutes nothing was switched and nobody was called.
 
+**A standby that is catching up does not count.** Normally a booking is saved on both databases before the dispatcher is told so. After the drill with the full disk the standby had much to read, and for five minutes every booking waited for it, while all signs were green. Now the main database goes on alone until the standby is less than 16 MB behind. The price: if the main one is lost in exactly these minutes, what the standby has not read yet comes only from the backup store.
+
+**The database notices within 25 seconds that a program has disappeared.** The usual time is two hours. One of the first twenty systems on GitHub never got ready, because a data job had been killed in the middle of its work and its lock stayed.
+
+**Every alert is asked whether it can call at all.** Two of them looked at a measurement under a wrong name. Such an alert never fails, it is only silent. `measure/alerts_see.py` asks Prometheus for every measurement that an alert or the dashboard uses, each time a system is made.
+
+**Every result is searched for keys before it is published.** Terraform printed the private key of a cluster while deleting it, and the check for passwords found it in the published results. The clusters were gone by then. Now the key is cut out where it is printed, and a second look comes before publishing.
+
+**The image gets the repairs of its Linux when it is built.** The base image is fixed to one exact build, so that nothing changes by surprise. On the first day it already had a known hole for which there was a repair.
+
 **A lost machine is noticed after 20 seconds.** The usual 50 seconds, and then five minutes until its programs are started elsewhere, are too long for people who are waiting on the phone. The price: a machine that is only slow for 20 seconds is given up too.
 
 **The number of copies follows the use of the processor.** Between three and nine. More would need more connections than the database takes.

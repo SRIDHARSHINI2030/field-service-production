@@ -12,7 +12,7 @@ question=$1 what=$2
 case $question in
   tests)
     state=$(curl -sSf ${GITHUB_TOKEN:+-H "Authorization: Bearer $GITHUB_TOKEN"} \
-      "https://api.github.com/repos/SRIDHARSHINI2030/field-service-platform/commits/$what/check-runs" |
+      "https://api.github.com/repos/SRIDHARSHINI2030/field-service-platform/commits/${what%%-*}/check-runs" |
       jq -r '[.check_runs[] | select(.name == "tests")] | sort_by(.started_at) | last | "\(.status // "missing") \(.conclusion // "")"')
     echo "Tests of $what: $state"
     [ "$state" = "completed success" ]

@@ -60,7 +60,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          for version in $VERSIONS; do
+          for version in $(sed -E 's/-[0-9]+//g' <<<"$VERSIONS" | tr ' ' '\n' | sort -u); do
             if measure/gate.sh tests "$version"; then continue; fi
             git -C website-code checkout -q "$version"
             (cd website-code && npm ci --no-audit --no-fund --silent && npm run lint && npm run types && npm test && npm run test:browser)
@@ -75,7 +75,7 @@ jobs:
 
   images:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 60
     permissions:
       contents: read
       packages: write
@@ -150,7 +150,10 @@ jobs:
           mkdir -p results
           before=$START
           for version in $VERSIONS; do
-            measure/side_by_side.sh "$before" "$version" "$data" website-code | tee -a results/side_by_side.txt
+            # The same code under another number has the same tables.
+            if [ "${version%%-*}" != "${before%%-*}" ]; then
+              measure/side_by_side.sh "$before" "$version" "$data" website-code | tee -a results/side_by_side.txt
+            fi
             before=$version
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -250,6 +253,7 @@ jobs:
       - run: |
           read -r -a all <<<"$START $VERSIONS"
           now=${all[-1]} before=${all[-2]}
+          if [[ $now == *-* ]]; then echo "$now was only for measuring."; exit; fi
           for system in test live; do sed -i -e "s/^  now: .*/  now: \"$now\"/" -e "s/^  before: .*/  before: \"$before\"/" "website/$system/versions.yaml"; done
           if git diff --quiet; then echo "Nothing to write down."; exit; fi
           git config user.name "github-actions[bot]"
