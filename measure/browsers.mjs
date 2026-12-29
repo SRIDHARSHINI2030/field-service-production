@@ -82,8 +82,14 @@ async function visit(visitor, round, signedIn) {
 async function person(visitor) {
   const context = await browser.newContext({ baseURL: address });
   const email = `dispatcher${1 + (visitor % 2)}.${BRANCHES[visitor % 5]}@example.com`;
-  const answer = await context.request.post("/api/sign-in", { data: { email, password: process.env.DEMO_PASSWORD }, headers: { Origin: address } });
-  if (!answer.ok()) throw new Error(`${email} cannot sign in: ${answer.status()}`);
+  for (;;) {
+    const answer = await context.request.post("/api/sign-in", { data: { email, password: process.env.DEMO_PASSWORD }, headers: { Origin: address } });
+    if (answer.ok()) break;
+    sum["requests that failed"]++;
+    wrong(`cannot sign in: ${answer.status()}`);
+    if (Date.now() > end) return;
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+  }
   const signedIn = await context.storageState();
   await context.close();
   for (let round = 0; Date.now() < end; round++) await visit(visitor, round, signedIn);

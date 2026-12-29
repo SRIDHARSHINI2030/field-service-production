@@ -36,6 +36,10 @@ spec:
       log_statement: ddl
       # When each row was changed. After a restore this shows what somebody has to enter again.
       track_commit_timestamp: "on"
+  # A standby that has been away first reads what it has missed, which can take minutes. Until then it does not count, or
+  # every booking would wait for it.
+  probes:
+    readiness: {type: streaming, maximumLag: 16Mi, periodSeconds: 5}
   plugins:
     - name: barman-cloud.cloudnative-pg.io
       isWALArchiver: true

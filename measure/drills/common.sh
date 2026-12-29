@@ -49,3 +49,16 @@ until_true() {
   say "NOT within $most seconds: $what"
   return 1
 }
+
+# saving_goes_on <seconds>: saves something again and again and says how long it took at most
+saving_goes_on() {
+  local end=$((SECONDS + $1)) longest=0 start
+  while [ "$SECONDS" -lt "$end" ]; do
+    start=$(date +%s%N)
+    timeout 600 "$root/systems/psql.sh" "$system" 'create table can_save (); drop table can_save' >/dev/null 2>&1 || true
+    start=$((($(date +%s%N) - start) / 1000000))
+    if [ "$start" -gt "$longest" ]; then longest=$start; fi
+    sleep 1
+  done
+  say "In the next $1 seconds saving something took $longest ms at most"
+}

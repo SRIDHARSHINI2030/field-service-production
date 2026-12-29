@@ -20,6 +20,14 @@ The gateway turns away more than half of all visitors itself, because it finds n
 2. If all are waiting for a machine: `kubectl get nodes`
 3. If all start and stop again: `kubectl -n website logs -l app=website --previous`
 
+## RequestsHang (now)
+
+Some requests get no answer, and the gateway gives up after 15 seconds. Often the pages look fine and only saving hangs. Then somebody waits in the database.
+
+1. Who waits, and for what? `systems/psql.sh live "select wait_event_type, wait_event, count(*), max(now() - query_start) from pg_stat_activity where state = 'active' group by 1, 2 order by 3 desc"`
+2. "SyncRep": the main database waits for the second copy. Look at that one: `kubectl -n website get pods -l cnpg.io/podRole=instance`. If it cannot be repaired soon, delete its pod, and the main database goes on alone.
+3. "Lock": one query holds up the others. `select pid, pg_blocking_pids(pid), left(query, 80) from pg_stat_activity where cardinality(pg_blocking_pids(pid)) > 0`
+
 ## PagesAreSlow (now)
 
 5 of 100 requests take longer than a second, for half a minute.

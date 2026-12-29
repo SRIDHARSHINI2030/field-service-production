@@ -30,7 +30,7 @@ ended=0
 seconds=$(($(date +%s) - start))
 sleep 30
 
-kill -TERM "$load" "$browsers"
+kill -TERM "$load" "$browsers" || true
 wait "$load" "$browsers" || true
 trap - EXIT
 jq -n --arg command "$*" --argjson seconds "$seconds" --argjson ended "$ended" --slurpfile people "$results/people.json" --slurpfile browsers "$results/browsers.json" \

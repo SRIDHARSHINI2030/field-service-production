@@ -32,5 +32,6 @@ done
 until_true "Work can be saved again" 600 can_save
 until_true "The import is deleted" 60 psql "drop table import"
 until_true "Both copies of the database work" 600 whole
+saving_goes_on 60
 say "Free: $(free) MB. Bookings before: $before, now: $(psql "select count(*) from booking")"
 say "Calls: $(calls | paste -sd ';' || true)"

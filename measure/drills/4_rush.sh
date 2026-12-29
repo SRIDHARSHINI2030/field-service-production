@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Drill 4: within a minute 710 people are at work instead of 71, for three minutes.   4_rush.sh live <website's code>
+# Drill 4: within a minute 710 people are at work instead of 71, for four minutes.   4_rush.sh live <website's code>
 # shellcheck source=SCRIPTDIR/common.sh
 source "$(dirname "$0")/common.sh"
 code=$(cd "$2" && pwd)
@@ -18,8 +18,8 @@ sleep 30
 normal=$(speed)
 now_it_happens "639 more people begin. Copies of the website: $(copies). 95 of 100 requests take up to $normal ms"
 DISPATCHERS=90 TECHNICIANS=549 AFFECTED="$results/rush.json" PYTHONPATH="$code/load" locust -f "$root/measure/rush.py,$root/measure/affected.py" \
-  --headless --host "$address" -u 639 -r 11 -t 4m --only-summary >"$results/rush.txt" 2>&1 &
-for _ in $(seq 24); do
+  --headless --host "$address" -u 639 -r 11 -t 5m --only-summary >"$results/rush.txt" 2>&1 &
+for _ in $(seq 30); do
   sleep 10
   say "$(copies) copies, 95 of 100 requests up to $(speed) ms"
 done

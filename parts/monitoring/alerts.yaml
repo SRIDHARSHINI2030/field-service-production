@@ -18,6 +18,11 @@ groups:
         for: 15s
         labels: {level: now}
         annotations: {summary: "The gateway turns away {{ $value | humanizePercentage }} of all visitors"}
+      - alert: RequestsHang
+        # The gateway gives up after 15 seconds. Pages can look fine at the same time, when only saving hangs.
+        expr: sum(increase(envoy_cluster_upstream_rq_timeout{envoy_cluster_name=~"service/website/website/.*"}[1m])) > 2
+        labels: {level: now}
+        annotations: {summary: "{{ $value | humanize }} requests in the last minute got no answer at all"}
       - alert: PagesAreSlow
         expr: |
           histogram_quantile(0.95, sum by (le) (rate(envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name=~"service/website/website/.*"}[1m]))) > 1000

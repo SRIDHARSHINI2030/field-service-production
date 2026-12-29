@@ -23,4 +23,5 @@ say "Bookings before: $before, now: $(psql "select count(*) from booking")"
 docker start "$machine" >/dev/null
 say "$machine is switched on again"
 until_true "The database has two copies again" 600 database_whole
+saving_goes_on 60
 say "Calls: $(calls | paste -sd ';' || true)"

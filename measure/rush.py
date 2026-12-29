@@ -5,6 +5,7 @@ is also closer to real life: a rush in the morning comes from people who are sig
 """
 
 import threading
+import time
 
 import locustfile
 from locustfile import Dispatcher, Technician  # noqa: F401  locust looks for them here
@@ -16,7 +17,9 @@ def sign_in(self, name):
     self.client.headers["Origin"] = self.host
     with lock:
         if name not in cookies:
-            self.client.post("/api/sign-in", json={"email": f"{name}@example.com", "password": locustfile.PASSWORD}, name="sign in")
+            # Without this the wrong start of one person would count for ten people until the end.
+            while not self.client.post("/api/sign-in", json={"email": f"{name}@example.com", "password": locustfile.PASSWORD}, name="sign in").ok:
+                time.sleep(2)
             cookies[name] = self.client.cookies.get_dict()
     self.client.cookies.update(cookies[name])
 

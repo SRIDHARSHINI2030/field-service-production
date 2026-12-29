@@ -9,7 +9,7 @@ Self-directed work to a simulated client brief. The company is made up and all d
 - **Releases that nobody notices.** A new version goes to 10 of 100 visitors, then to half of them, then to everybody. Also when it changes the tables of the database.
 - **Bad versions go back by themselves.** When a version has errors, is slow, does not start or cannot change the tables, everybody is back on the old one within minutes, and Git says so too.
 - **Backups that were tried.** Every minute of the last days can be brought back. A run each week brings the newest backup back and compares every row.
-- **Somebody is called before the customer calls.** 13 alerts, each with a paragraph that says what to do: [docs/alerts.md](docs/alerts.md).
+- **Somebody is called before the customer calls.** 14 alerts, each with a paragraph that says what to do: [docs/alerts.md](docs/alerts.md).
 - **Six failures, caused on purpose and measured**, with what was slow and what was changed: `docs/reports/`.
 - **No stored passwords**, and every part may do only what it needs: [docs/security.md](docs/security.md).
 
