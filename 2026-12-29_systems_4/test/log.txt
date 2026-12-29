@@ -1,0 +1,1166 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # helm_release.argo_cd will be created
+  + resource "helm_release" "argo_cd" {
+      + atomic                     = false
+      + chart                      = "./../parts/argo-cd"
+      + cleanup_on_fail            = false
+      + create_namespace           = true
+      + dependency_update          = false
+      + disable_crd_hooks          = false
+      + disable_openapi_validation = false
+      + disable_webhooks           = false
+      + force_update               = false
+      + id                         = (known after apply)
+      + lint                       = false
+      + max_history                = 0
+      + metadata                   = (known after apply)
+      + name                       = "argocd"
+      + namespace                  = "argocd"
+      + pass_credentials           = false
+      + recreate_pods              = false
+      + render_subchart_notes      = true
+      + replace                    = false
+      + reset_values               = false
+      + reuse_values               = false
+      + set_wo                     = (write-only attribute)
+      + skip_crds                  = false
+      + status                     = "deployed"
+      + take_ownership             = false
+      + timeout                    = 600
+      + upgrade_install            = false
+      + verify                     = false
+      + version                    = "1.0.0"
+      + wait                       = true
+      + wait_for_jobs              = false
+    }
+
+  # helm_release.start will be created
+  + resource "helm_release" "start" {
+      + atomic                     = false
+      + chart                      = "./start"
+      + cleanup_on_fail            = false
+      + create_namespace           = false
+      + dependency_update          = false
+      + disable_crd_hooks          = false
+      + disable_openapi_validation = false
+      + disable_webhooks           = false
+      + force_update               = false
+      + id                         = (known after apply)
+      + lint                       = false
+      + max_history                = 0
+      + metadata                   = (known after apply)
+      + name                       = "start"
+      + namespace                  = "argocd"
+      + pass_credentials           = false
+      + recreate_pods              = false
+      + render_subchart_notes      = true
+      + replace                    = false
+      + reset_values               = false
+      + reuse_values               = false
+      + set_wo                     = (write-only attribute)
+      + skip_crds                  = false
+      + status                     = "deployed"
+      + take_ownership             = false
+      + timeout                    = 300
+      + upgrade_install            = false
+      + values                     = [
+          + <<-EOT
+                "repository": "https://github.com/SRIDHARSHINI2030/field-service-production.git"
+                "revision": "3935799a29a332cdc9582af2d040b48ebe92a2f9"
+                "system": "test"
+            EOT,
+        ]
+      + verify                     = false
+      + version                    = "1.0.0"
+      + wait                       = true
+      + wait_for_jobs              = false
+    }
+
+  # kind_cluster.system will be created
+  + resource "kind_cluster" "system" {
+      + client_certificate     = (known after apply)
+      + client_key             = (known after apply)
+      + cluster_ca_certificate = (known after apply)
+      + completed              = (known after apply)
+      + context_name           = (known after apply)
+      + endpoint               = (known after apply)
+      + id                     = (known after apply)
+      + kubeconfig             = (known after apply)
+      + kubeconfig_path        = "./test.kubeconfig"
+      + name                   = "test"
+      + node_image             = "kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5"
+      + wait_for_ready         = true
+
+      + kind_config {
+          + api_version               = "kind.x-k8s.io/v1alpha4"
+          + containerd_config_patches = []
+          + kind                      = "Cluster"
+
+          + node {
+              + kubeadm_config_patches = [
+                  + <<-EOT
+                        kind: KubeletConfiguration
+                        nodeLeaseDurationSeconds: 20
+                    EOT,
+                  + <<-EOT
+                        kind: ClusterConfiguration
+                        apiServer:
+                          extraArgs:
+                            - {name: runtime-config, value: ""}
+                            - {name: authentication-config, value: /etc/kubernetes/github/authentication.yaml}
+                            # What ran on a lost machine is started somewhere else after 20 seconds and not after five minutes.
+                            - {name: default-unreachable-toleration-seconds, value: "20"}
+                            - {name: default-not-ready-toleration-seconds, value: "20"}
+                          extraVolumes:
+                            - {name: github, hostPath: /etc/kubernetes/github, mountPath: /etc/kubernetes/github, readOnly: true, pathType: Directory}
+                        controllerManager:
+                          extraArgs:
+                            - {name: enable-hostpath-provisioner, value: "true"}
+                            - {name: node-monitor-grace-period, value: 20s}
+                    EOT,
+                ]
+              + role                   = "control-plane"
+
+              + extra_mounts {
+                  + container_path = "/etc/kubernetes/github"
+                  + host_path      = "/home/runner/work/field-service-production/field-service-production/systems/github"
+                  + read_only      = true
+                }
+              + extra_mounts {
+                  + container_path = "/var/lib/kubelet/config.json"
+                  + host_path      = "/home/runner/.docker/config.json"
+                  + read_only      = true
+                }
+
+              + extra_port_mappings {
+                  + container_port = 30080
+                  + host_port      = 8081
+                }
+            }
+          + node {
+              + role = "worker"
+
+              + extra_mounts {
+                  + container_path = "/var/lib/kubelet/config.json"
+                  + host_path      = "/home/runner/.docker/config.json"
+                  + read_only      = true
+                }
+            }
+        }
+    }
+
+Plan: 3 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + address    = "http://localhost:8081"
+  + kubeconfig = "./test.kubeconfig"
+kind_cluster.system: Creating...
+kind_cluster.system: Still creating... [00m10s elapsed]
+kind_cluster.system: Still creating... [00m20s elapsed]
+kind_cluster.system: Still creating... [00m30s elapsed]
+kind_cluster.system: Still creating... [00m40s elapsed]
+kind_cluster.system: Creation complete after 42s [id=test-kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5]
+helm_release.argo_cd: Creating...
+helm_release.argo_cd: Still creating... [00m11s elapsed]
+helm_release.argo_cd: Still creating... [00m21s elapsed]
+helm_release.argo_cd: Creation complete after 30s [id=argocd]
+helm_release.start: Creating...
+helm_release.start: Creation complete after 0s [id=start]
+
+Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+address = "http://localhost:8081"
+kubeconfig = "./test.kubeconfig"
+    3s  system OutOfSync Healthy
+    5s  certificates OutOfSync Missing, dashboard OutOfSync Healthy, database-operator - -, gateway - -, logs OutOfSync Missing, metrics-server OutOfSync Healthy, monitoring - -, rollouts OutOfSync Missing, system OutOfSync Progressing
+    7s  certificates OutOfSync Healthy, dashboard Synced Progressing, database-operator OutOfSync Missing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts OutOfSync Missing, system OutOfSync Progressing
+   14s  certificates OutOfSync Progressing, dashboard Synced Progressing, database-operator OutOfSync Missing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts OutOfSync Missing, system OutOfSync Progressing
+   16s  certificates OutOfSync Progressing, dashboard Synced Progressing, database-operator OutOfSync Healthy, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts OutOfSync Progressing, system OutOfSync Progressing
+   18s  certificates OutOfSync Progressing, dashboard Synced Progressing, database-operator OutOfSync Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts OutOfSync Progressing, system OutOfSync Progressing
+   20s  certificates Synced Progressing, dashboard Synced Progressing, database-operator OutOfSync Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts OutOfSync Progressing, system OutOfSync Progressing
+   27s  certificates Synced Progressing, dashboard Synced Progressing, database-operator OutOfSync Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts Synced Progressing, system OutOfSync Progressing
+   33s  certificates Synced Progressing, dashboard Synced Progressing, database-operator Synced Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts Synced Progressing, system OutOfSync Progressing
+   37s  certificates Synced Progressing, dashboard Synced Healthy, database-operator Synced Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts Synced Progressing, system OutOfSync Progressing
+   46s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts Synced Progressing, system OutOfSync Progressing
+   50s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Healthy, monitoring OutOfSync Missing, rollouts Synced Progressing, system OutOfSync Progressing
+   52s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Healthy, monitoring OutOfSync Missing, rollouts Synced Progressing, system OutOfSync Progressing
+   61s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Healthy, monitoring OutOfSync Healthy, rollouts Synced Progressing, system OutOfSync Progressing
+   70s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Healthy, monitoring OutOfSync Progressing, rollouts Synced Healthy, system OutOfSync Progressing
+   74s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Progressing, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Degraded, rollouts Synced Healthy, system OutOfSync Progressing
+   76s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Degraded, rollouts Synced Healthy, system OutOfSync Degraded
+   89s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Progressing, rollouts Synced Healthy, system OutOfSync Degraded
+   91s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Progressing, rollouts Synced Healthy, system OutOfSync Progressing
+   93s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Progressing, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  112s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Progressing, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  119s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Healthy
+  133s  backup OutOfSync Missing, backup-store OutOfSync Missing, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  135s  backup OutOfSync Healthy, backup-store OutOfSync Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  137s  backup Synced Progressing, backup-store OutOfSync Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  148s  backup Synced Healthy, backup-store OutOfSync Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  150s  backup Synced Healthy, backup-store Synced Progressing, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  160s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Healthy, website - -
+  162s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing, website OutOfSync Healthy
+  177s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing, website OutOfSync Progressing
+  191s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing, website OutOfSync Healthy
+  210s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing, website OutOfSync Progressing
+  220s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing, website OutOfSync Healthy
+  222s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, made-up-work Synced Progressing, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system Synced Progressing, website Synced Healthy
+  275s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, made-up-work Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system Synced Healthy, website Synced Healthy
+test works after 275 seconds: http://localhost:8081
+A dispatcher can work. 250513 jobs in the database.
+service/website patched
+rollout.argoproj.io/website patched
+httproute.gateway.networking.k8s.io "website" deleted from website namespace
+role.rbac.authorization.k8s.io/make-secrets patched
+Five changes by hand were put back after 9.0 s
+service/website patched
+rollout.argoproj.io/website patched
+httproute.gateway.networking.k8s.io "website" deleted from website namespace
+role.rbac.authorization.k8s.io/make-secrets patched
+Five changes by hand were put back after 11.2 s
+service/website patched
+rollout.argoproj.io/website patched
+httproute.gateway.networking.k8s.io "website" deleted from website namespace
+role.rbac.authorization.k8s.io/make-secrets patched
+Five changes by hand were put back after 49.5 s
+kind_cluster.system: Refreshing state... [id=test-kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # kind_cluster.system will be destroyed
+  - resource "kind_cluster" "system" {
+      - client_certificate     = <<-EOT
+            -----BEGIN CERTIFICATE-----
+            MIIDKTCCAhGgAwIBAgIIYZXlgK/aypQwDQYJKoZIhvcNAQELBQAwFTETMBEGA1UE
+            AxMKa3ViZXJuZXRlczAeFw0yNjEyMjkwNzE3MDlaFw0yNzEyMjkwNzIyMDlaMDwx
+            HzAdBgNVBAoTFmt1YmVhZG06Y2x1c3Rlci1hZG1pbnMxGTAXBgNVBAMTEGt1YmVy
+            bmV0ZXMtYWRtaW4wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDU1tAp
+            8CqHtTQG/TZKBI8KCePPwQtbLspSU3mh4vDBssyxIwmOd+7cSLaq+Zk28Gwz6tu9
+            bEAPbvS5U4YHGQ5OHVaUyHG4tc72HLqG/GBI13tr+LRD7WRAQuVpzM+IGamKHcBb
+            aNMYfQbJGU4MjcwGIuPa/CLmVVg+nTLU1WZ4DvYTgZet6pF+bT2Rx+BJTV1Mj9LG
+            lz6Zyr8qF2XS1Kw7dq2stbIWDZWBAPIA6EbGU97AsLOqjuHkTEaylhjNDQuKcNr2
+            gtfN3YBRB1qNcBULApV6sXk4L2AWP6+0ERBE9cji3R0rZl3v/w0vRnY5B16qAsXi
+            7rMO/TcFJxDUJzenAgMBAAGjVjBUMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAK
+            BggrBgEFBQcDAjAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFErwQMB8KlWiha8y
+            9AvlfjJ4nfMZMA0GCSqGSIb3DQEBCwUAA4IBAQBr66Fd7Zqe/fL7FNN+U6rG8ajq
+            +4pEYdUej6U8CcvhHfOCW5r+Ylu36d9cYGorSuUDfIzIZ0ot3nXZxIV9ex3XUqL1
+            73UtQ5lK9VKGuqXa62Q9+9hgalinimyfti+naD+VXfMQBNrcxCDUiNu3Jm7QAD9/
+            vytagPgLP0/O0x/TaYSj+W5lk1wTXF2tojSyTUP3DlbFmsRXhgc/bVN7sLRzWsfo
+            5ncHCpdIWkavso2FyCPghlU0RXA4qhLv1Q5/B4a644CGd5L8FEtB0P4ZlTUcAFOB
+            ux8tgsH7rCGmbv1YWd+D+2wgGfFbedKs/wUY+X1M6xSpdHoW6DuQcfaNhyn/
+            -----END CERTIFICATE-----
+        EOT -> null
+      - client_key             = <<-EOT
+        EOT -> null
+      - cluster_ca_certificate = <<-EOT
+            -----BEGIN CERTIFICATE-----
+            MIIDBTCCAe2gAwIBAgIIOV1XsgZkRN8wDQYJKoZIhvcNAQELBQAwFTETMBEGA1UE
+            AxMKa3ViZXJuZXRlczAeFw0yNjEyMjkwNzE3MDlaFw0zNjEyMjYwNzIyMDlaMBUx
+            EzARBgNVBAMTCmt1YmVybmV0ZXMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEK
+            AoIBAQCyMMcR/oust2Qm5ZclV5KaV7pnnr3JG/iOOEAkB3lkz7tulWtKt+WGjbrH
+            iNs2JyrUy1Geq7baO7AdQ6rJeC3auKqxow23NgRzJk98z0z+WNN/osejEvgwDf9h
+            QTAUQjQ/+JzaZM7aarZBJTXHdqTwFbtDdxjc9Q3ofHzMU5NlmT/WwC4DZn2O/hLr
+            pipe4DhkLKB9ru4jjEXvHxshJLVdQjfZeEdlSXGQmfkYBJ+AoD+3D/Kw0sh/Ewmk
+            m3uHxBEHo3hIAJj7W6VuW25NE8x6OTgV9/mVy80J1EraTUAXHc94Ke+1S9M6f0xw
+            BFGdXJcFe/XbVygeWnbgyVR70NP7AgMBAAGjWTBXMA4GA1UdDwEB/wQEAwICpDAP
+            BgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBRK8EDAfCpVooWvMvQL5X4yeJ3zGTAV
+            BgNVHREEDjAMggprdWJlcm5ldGVzMA0GCSqGSIb3DQEBCwUAA4IBAQB8jqNnpaLH
+            oksGpV+MGnbNRU/O8phJTbCD3O4sv385BHnf0T1TVJKdlDBe1qHJ3P7blbLylArb
+            ZUuCCgqr7XckXDxxPHMyNSOPcDLS78A/LpzA549zLOeuud37FbUJPvVi35VHJGfb
+            06JFq0Rp1xLa/aQ7IAzh1P+JlD+rtqmWUfTp4JtwZtsEii8hXbGQpcelVzvN5u0r
+            9C1HbiEuDn0I9riqfqmWZOrOgq5pkEMeTEZ1SLDB/5eb+h3+98djzdqLd3OVDttU
+            evIvSGz1pjPN0br6H/sdf0P5XtilM9rP8O0AO4qbOpl5A1XXl8JgvwVPQFWbze1y
+            6MMGftBmbm6J
+            -----END CERTIFICATE-----
+        EOT -> null
+      - completed              = true -> null
+      - context_name           = "kind-test" -> null
+      - endpoint               = "https://127.0.0.1:44821" -> null
+      - id                     = "test-kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5" -> null
+      - kubeconfig             = <<-EOT
+            apiVersion: v1
+            clusters:
+            - cluster:
+                certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURCVENDQWUyZ0F3SUJBZ0lJT1YxWHNnWmtSTjh3RFFZSktvWklodmNOQVFFTEJRQXdGVEVUTUJFR0ExVUUKQXhNS2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpFeU1qa3dOekUzTURsYUZ3MHpOakV5TWpZd056SXlNRGxhTUJVeApFekFSQmdOVkJBTVRDbXQxWW1WeWJtVjBaWE13Z2dFaU1BMEdDU3FHU0liM0RRRUJBUVVBQTRJQkR3QXdnZ0VLCkFvSUJBUUN5TU1jUi9vdXN0MlFtNVpjbFY1S2FWN3BubnIzSkcvaU9PRUFrQjNsa3o3dHVsV3RLdCtXR2pickgKaU5zMkp5clV5MUdlcTdiYU83QWRRNnJKZUMzYXVLcXhvdzIzTmdSekprOTh6MHorV05OL29zZWpFdmd3RGY5aApRVEFVUWpRLytKemFaTTdhYXJaQkpUWEhkcVR3RmJ0RGR4amM5UTNvZkh6TVU1TmxtVC9Xd0M0RFpuMk8vaExyCnBpcGU0RGhrTEtCOXJ1NGpqRVh2SHhzaEpMVmRRamZaZUVkbFNYR1FtZmtZQkorQW9EKzNEL0t3MHNoL0V3bWsKbTN1SHhCRUhvM2hJQUpqN1c2VnVXMjVORTh4Nk9UZ1Y5L21WeTgwSjFFcmFUVUFYSGM5NEtlKzFTOU02ZjB4dwpCRkdkWEpjRmUvWGJWeWdlV25iZ3lWUjcwTlA3QWdNQkFBR2pXVEJYTUE0R0ExVWREd0VCL3dRRUF3SUNwREFQCkJnTlZIUk1CQWY4RUJUQURBUUgvTUIwR0ExVWREZ1FXQkJSSzhFREFmQ3BWb29Xdk12UUw1WDR5ZUozekdUQVYKQmdOVkhSRUVEakFNZ2dwcmRXSmxjbTVsZEdWek1BMEdDU3FHU0liM0RRRUJDd1VBQTRJQkFRQjhqcU5ucGFMSApva3NHcFYrTUduYk5SVS9POHBoSlRiQ0QzTzRzdjM4NUJIbmYwVDFUVkpLZGxEQmUxcUhKM1A3YmxiTHlsQXJiClpVdUNDZ3FyN1hja1hEeHhQSE15TlNPUGNETFM3OEEvTHB6QTU0OXpMT2V1dWQzN0ZiVUpQdlZpMzVWSEpHZmIKMDZKRnEwUnAxeExhL2FRN0lBemgxUCtKbEQrcnRxbVdVZlRwNEp0d1p0c0VpaThoWGJHUXBjZWxWenZONXUwcgo5QzFIYmlFdURuMEk5cmlxZnFtV1pPck9ncTVwa0VNZVRFWjFTTERCLzVlYitoMys5OGRqemRxTGQzT1ZEdHRVCmV2SXZTR3oxcGpQTjBicjZIL3NkZjBQNVh0aWxNOXJQOE8wQU80cWJPcGw1QTFYWGw4Smd2d1ZQUUZXYnplMXkKNk1NR2Z0Qm1ibTZKCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+                server: https://127.0.0.1:44821
+              name: kind-test
+            contexts:
+            - context:
+                cluster: kind-test
+                user: kind-test
+              name: kind-test
+            current-context: kind-test
+            kind: Config
+            users:
+            - name: kind-test
+              user:
+                client-certificate-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURLVENDQWhHZ0F3SUJBZ0lJWVpYbGdLL2F5cFF3RFFZSktvWklodmNOQVFFTEJRQXdGVEVUTUJFR0ExVUUKQXhNS2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpFeU1qa3dOekUzTURsYUZ3MHlOekV5TWprd056SXlNRGxhTUR3eApIekFkQmdOVkJBb1RGbXQxWW1WaFpHMDZZMngxYzNSbGNpMWhaRzFwYm5NeEdUQVhCZ05WQkFNVEVHdDFZbVZ5CmJtVjBaWE10WVdSdGFXNHdnZ0VpTUEwR0NTcUdTSWIzRFFFQkFRVUFBNElCRHdBd2dnRUtBb0lCQVFEVTF0QXAKOENxSHRUUUcvVFpLQkk4S0NlUFB3UXRiTHNwU1UzbWg0dkRCc3N5eEl3bU9kKzdjU0xhcStaazI4R3d6NnR1OQpiRUFQYnZTNVU0WUhHUTVPSFZhVXlIRzR0YzcySExxRy9HQkkxM3RyK0xSRDdXUkFRdVZwek0rSUdhbUtIY0JiCmFOTVlmUWJKR1U0TWpjd0dJdVBhL0NMbVZWZytuVExVMVdaNER2WVRnWmV0NnBGK2JUMlJ4K0JKVFYxTWo5TEcKbHo2WnlyOHFGMlhTMUt3N2RxMnN0YklXRFpXQkFQSUE2RWJHVTk3QXNMT3FqdUhrVEVheWxoak5EUXVLY05yMgpndGZOM1lCUkIxcU5jQlVMQXBWNnNYazRMMkFXUDYrMEVSQkU5Y2ppM1IwclpsM3YvdzB2Um5ZNUIxNnFBc1hpCjdyTU8vVGNGSnhEVUp6ZW5BZ01CQUFHalZqQlVNQTRHQTFVZER3RUIvd1FFQXdJRm9EQVRCZ05WSFNVRUREQUsKQmdnckJnRUZCUWNEQWpBTUJnTlZIUk1CQWY4RUFqQUFNQjhHQTFVZEl3UVlNQmFBRkVyd1FNQjhLbFdpaGE4eQo5QXZsZmpKNG5mTVpNQTBHQ1NxR1NJYjNEUUVCQ3dVQUE0SUJBUUJyNjZGZDdacWUvZkw3Rk5OK1U2ckc4YWpxCis0cEVZZFVlajZVOENjdmhIZk9DVzVyK1lsdTM2ZDljWUdvclN1VURmSXpJWjBvdDNuWFp4SVY5ZXgzWFVxTDEKNzNVdFE1bEs5VktHdXFYYTYyUTkrOWhnYWxpbmlteWZ0aStuYUQrVlhmTVFCTnJjeENEVWlOdTNKbTdRQUQ5Lwp2eXRhZ1BnTFAwL08weC9UYVlTaitXNWxrMXdUWEYydG9qU3lUVVAzRGxiRm1zUlhoZ2MvYlZON3NMUnpXc2ZvCjVuY0hDcGRJV2thdnNvMkZ5Q1BnaGxVMFJYQTRxaEx2MVE1L0I0YTY0NENHZDVMOEZFdEIwUDRabFRVY0FGT0IKdXg4dGdzSDdyQ0dtYnYxWVdkK0QrMndnR2ZGYmVkS3Mvd1VZK1gxTTZ4U3BkSG9XNkR1UWNmYU5oeW4vCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+                client-key-data: left out
+        EOT -> null
+      - kubeconfig_path        = "./test.kubeconfig" -> null
+      - name                   = "test" -> null
+      - node_image             = "kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5" -> null
+      - wait_for_ready         = true -> null
+
+      - kind_config {
+          - api_version               = "kind.x-k8s.io/v1alpha4" -> null
+          - containerd_config_patches = [] -> null
+          - feature_gates             = {} -> null
+          - kind                      = "Cluster" -> null
+          - runtime_config            = {} -> null
+
+          - node {
+              - kubeadm_config_patches = [
+                  - <<-EOT
+                        kind: KubeletConfiguration
+                        nodeLeaseDurationSeconds: 20
+                    EOT,
+                  - <<-EOT
+                        kind: ClusterConfiguration
+                        apiServer:
+                          extraArgs:
+                            - {name: runtime-config, value: ""}
+                            - {name: authentication-config, value: /etc/kubernetes/github/authentication.yaml}
+                            # What ran on a lost machine is started somewhere else after 20 seconds and not after five minutes.
+                            - {name: default-unreachable-toleration-seconds, value: "20"}
+                            - {name: default-not-ready-toleration-seconds, value: "20"}
+                          extraVolumes:
+                            - {name: github, hostPath: /etc/kubernetes/github, mountPath: /etc/kubernetes/github, readOnly: true, pathType: Directory}
+                        controllerManager:
+                          extraArgs:
+                            - {name: enable-hostpath-provisioner, value: "true"}
+                            - {name: node-monitor-grace-period, value: 20s}
+                    EOT,
+                ] -> null
+              - labels                 = {} -> null
+              - role                   = "control-plane" -> null
+                # (1 unchanged attribute hidden)
+
+              - extra_mounts {
+                  - container_path  = "/etc/kubernetes/github" -> null
+                  - host_path       = "/home/runner/work/field-service-production/field-service-production/systems/github" -> null
+                  - read_only       = true -> null
+                  - selinux_relabel = false -> null
+                    # (1 unchanged attribute hidden)
+                }
+              - extra_mounts {
+                  - container_path  = "/var/lib/kubelet/config.json" -> null
+                  - host_path       = "/home/runner/.docker/config.json" -> null
+                  - read_only       = true -> null
+                  - selinux_relabel = false -> null
+                    # (1 unchanged attribute hidden)
+                }
+
+              - extra_port_mappings {
+                  - container_port = 30080 -> null
+                  - host_port      = 8081 -> null
+                    # (2 unchanged attributes hidden)
+                }
+            }
+          - node {
+              - kubeadm_config_patches = [] -> null
+              - labels                 = {} -> null
+              - role                   = "worker" -> null
+                # (1 unchanged attribute hidden)
+
+              - extra_mounts {
+                  - container_path  = "/var/lib/kubelet/config.json" -> null
+                  - host_path       = "/home/runner/.docker/config.json" -> null
+                  - read_only       = true -> null
+                  - selinux_relabel = false -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+    }
+
+Plan: 0 to add, 0 to change, 1 to destroy.
+
+Changes to Outputs:
+  - address    = "http://localhost:8081" -> null
+  - kubeconfig = "./test.kubeconfig" -> null
+kind_cluster.system: Destroying... [id=test-kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5]
+kind_cluster.system: Destruction complete after 1s
+
+Destroy complete! Resources: 1 destroyed.
+Nothing is left of test.
+round 1: working after 351 s, deleted in 3 s, second run changed nothing
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # helm_release.argo_cd will be created
+  + resource "helm_release" "argo_cd" {
+      + atomic                     = false
+      + chart                      = "./../parts/argo-cd"
+      + cleanup_on_fail            = false
+      + create_namespace           = true
+      + dependency_update          = false
+      + disable_crd_hooks          = false
+      + disable_openapi_validation = false
+      + disable_webhooks           = false
+      + force_update               = false
+      + id                         = (known after apply)
+      + lint                       = false
+      + max_history                = 0
+      + metadata                   = (known after apply)
+      + name                       = "argocd"
+      + namespace                  = "argocd"
+      + pass_credentials           = false
+      + recreate_pods              = false
+      + render_subchart_notes      = true
+      + replace                    = false
+      + reset_values               = false
+      + reuse_values               = false
+      + set_wo                     = (write-only attribute)
+      + skip_crds                  = false
+      + status                     = "deployed"
+      + take_ownership             = false
+      + timeout                    = 600
+      + upgrade_install            = false
+      + verify                     = false
+      + version                    = "1.0.0"
+      + wait                       = true
+      + wait_for_jobs              = false
+    }
+
+  # helm_release.start will be created
+  + resource "helm_release" "start" {
+      + atomic                     = false
+      + chart                      = "./start"
+      + cleanup_on_fail            = false
+      + create_namespace           = false
+      + dependency_update          = false
+      + disable_crd_hooks          = false
+      + disable_openapi_validation = false
+      + disable_webhooks           = false
+      + force_update               = false
+      + id                         = (known after apply)
+      + lint                       = false
+      + max_history                = 0
+      + metadata                   = (known after apply)
+      + name                       = "start"
+      + namespace                  = "argocd"
+      + pass_credentials           = false
+      + recreate_pods              = false
+      + render_subchart_notes      = true
+      + replace                    = false
+      + reset_values               = false
+      + reuse_values               = false
+      + set_wo                     = (write-only attribute)
+      + skip_crds                  = false
+      + status                     = "deployed"
+      + take_ownership             = false
+      + timeout                    = 300
+      + upgrade_install            = false
+      + values                     = [
+          + <<-EOT
+                "repository": "https://github.com/SRIDHARSHINI2030/field-service-production.git"
+                "revision": "3935799a29a332cdc9582af2d040b48ebe92a2f9"
+                "system": "test"
+            EOT,
+        ]
+      + verify                     = false
+      + version                    = "1.0.0"
+      + wait                       = true
+      + wait_for_jobs              = false
+    }
+
+  # kind_cluster.system will be created
+  + resource "kind_cluster" "system" {
+      + client_certificate     = (known after apply)
+      + client_key             = (known after apply)
+      + cluster_ca_certificate = (known after apply)
+      + completed              = (known after apply)
+      + context_name           = (known after apply)
+      + endpoint               = (known after apply)
+      + id                     = (known after apply)
+      + kubeconfig             = (known after apply)
+      + kubeconfig_path        = "./test.kubeconfig"
+      + name                   = "test"
+      + node_image             = "kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5"
+      + wait_for_ready         = true
+
+      + kind_config {
+          + api_version               = "kind.x-k8s.io/v1alpha4"
+          + containerd_config_patches = []
+          + kind                      = "Cluster"
+
+          + node {
+              + kubeadm_config_patches = [
+                  + <<-EOT
+                        kind: KubeletConfiguration
+                        nodeLeaseDurationSeconds: 20
+                    EOT,
+                  + <<-EOT
+                        kind: ClusterConfiguration
+                        apiServer:
+                          extraArgs:
+                            - {name: runtime-config, value: ""}
+                            - {name: authentication-config, value: /etc/kubernetes/github/authentication.yaml}
+                            # What ran on a lost machine is started somewhere else after 20 seconds and not after five minutes.
+                            - {name: default-unreachable-toleration-seconds, value: "20"}
+                            - {name: default-not-ready-toleration-seconds, value: "20"}
+                          extraVolumes:
+                            - {name: github, hostPath: /etc/kubernetes/github, mountPath: /etc/kubernetes/github, readOnly: true, pathType: Directory}
+                        controllerManager:
+                          extraArgs:
+                            - {name: enable-hostpath-provisioner, value: "true"}
+                            - {name: node-monitor-grace-period, value: 20s}
+                    EOT,
+                ]
+              + role                   = "control-plane"
+
+              + extra_mounts {
+                  + container_path = "/etc/kubernetes/github"
+                  + host_path      = "/home/runner/work/field-service-production/field-service-production/systems/github"
+                  + read_only      = true
+                }
+              + extra_mounts {
+                  + container_path = "/var/lib/kubelet/config.json"
+                  + host_path      = "/home/runner/.docker/config.json"
+                  + read_only      = true
+                }
+
+              + extra_port_mappings {
+                  + container_port = 30080
+                  + host_port      = 8081
+                }
+            }
+          + node {
+              + role = "worker"
+
+              + extra_mounts {
+                  + container_path = "/var/lib/kubelet/config.json"
+                  + host_path      = "/home/runner/.docker/config.json"
+                  + read_only      = true
+                }
+            }
+        }
+    }
+
+Plan: 3 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + address    = "http://localhost:8081"
+  + kubeconfig = "./test.kubeconfig"
+kind_cluster.system: Creating...
+kind_cluster.system: Still creating... [00m10s elapsed]
+kind_cluster.system: Still creating... [00m20s elapsed]
+kind_cluster.system: Creation complete after 30s [id=test-kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5]
+helm_release.argo_cd: Creating...
+helm_release.argo_cd: Still creating... [00m10s elapsed]
+helm_release.argo_cd: Still creating... [00m20s elapsed]
+helm_release.argo_cd: Still creating... [00m30s elapsed]
+helm_release.argo_cd: Creation complete after 31s [id=argocd]
+helm_release.start: Creating...
+helm_release.start: Creation complete after 0s [id=start]
+
+Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+address = "http://localhost:8081"
+kubeconfig = "./test.kubeconfig"
+    0s  system - -
+    2s  system OutOfSync Healthy
+    4s  certificates - -, dashboard  -, database-operator - -, gateway - -, logs  -, metrics-server OutOfSync Missing, monitoring - -, rollouts - -, system OutOfSync Progressing
+    6s  certificates OutOfSync Healthy, dashboard Synced Progressing, database-operator OutOfSync Missing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring - -, rollouts OutOfSync Missing, system OutOfSync Progressing
+    8s  certificates OutOfSync Healthy, dashboard Synced Progressing, database-operator OutOfSync Missing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts OutOfSync Missing, system OutOfSync Progressing
+   13s  certificates OutOfSync Progressing, dashboard Synced Progressing, database-operator OutOfSync Missing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts OutOfSync Missing, system OutOfSync Progressing
+   17s  certificates OutOfSync Progressing, dashboard Synced Progressing, database-operator OutOfSync Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts OutOfSync Progressing, system OutOfSync Progressing
+   21s  certificates Synced Progressing, dashboard Synced Progressing, database-operator OutOfSync Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts OutOfSync Progressing, system OutOfSync Progressing
+   30s  certificates Synced Progressing, dashboard Synced Progressing, database-operator Synced Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts Synced Progressing, system OutOfSync Progressing
+   38s  certificates Synced Progressing, dashboard Synced Healthy, database-operator Synced Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts Synced Progressing, system OutOfSync Progressing
+   49s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Healthy, monitoring OutOfSync Missing, rollouts Synced Progressing, system OutOfSync Progressing
+   55s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Healthy, monitoring OutOfSync Missing, rollouts Synced Progressing, system OutOfSync Progressing
+   59s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Healthy, monitoring OutOfSync Missing, rollouts Synced Healthy, system OutOfSync Progressing
+   61s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Missing, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Missing, rollouts Synced Healthy, system OutOfSync Progressing
+   63s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Missing, rollouts Synced Healthy, system OutOfSync Progressing
+   72s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Progressing, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Progressing, rollouts Synced Healthy, system OutOfSync Progressing
+   79s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Progressing, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Degraded, rollouts Synced Healthy, system OutOfSync Progressing
+   81s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Progressing, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Degraded, rollouts Synced Healthy, system OutOfSync Degraded
+   94s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Progressing, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Healthy, rollouts Synced Healthy, system OutOfSync Degraded
+   96s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Progressing, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  100s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Progressing, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  104s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Progressing, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Progressing, rollouts Synced Healthy, system OutOfSync Progressing
+  113s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Progressing, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Progressing, rollouts Synced Healthy, system OutOfSync Progressing
+  115s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Progressing, rollouts Synced Healthy, system OutOfSync Progressing
+  121s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Healthy
+  136s  backup OutOfSync Healthy, backup-store OutOfSync Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  138s  backup OutOfSync Progressing, backup-store OutOfSync Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  140s  backup Synced Progressing, backup-store OutOfSync Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  150s  backup Synced Healthy, backup-store Synced Progressing, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  165s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing, website OutOfSync Healthy
+  179s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing, website OutOfSync Progressing
+  194s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing, website OutOfSync Healthy
+  200s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing, website OutOfSync Progressing
+  213s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, made-up-work Synced Progressing, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system Synced Progressing, website Synced Healthy
+  291s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, made-up-work Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system Synced Healthy, website Synced Healthy
+test works after 291 seconds: http://localhost:8081
+A dispatcher can work. 250513 jobs in the database.
+kind_cluster.system: Refreshing state... [id=test-kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # kind_cluster.system will be destroyed
+  - resource "kind_cluster" "system" {
+      - client_certificate     = <<-EOT
+            -----BEGIN CERTIFICATE-----
+            MIIDKTCCAhGgAwIBAgIIVURQKGhIpnIwDQYJKoZIhvcNAQELBQAwFTETMBEGA1UE
+            AxMKa3ViZXJuZXRlczAeFw0yNjEyMjkwNzI0MjlaFw0yNzEyMjkwNzI5MjlaMDwx
+            HzAdBgNVBAoTFmt1YmVhZG06Y2x1c3Rlci1hZG1pbnMxGTAXBgNVBAMTEGt1YmVy
+            bmV0ZXMtYWRtaW4wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDNYhGv
+            6UtWcqGlvFJH4l3jVavpQ1fKS1Cph420PMAf4gGzgXDjiiPMpOY3O0V60Zfph73m
+            uybsOpMXq3vtpqQGSnDb65Uvyoc58egYHiTQ8bbsc5OrhvCIWq8jLhcellf6T3iZ
+            wOeGVvSN0ZQUGJrVD+DELr3FNyxg40+ZoSd39aYUeqLQeLuaiXsqupojoga5Amj8
+            TKy16D8krnJ5pIMDHKALG0ZOoRCpD40TaOWKsQD4lH6YFNv/qNXCVKKhWQbUomx+
+            EER1eFbHcSNFGZxgxLdaFhVhc7biDGej8DUUFt21AcBzV8dQrr9+deCvHKfYf0Le
+            whAt5x4ZwlwA865vAgMBAAGjVjBUMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAK
+            BggrBgEFBQcDAjAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFL5OujusiTToIN4s
+            i7LhjcznhdRXMA0GCSqGSIb3DQEBCwUAA4IBAQC14oHQAqGXcWSihn/67RsC6U6U
+            fwyJ++CTCAF78U/XatGcZUEzfyH6VD08Uyhz/Hu1lN78d/KiZueOMhEKPZLv4g/v
+            8MDyjcSoUnP2UFXlisc5SAfdn+TunqfmN6SrziLpFQ5KLBR3Wr3CgBrVn3UlVp/x
+            Gs9aNB+j1V4ydQWvwDCA21qZw9XgKLMdbyw/nrOkI4ZKDeZeyb02AG+JLom6kVfp
+            J8Y8dQQYnYHROGbffQfF+UNJ1At7Bk2fVVqrnvOzN8m3fY+zBxOdogqDJFHXIluX
+            44PWJdEYV+n/HFbXOHiXRy0Yw0mnci3t6OYeiZ9tWexJaYnsgjUmWlMJDduC
+            -----END CERTIFICATE-----
+        EOT -> null
+      - client_key             = <<-EOT
+        EOT -> null
+      - cluster_ca_certificate = <<-EOT
+            -----BEGIN CERTIFICATE-----
+            MIIDBTCCAe2gAwIBAgIIEejLm/Bd9cowDQYJKoZIhvcNAQELBQAwFTETMBEGA1UE
+            AxMKa3ViZXJuZXRlczAeFw0yNjEyMjkwNzI0MjlaFw0zNjEyMjYwNzI5MjlaMBUx
+            EzARBgNVBAMTCmt1YmVybmV0ZXMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEK
+            AoIBAQDCGAVV0j7Ol8PMpIpPZWuI5fFB1YzPvQ2gctunNCQYZ0vU9DQovA68GMY7
+            ngHNKQBS85HmyyCRLMemac6CNxaTOymKayQVkKU5hwLRom0BldaSGPXy54k5oLSh
+            g1tJ2a39wjzy3JHoq2BHgAcCF0MqvddTfQo6StcIEM1tclMhMt445I91Ycs2Otlc
+            KVK8xV71J+wA2j38A3RKlIsWf0QfCrqz52Ul0Pd1Yr9wBTXOQm8ESs0ovRwGxEhk
+            wTPXl9cZ5Vz5yEWXLlanf6BwA6YfSLhmgiPnQBpgoWd2yE5lvIRO74RCKueCgNMb
+            5tAlzQcTdBdhWVijCvGF3WbTUynbAgMBAAGjWTBXMA4GA1UdDwEB/wQEAwICpDAP
+            BgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBS+Tro7rIk06CDeLIuy4Y3M54XUVzAV
+            BgNVHREEDjAMggprdWJlcm5ldGVzMA0GCSqGSIb3DQEBCwUAA4IBAQAYhqunhAJU
+            DgjAR0Q94tcr7srYxdzGktEPeRPqZA3qzqvpjcUfcG4aLlhKq5V31RIM88gfUXtP
+            fHcZbXDvCAAdId4HOA+eKhgCdmwm58iZVKq9ba7nR4zJn3Sent6zXnn21N8NRGUV
+            1FVd0HfDe2+2d4/pOxUvMMRMQdNVB+ccZBaW5PYEjXCRECZiPjQRbFML0FyNn35K
+            m83lJscluTGU2FfROT2PVWCbhewzadZ/QwgeoYWbGzYTJdiIKBx0MplgjsGbBwfQ
+            MnICJ0j566wKQbSrvVBIHvFCeUzaAN+GkTEwPTS8GTx89QyQIzUXq831X7guZzyO
+            47OJ2dLhZ1Aq
+            -----END CERTIFICATE-----
+        EOT -> null
+      - completed              = true -> null
+      - context_name           = "kind-test" -> null
+      - endpoint               = "https://127.0.0.1:39449" -> null
+      - id                     = "test-kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5" -> null
+      - kubeconfig             = <<-EOT
+            apiVersion: v1
+            clusters:
+            - cluster:
+                certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURCVENDQWUyZ0F3SUJBZ0lJRWVqTG0vQmQ5Y293RFFZSktvWklodmNOQVFFTEJRQXdGVEVUTUJFR0ExVUUKQXhNS2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpFeU1qa3dOekkwTWpsYUZ3MHpOakV5TWpZd056STVNamxhTUJVeApFekFSQmdOVkJBTVRDbXQxWW1WeWJtVjBaWE13Z2dFaU1BMEdDU3FHU0liM0RRRUJBUVVBQTRJQkR3QXdnZ0VLCkFvSUJBUURDR0FWVjBqN09sOFBNcElwUFpXdUk1ZkZCMVl6UHZRMmdjdHVuTkNRWVowdlU5RFFvdkE2OEdNWTcKbmdITktRQlM4NUhteXlDUkxNZW1hYzZDTnhhVE95bUtheVFWa0tVNWh3TFJvbTBCbGRhU0dQWHk1NGs1b0xTaApnMXRKMmEzOXdqenkzSkhvcTJCSGdBY0NGME1xdmRkVGZRbzZTdGNJRU0xdGNsTWhNdDQ0NUk5MVljczJPdGxjCktWSzh4VjcxSit3QTJqMzhBM1JLbElzV2YwUWZDcnF6NTJVbDBQZDFZcjl3QlRYT1FtOEVTczBvdlJ3R3hFaGsKd1RQWGw5Y1o1Vno1eUVXWExsYW5mNkJ3QTZZZlNMaG1naVBuUUJwZ29XZDJ5RTVsdklSTzc0UkNLdWVDZ05NYgo1dEFselFjVGRCZGhXVmlqQ3ZHRjNXYlRVeW5iQWdNQkFBR2pXVEJYTUE0R0ExVWREd0VCL3dRRUF3SUNwREFQCkJnTlZIUk1CQWY4RUJUQURBUUgvTUIwR0ExVWREZ1FXQkJTK1RybzdySWswNkNEZUxJdXk0WTNNNTRYVVZ6QVYKQmdOVkhSRUVEakFNZ2dwcmRXSmxjbTVsZEdWek1BMEdDU3FHU0liM0RRRUJDd1VBQTRJQkFRQVlocXVuaEFKVQpEZ2pBUjBROTR0Y3I3c3JZeGR6R2t0RVBlUlBxWkEzcXpxdnBqY1VmY0c0YUxsaEtxNVYzMVJJTTg4Z2ZVWHRQCmZIY1piWER2Q0FBZElkNEhPQStlS2hnQ2Rtd201OGlaVktxOWJhN25SNHpKbjNTZW50NnpYbm4yMU44TlJHVVYKMUZWZDBIZkRlMisyZDQvcE94VXZNTVJNUWROVkIrY2NaQmFXNVBZRWpYQ1JFQ1ppUGpRUmJGTUwwRnlObjM1SwptODNsSnNjbHVUR1UyRmZST1QyUFZXQ2JoZXd6YWRaL1F3Z2VvWVdiR3pZVEpkaUlLQngwTXBsZ2pzR2JCd2ZRCk1uSUNKMGo1NjZ3S1FiU3J2VkJJSHZGQ2VVemFBTitHa1RFd1BUUzhHVHg4OVF5UUl6VVhxODMxWDdndVp6eU8KNDdPSjJkTGhaMUFxCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+                server: https://127.0.0.1:39449
+              name: kind-test
+            contexts:
+            - context:
+                cluster: kind-test
+                user: kind-test
+              name: kind-test
+            current-context: kind-test
+            kind: Config
+            users:
+            - name: kind-test
+              user:
+                client-certificate-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURLVENDQWhHZ0F3SUJBZ0lJVlVSUUtHaElwbkl3RFFZSktvWklodmNOQVFFTEJRQXdGVEVUTUJFR0ExVUUKQXhNS2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpFeU1qa3dOekkwTWpsYUZ3MHlOekV5TWprd056STVNamxhTUR3eApIekFkQmdOVkJBb1RGbXQxWW1WaFpHMDZZMngxYzNSbGNpMWhaRzFwYm5NeEdUQVhCZ05WQkFNVEVHdDFZbVZ5CmJtVjBaWE10WVdSdGFXNHdnZ0VpTUEwR0NTcUdTSWIzRFFFQkFRVUFBNElCRHdBd2dnRUtBb0lCQVFETlloR3YKNlV0V2NxR2x2RkpINGwzalZhdnBRMWZLUzFDcGg0MjBQTUFmNGdHemdYRGppaVBNcE9ZM08wVjYwWmZwaDczbQp1eWJzT3BNWHEzdnRwcVFHU25EYjY1VXZ5b2M1OGVnWUhpVFE4YmJzYzVPcmh2Q0lXcThqTGhjZWxsZjZUM2laCndPZUdWdlNOMFpRVUdKclZEK0RFTHIzRk55eGc0MCtab1NkMzlhWVVlcUxRZUx1YWlYc3F1cG9qb2dhNUFtajgKVEt5MTZEOGtybko1cElNREhLQUxHMFpPb1JDcEQ0MFRhT1dLc1FENGxINllGTnYvcU5YQ1ZLS2hXUWJVb214KwpFRVIxZUZiSGNTTkZHWnhneExkYUZoVmhjN2JpREdlajhEVVVGdDIxQWNCelY4ZFFycjkrZGVDdkhLZllmMExlCndoQXQ1eDRad2x3QTg2NXZBZ01CQUFHalZqQlVNQTRHQTFVZER3RUIvd1FFQXdJRm9EQVRCZ05WSFNVRUREQUsKQmdnckJnRUZCUWNEQWpBTUJnTlZIUk1CQWY4RUFqQUFNQjhHQTFVZEl3UVlNQmFBRkw1T3VqdXNpVFRvSU40cwppN0xoamN6bmhkUlhNQTBHQ1NxR1NJYjNEUUVCQ3dVQUE0SUJBUUMxNG9IUUFxR1hjV1NpaG4vNjdSc0M2VTZVCmZ3eUorK0NUQ0FGNzhVL1hhdEdjWlVFemZ5SDZWRDA4VXloei9IdTFsTjc4ZC9LaVp1ZU9NaEVLUFpMdjRnL3YKOE1EeWpjU29VblAyVUZYbGlzYzVTQWZkbitUdW5xZm1ONlNyemlMcEZRNUtMQlIzV3IzQ2dCclZuM1VsVnAveApHczlhTkIrajFWNHlkUVd2d0RDQTIxcVp3OVhnS0xNZGJ5dy9uck9rSTRaS0RlWmV5YjAyQUcrSkxvbTZrVmZwCko4WThkUVFZbllIUk9HYmZmUWZGK1VOSjFBdDdCazJmVlZxcm52T3pOOG0zZlkrekJ4T2RvZ3FESkZIWElsdVgKNDRQV0pkRVlWK24vSEZiWE9IaVhSeTBZdzBtbmNpM3Q2T1llaVo5dFdleEphWW5zZ2pVbVdsTUpEZHVDCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+                client-key-data: left out
+        EOT -> null
+      - kubeconfig_path        = "./test.kubeconfig" -> null
+      - name                   = "test" -> null
+      - node_image             = "kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5" -> null
+      - wait_for_ready         = true -> null
+
+      - kind_config {
+          - api_version               = "kind.x-k8s.io/v1alpha4" -> null
+          - containerd_config_patches = [] -> null
+          - feature_gates             = {} -> null
+          - kind                      = "Cluster" -> null
+          - runtime_config            = {} -> null
+
+          - node {
+              - kubeadm_config_patches = [
+                  - <<-EOT
+                        kind: KubeletConfiguration
+                        nodeLeaseDurationSeconds: 20
+                    EOT,
+                  - <<-EOT
+                        kind: ClusterConfiguration
+                        apiServer:
+                          extraArgs:
+                            - {name: runtime-config, value: ""}
+                            - {name: authentication-config, value: /etc/kubernetes/github/authentication.yaml}
+                            # What ran on a lost machine is started somewhere else after 20 seconds and not after five minutes.
+                            - {name: default-unreachable-toleration-seconds, value: "20"}
+                            - {name: default-not-ready-toleration-seconds, value: "20"}
+                          extraVolumes:
+                            - {name: github, hostPath: /etc/kubernetes/github, mountPath: /etc/kubernetes/github, readOnly: true, pathType: Directory}
+                        controllerManager:
+                          extraArgs:
+                            - {name: enable-hostpath-provisioner, value: "true"}
+                            - {name: node-monitor-grace-period, value: 20s}
+                    EOT,
+                ] -> null
+              - labels                 = {} -> null
+              - role                   = "control-plane" -> null
+                # (1 unchanged attribute hidden)
+
+              - extra_mounts {
+                  - container_path  = "/etc/kubernetes/github" -> null
+                  - host_path       = "/home/runner/work/field-service-production/field-service-production/systems/github" -> null
+                  - read_only       = true -> null
+                  - selinux_relabel = false -> null
+                    # (1 unchanged attribute hidden)
+                }
+              - extra_mounts {
+                  - container_path  = "/var/lib/kubelet/config.json" -> null
+                  - host_path       = "/home/runner/.docker/config.json" -> null
+                  - read_only       = true -> null
+                  - selinux_relabel = false -> null
+                    # (1 unchanged attribute hidden)
+                }
+
+              - extra_port_mappings {
+                  - container_port = 30080 -> null
+                  - host_port      = 8081 -> null
+                    # (2 unchanged attributes hidden)
+                }
+            }
+          - node {
+              - kubeadm_config_patches = [] -> null
+              - labels                 = {} -> null
+              - role                   = "worker" -> null
+                # (1 unchanged attribute hidden)
+
+              - extra_mounts {
+                  - container_path  = "/var/lib/kubelet/config.json" -> null
+                  - host_path       = "/home/runner/.docker/config.json" -> null
+                  - read_only       = true -> null
+                  - selinux_relabel = false -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+    }
+
+Plan: 0 to add, 0 to change, 1 to destroy.
+
+Changes to Outputs:
+  - address    = "http://localhost:8081" -> null
+  - kubeconfig = "./test.kubeconfig" -> null
+kind_cluster.system: Destroying... [id=test-kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5]
+kind_cluster.system: Destruction complete after 2s
+
+Destroy complete! Resources: 1 destroyed.
+Nothing is left of test.
+round 2: working after 354 s, deleted in 4 s, second run changed nothing
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # helm_release.argo_cd will be created
+  + resource "helm_release" "argo_cd" {
+      + atomic                     = false
+      + chart                      = "./../parts/argo-cd"
+      + cleanup_on_fail            = false
+      + create_namespace           = true
+      + dependency_update          = false
+      + disable_crd_hooks          = false
+      + disable_openapi_validation = false
+      + disable_webhooks           = false
+      + force_update               = false
+      + id                         = (known after apply)
+      + lint                       = false
+      + max_history                = 0
+      + metadata                   = (known after apply)
+      + name                       = "argocd"
+      + namespace                  = "argocd"
+      + pass_credentials           = false
+      + recreate_pods              = false
+      + render_subchart_notes      = true
+      + replace                    = false
+      + reset_values               = false
+      + reuse_values               = false
+      + set_wo                     = (write-only attribute)
+      + skip_crds                  = false
+      + status                     = "deployed"
+      + take_ownership             = false
+      + timeout                    = 600
+      + upgrade_install            = false
+      + verify                     = false
+      + version                    = "1.0.0"
+      + wait                       = true
+      + wait_for_jobs              = false
+    }
+
+  # helm_release.start will be created
+  + resource "helm_release" "start" {
+      + atomic                     = false
+      + chart                      = "./start"
+      + cleanup_on_fail            = false
+      + create_namespace           = false
+      + dependency_update          = false
+      + disable_crd_hooks          = false
+      + disable_openapi_validation = false
+      + disable_webhooks           = false
+      + force_update               = false
+      + id                         = (known after apply)
+      + lint                       = false
+      + max_history                = 0
+      + metadata                   = (known after apply)
+      + name                       = "start"
+      + namespace                  = "argocd"
+      + pass_credentials           = false
+      + recreate_pods              = false
+      + render_subchart_notes      = true
+      + replace                    = false
+      + reset_values               = false
+      + reuse_values               = false
+      + set_wo                     = (write-only attribute)
+      + skip_crds                  = false
+      + status                     = "deployed"
+      + take_ownership             = false
+      + timeout                    = 300
+      + upgrade_install            = false
+      + values                     = [
+          + <<-EOT
+                "repository": "https://github.com/SRIDHARSHINI2030/field-service-production.git"
+                "revision": "3935799a29a332cdc9582af2d040b48ebe92a2f9"
+                "system": "test"
+            EOT,
+        ]
+      + verify                     = false
+      + version                    = "1.0.0"
+      + wait                       = true
+      + wait_for_jobs              = false
+    }
+
+  # kind_cluster.system will be created
+  + resource "kind_cluster" "system" {
+      + client_certificate     = (known after apply)
+      + client_key             = (known after apply)
+      + cluster_ca_certificate = (known after apply)
+      + completed              = (known after apply)
+      + context_name           = (known after apply)
+      + endpoint               = (known after apply)
+      + id                     = (known after apply)
+      + kubeconfig             = (known after apply)
+      + kubeconfig_path        = "./test.kubeconfig"
+      + name                   = "test"
+      + node_image             = "kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5"
+      + wait_for_ready         = true
+
+      + kind_config {
+          + api_version               = "kind.x-k8s.io/v1alpha4"
+          + containerd_config_patches = []
+          + kind                      = "Cluster"
+
+          + node {
+              + kubeadm_config_patches = [
+                  + <<-EOT
+                        kind: KubeletConfiguration
+                        nodeLeaseDurationSeconds: 20
+                    EOT,
+                  + <<-EOT
+                        kind: ClusterConfiguration
+                        apiServer:
+                          extraArgs:
+                            - {name: runtime-config, value: ""}
+                            - {name: authentication-config, value: /etc/kubernetes/github/authentication.yaml}
+                            # What ran on a lost machine is started somewhere else after 20 seconds and not after five minutes.
+                            - {name: default-unreachable-toleration-seconds, value: "20"}
+                            - {name: default-not-ready-toleration-seconds, value: "20"}
+                          extraVolumes:
+                            - {name: github, hostPath: /etc/kubernetes/github, mountPath: /etc/kubernetes/github, readOnly: true, pathType: Directory}
+                        controllerManager:
+                          extraArgs:
+                            - {name: enable-hostpath-provisioner, value: "true"}
+                            - {name: node-monitor-grace-period, value: 20s}
+                    EOT,
+                ]
+              + role                   = "control-plane"
+
+              + extra_mounts {
+                  + container_path = "/etc/kubernetes/github"
+                  + host_path      = "/home/runner/work/field-service-production/field-service-production/systems/github"
+                  + read_only      = true
+                }
+              + extra_mounts {
+                  + container_path = "/var/lib/kubelet/config.json"
+                  + host_path      = "/home/runner/.docker/config.json"
+                  + read_only      = true
+                }
+
+              + extra_port_mappings {
+                  + container_port = 30080
+                  + host_port      = 8081
+                }
+            }
+          + node {
+              + role = "worker"
+
+              + extra_mounts {
+                  + container_path = "/var/lib/kubelet/config.json"
+                  + host_path      = "/home/runner/.docker/config.json"
+                  + read_only      = true
+                }
+            }
+        }
+    }
+
+Plan: 3 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + address    = "http://localhost:8081"
+  + kubeconfig = "./test.kubeconfig"
+kind_cluster.system: Creating...
+kind_cluster.system: Still creating... [00m10s elapsed]
+kind_cluster.system: Still creating... [00m20s elapsed]
+kind_cluster.system: Creation complete after 27s [id=test-kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5]
+helm_release.argo_cd: Creating...
+helm_release.argo_cd: Still creating... [00m10s elapsed]
+helm_release.argo_cd: Still creating... [00m20s elapsed]
+helm_release.argo_cd: Still creating... [00m30s elapsed]
+helm_release.argo_cd: Creation complete after 34s [id=argocd]
+helm_release.start: Creating...
+helm_release.start: Creation complete after 0s [id=start]
+
+Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+address = "http://localhost:8081"
+kubeconfig = "./test.kubeconfig"
+    0s  system - -
+    2s  system OutOfSync Healthy
+    4s  certificates - -, dashboard - -, database-operator - -, gateway - -, logs - -, metrics-server - -, monitoring - -, rollouts - -, system OutOfSync Progressing
+    6s  certificates OutOfSync Healthy, dashboard Synced Progressing, database-operator OutOfSync Missing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring - -, rollouts OutOfSync Missing, system OutOfSync Progressing
+    9s  certificates OutOfSync Healthy, dashboard Synced Progressing, database-operator OutOfSync Missing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts OutOfSync Missing, system OutOfSync Progressing
+   11s  certificates OutOfSync Progressing, dashboard Synced Progressing, database-operator OutOfSync Missing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts OutOfSync Missing, system OutOfSync Progressing
+   13s  certificates OutOfSync Progressing, dashboard Synced Progressing, database-operator OutOfSync Missing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts OutOfSync Healthy, system OutOfSync Progressing
+   15s  certificates OutOfSync Progressing, dashboard Synced Progressing, database-operator OutOfSync Healthy, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts OutOfSync Healthy, system OutOfSync Progressing
+   17s  certificates OutOfSync Progressing, dashboard Synced Progressing, database-operator OutOfSync Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts OutOfSync Progressing, system OutOfSync Progressing
+   19s  certificates Synced Progressing, dashboard Synced Progressing, database-operator OutOfSync Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts OutOfSync Progressing, system OutOfSync Progressing
+   28s  certificates Synced Progressing, dashboard Synced Progressing, database-operator Synced Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts Synced Progressing, system OutOfSync Progressing
+   36s  certificates Synced Progressing, dashboard Synced Healthy, database-operator Synced Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts Synced Progressing, system OutOfSync Progressing
+   41s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts Synced Progressing, system OutOfSync Progressing
+   47s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Healthy, monitoring OutOfSync Missing, rollouts Synced Progressing, system OutOfSync Progressing
+   49s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Healthy, monitoring OutOfSync Missing, rollouts Synced Progressing, system OutOfSync Progressing
+   55s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Missing, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Missing, rollouts Synced Healthy, system OutOfSync Progressing
+   60s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Missing, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+   69s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Missing, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Degraded, rollouts Synced Healthy, system OutOfSync Progressing
+   73s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Degraded, rollouts Synced Healthy, system OutOfSync Degraded
+   84s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Degraded, rollouts Synced Healthy, system OutOfSync Degraded
+   86s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Progressing, rollouts Synced Healthy, system OutOfSync Degraded
+   88s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Progressing, rollouts Synced Healthy, system OutOfSync Progressing
+   90s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Progressing, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  107s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Progressing, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  118s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Healthy
+  132s  backup OutOfSync Missing, backup-store OutOfSync Missing, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  135s  backup OutOfSync Healthy, backup-store OutOfSync Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  137s  backup Synced Progressing, backup-store OutOfSync Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  147s  backup Synced Healthy, backup-store Synced Progressing, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  161s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing, website OutOfSync Healthy
+  176s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing, website OutOfSync Progressing
+  192s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing, website OutOfSync Healthy
+  201s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing, website OutOfSync Progressing
+  211s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, made-up-work - -, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Healthy, website Synced Healthy
+  213s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, made-up-work Synced Progressing, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system Synced Progressing, website Synced Healthy
+  264s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, made-up-work Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system Synced Healthy, website Synced Healthy
+test works after 264 seconds: http://localhost:8081
+A dispatcher can work. 250513 jobs in the database.
+kind_cluster.system: Refreshing state... [id=test-kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # kind_cluster.system will be destroyed
+  - resource "kind_cluster" "system" {
+      - client_certificate     = <<-EOT
+            -----BEGIN CERTIFICATE-----
+            MIIDKTCCAhGgAwIBAgIITZVfxH9wq/4wDQYJKoZIhvcNAQELBQAwFTETMBEGA1UE
+            AxMKa3ViZXJuZXRlczAeFw0yNjEyMjkwNzMwMjZaFw0yNzEyMjkwNzM1MjZaMDwx
+            HzAdBgNVBAoTFmt1YmVhZG06Y2x1c3Rlci1hZG1pbnMxGTAXBgNVBAMTEGt1YmVy
+            bmV0ZXMtYWRtaW4wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDIhtYL
+            Ntu1lzASu0gC0J9vUH20xgKXlST4EdePiTKnhUQW5tP6JnHmYeX9tRNlC2LHO1zi
+            kVioY5EA9V0Io7/8kk5aQ1XHnlEwKtLjljtIE095/mbkDwVkABugDpb3vNUoALEc
+            77AEj9/hbM5CRI1IJvB4AzGyRto1ihB0cLMGVmGWOB3U5Z7fmsFeIJ7XVZ60C+6G
+            Vvmt8Pqzycp1bztVPU9kC5TCYkqjkByxkAs2BtgzDamHwjy+2t/mUpnJ+NWxhqdN
+            YqPwpMgtgE2IVafzKs4U1gkVf7G3EHK/YyN/LT+VaMz7H9aiM2uV9g6HojmNiMzn
+            LHoN0jVU0lI4wT7/AgMBAAGjVjBUMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAK
+            BggrBgEFBQcDAjAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFEvyb6nE9GU0omm5
+            /CvZ8n3SN2cFMA0GCSqGSIb3DQEBCwUAA4IBAQBqvC61on+uBekh0ginML/SSLLx
+            Ru0QAidUmnLYwHLdRjkMNzRJg8OHzg5gF7HbhFKlXPHl88NLWCIIzQqWxxfU0rNr
+            cHuJ/gafXbGnWp3bhBndV4GWwgbzSHUAFzscdIjvEPHzsj8fFBP8ZotP8l0vC8cc
+            JbsfgmePBwJWJdM0A7ESkMe9FXLRkKjRV464J/55AkMkNtmgGuoh/QXemVL86QLI
+            rLBVEh1nQi3cUe0WDYXsZYricUuo6kXgS9egNr3OllsarTFDAPKX8zanQ86BWLZr
+            eaG5PwZPth5fV4IMPh8NyROABiKpOyNLUqn9cFWshi5eFiKtcvQ6+77syAOq
+            -----END CERTIFICATE-----
+        EOT -> null
+      - client_key             = <<-EOT
+        EOT -> null
+      - cluster_ca_certificate = <<-EOT
+            -----BEGIN CERTIFICATE-----
+            MIIDBTCCAe2gAwIBAgIIM/JSLkAZRxcwDQYJKoZIhvcNAQELBQAwFTETMBEGA1UE
+            AxMKa3ViZXJuZXRlczAeFw0yNjEyMjkwNzMwMjZaFw0zNjEyMjYwNzM1MjZaMBUx
+            EzARBgNVBAMTCmt1YmVybmV0ZXMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEK
+            AoIBAQDQDmvwZoLov2pssQiYXHuRA4J9v1NiSp/RgCIi83LBgwCkLjJWoWeXL3PU
+            OOqNrSeGIPiPu6HTLk+6zy29BRM7egeuPiWuGjHRgkDcswIiDQKR9tuBMqZgpoN0
+            NLzkOEgnDZnNoWNttjaCqmS7whaBEc3SFPC2eMeZPW1/W1a/3PkMkj01Zx9joeEx
+            TKu4rYwaf+SnfweGol7TESdZt5ITCWi4oS7JMO5wRs2+NLVy/ml5vqh/5NJkDPMu
+            JQi/eOk+6rZJUF7C0Gr2Y+f7o68vu0U0pg7eZZX89A1D9JCj5fTtMdcv91FDSHaZ
+            eTSdb+aFpt1FiMEVzG6JP8xf5zftAgMBAAGjWTBXMA4GA1UdDwEB/wQEAwICpDAP
+            BgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBRL8m+pxPRlNKJpufwr2fJ90jdnBTAV
+            BgNVHREEDjAMggprdWJlcm5ldGVzMA0GCSqGSIb3DQEBCwUAA4IBAQBACgCAk9g9
+            eQ6zgghiVe0f1Z4mO8tKSSBhBhiuS8Ga+2Avn5XI4ChfYK0GZlJDSwVIIL3amygx
+            LG2DKtk5lFnFirQad7YdKsP3G/6FNUKTtubqLeJtIcRQHB7E59Vl4BsCowMJrOjq
+            Kzn3efPc/GXcqFR8C3f9NdMtpwX6TFBnZYqkWKMc6oI7kQ0kDIyuhSrvE9saiD7I
+            pFRi4jJliwpVlb86bNK2zq22VohPZ/jkuGEFcdhAVKsT/+RLKNi/2TviJcwxXjIg
+            K10Kwo2LCw6eH1+ocv8pIfa4BiK0Wju1qvI8ZeVFe7lD7NhHUFXWdxbY1VJRQmi0
+            Pr9Kytek4id0
+            -----END CERTIFICATE-----
+        EOT -> null
+      - completed              = true -> null
+      - context_name           = "kind-test" -> null
+      - endpoint               = "https://127.0.0.1:40141" -> null
+      - id                     = "test-kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5" -> null
+      - kubeconfig             = <<-EOT
+            apiVersion: v1
+            clusters:
+            - cluster:
+                certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURCVENDQWUyZ0F3SUJBZ0lJTS9KU0xrQVpSeGN3RFFZSktvWklodmNOQVFFTEJRQXdGVEVUTUJFR0ExVUUKQXhNS2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpFeU1qa3dOek13TWpaYUZ3MHpOakV5TWpZd056TTFNalphTUJVeApFekFSQmdOVkJBTVRDbXQxWW1WeWJtVjBaWE13Z2dFaU1BMEdDU3FHU0liM0RRRUJBUVVBQTRJQkR3QXdnZ0VLCkFvSUJBUURRRG12d1pvTG92MnBzc1FpWVhIdVJBNEo5djFOaVNwL1JnQ0lpODNMQmd3Q2tMakpXb1dlWEwzUFUKT09xTnJTZUdJUGlQdTZIVExrKzZ6eTI5QlJNN2VnZXVQaVd1R2pIUmdrRGNzd0lpRFFLUjl0dUJNcVpncG9OMApOTHprT0VnbkRabk5vV050dGphQ3FtUzd3aGFCRWMzU0ZQQzJlTWVaUFcxL1cxYS8zUGtNa2owMVp4OWpvZUV4ClRLdTRyWXdhZitTbmZ3ZUdvbDdURVNkWnQ1SVRDV2k0b1M3Sk1PNXdSczIrTkxWeS9tbDV2cWgvNU5Ka0RQTXUKSlFpL2VPays2clpKVUY3QzBHcjJZK2Y3bzY4dnUwVTBwZzdlWlpYODlBMUQ5SkNqNWZUdE1kY3Y5MUZEU0hhWgplVFNkYithRnB0MUZpTUVWekc2SlA4eGY1emZ0QWdNQkFBR2pXVEJYTUE0R0ExVWREd0VCL3dRRUF3SUNwREFQCkJnTlZIUk1CQWY4RUJUQURBUUgvTUIwR0ExVWREZ1FXQkJSTDhtK3B4UFJsTktKcHVmd3IyZko5MGpkbkJUQVYKQmdOVkhSRUVEakFNZ2dwcmRXSmxjbTVsZEdWek1BMEdDU3FHU0liM0RRRUJDd1VBQTRJQkFRQkFDZ0NBazlnOQplUTZ6Z2doaVZlMGYxWjRtTzh0S1NTQmhCaGl1UzhHYSsyQXZuNVhJNENoZllLMEdabEpEU3dWSUlMM2FteWd4CkxHMkRLdGs1bEZuRmlyUWFkN1lkS3NQM0cvNkZOVUtUdHVicUxlSnRJY1JRSEI3RTU5Vmw0QnNDb3dNSnJPanEKS3puM2VmUGMvR1hjcUZSOEMzZjlOZE10cHdYNlRGQm5aWXFrV0tNYzZvSTdrUTBrREl5dWhTcnZFOXNhaUQ3SQpwRlJpNGpKbGl3cFZsYjg2Yk5LMnpxMjJWb2hQWi9qa3VHRUZjZGhBVktzVC8rUkxLTmkvMlR2aUpjd3hYaklnCksxMEt3bzJMQ3c2ZUgxK29jdjhwSWZhNEJpSzBXanUxcXZJOFplVkZlN2xEN05oSFVGWFdkeGJZMVZKUlFtaTAKUHI5S3l0ZWs0aWQwCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+                server: https://127.0.0.1:40141
+              name: kind-test
+            contexts:
+            - context:
+                cluster: kind-test
+                user: kind-test
+              name: kind-test
+            current-context: kind-test
+            kind: Config
+            users:
+            - name: kind-test
+              user:
+                client-certificate-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURLVENDQWhHZ0F3SUJBZ0lJVFpWZnhIOXdxLzR3RFFZSktvWklodmNOQVFFTEJRQXdGVEVUTUJFR0ExVUUKQXhNS2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpFeU1qa3dOek13TWpaYUZ3MHlOekV5TWprd056TTFNalphTUR3eApIekFkQmdOVkJBb1RGbXQxWW1WaFpHMDZZMngxYzNSbGNpMWhaRzFwYm5NeEdUQVhCZ05WQkFNVEVHdDFZbVZ5CmJtVjBaWE10WVdSdGFXNHdnZ0VpTUEwR0NTcUdTSWIzRFFFQkFRVUFBNElCRHdBd2dnRUtBb0lCQVFESWh0WUwKTnR1MWx6QVN1MGdDMEo5dlVIMjB4Z0tYbFNUNEVkZVBpVEtuaFVRVzV0UDZKbkhtWWVYOXRSTmxDMkxITzF6aQprVmlvWTVFQTlWMElvNy84a2s1YVExWEhubEV3S3RMamxqdElFMDk1L21ia0R3VmtBQnVnRHBiM3ZOVW9BTEVjCjc3QUVqOS9oYk01Q1JJMUlKdkI0QXpHeVJ0bzFpaEIwY0xNR1ZtR1dPQjNVNVo3Zm1zRmVJSjdYVlo2MEMrNkcKVnZtdDhQcXp5Y3AxYnp0VlBVOWtDNVRDWWtxamtCeXhrQXMyQnRnekRhbUh3ankrMnQvbVVwbkorTld4aHFkTgpZcVB3cE1ndGdFMklWYWZ6S3M0VTFna1ZmN0czRUhLL1l5Ti9MVCtWYU16N0g5YWlNMnVWOWc2SG9qbU5pTXpuCkxIb04walZVMGxJNHdUNy9BZ01CQUFHalZqQlVNQTRHQTFVZER3RUIvd1FFQXdJRm9EQVRCZ05WSFNVRUREQUsKQmdnckJnRUZCUWNEQWpBTUJnTlZIUk1CQWY4RUFqQUFNQjhHQTFVZEl3UVlNQmFBRkV2eWI2bkU5R1Uwb21tNQovQ3ZaOG4zU04yY0ZNQTBHQ1NxR1NJYjNEUUVCQ3dVQUE0SUJBUUJxdkM2MW9uK3VCZWtoMGdpbk1ML1NTTEx4ClJ1MFFBaWRVbW5MWXdITGRSamtNTnpSSmc4T0h6ZzVnRjdIYmhGS2xYUEhsODhOTFdDSUl6UXFXeHhmVTByTnIKY0h1Si9nYWZYYkduV3AzYmhCbmRWNEdXd2dielNIVUFGenNjZElqdkVQSHpzajhmRkJQOFpvdFA4bDB2QzhjYwpKYnNmZ21lUEJ3SldKZE0wQTdFU2tNZTlGWExSa0tqUlY0NjRKLzU1QWtNa050bWdHdW9oL1FYZW1WTDg2UUxJCnJMQlZFaDFuUWkzY1VlMFdEWVhzWllyaWNVdW82a1hnUzllZ05yM09sbHNhclRGREFQS1g4emFuUTg2QldMWnIKZWFHNVB3WlB0aDVmVjRJTVBoOE55Uk9BQmlLcE95TkxVcW45Y0ZXc2hpNWVGaUt0Y3ZRNis3N3N5QU9xCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+                client-key-data: left out
+        EOT -> null
+      - kubeconfig_path        = "./test.kubeconfig" -> null
+      - name                   = "test" -> null
+      - node_image             = "kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5" -> null
+      - wait_for_ready         = true -> null
+
+      - kind_config {
+          - api_version               = "kind.x-k8s.io/v1alpha4" -> null
+          - containerd_config_patches = [] -> null
+          - feature_gates             = {} -> null
+          - kind                      = "Cluster" -> null
+          - runtime_config            = {} -> null
+
+          - node {
+              - kubeadm_config_patches = [
+                  - <<-EOT
+                        kind: KubeletConfiguration
+                        nodeLeaseDurationSeconds: 20
+                    EOT,
+                  - <<-EOT
+                        kind: ClusterConfiguration
+                        apiServer:
+                          extraArgs:
+                            - {name: runtime-config, value: ""}
+                            - {name: authentication-config, value: /etc/kubernetes/github/authentication.yaml}
+                            # What ran on a lost machine is started somewhere else after 20 seconds and not after five minutes.
+                            - {name: default-unreachable-toleration-seconds, value: "20"}
+                            - {name: default-not-ready-toleration-seconds, value: "20"}
+                          extraVolumes:
+                            - {name: github, hostPath: /etc/kubernetes/github, mountPath: /etc/kubernetes/github, readOnly: true, pathType: Directory}
+                        controllerManager:
+                          extraArgs:
+                            - {name: enable-hostpath-provisioner, value: "true"}
+                            - {name: node-monitor-grace-period, value: 20s}
+                    EOT,
+                ] -> null
+              - labels                 = {} -> null
+              - role                   = "control-plane" -> null
+                # (1 unchanged attribute hidden)
+
+              - extra_mounts {
+                  - container_path  = "/etc/kubernetes/github" -> null
+                  - host_path       = "/home/runner/work/field-service-production/field-service-production/systems/github" -> null
+                  - read_only       = true -> null
+                  - selinux_relabel = false -> null
+                    # (1 unchanged attribute hidden)
+                }
+              - extra_mounts {
+                  - container_path  = "/var/lib/kubelet/config.json" -> null
+                  - host_path       = "/home/runner/.docker/config.json" -> null
+                  - read_only       = true -> null
+                  - selinux_relabel = false -> null
+                    # (1 unchanged attribute hidden)
+                }
+
+              - extra_port_mappings {
+                  - container_port = 30080 -> null
+                  - host_port      = 8081 -> null
+                    # (2 unchanged attributes hidden)
+                }
+            }
+          - node {
+              - kubeadm_config_patches = [] -> null
+              - labels                 = {} -> null
+              - role                   = "worker" -> null
+                # (1 unchanged attribute hidden)
+
+              - extra_mounts {
+                  - container_path  = "/var/lib/kubelet/config.json" -> null
+                  - host_path       = "/home/runner/.docker/config.json" -> null
+                  - read_only       = true -> null
+                  - selinux_relabel = false -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+    }
+
+Plan: 0 to add, 0 to change, 1 to destroy.
+
+Changes to Outputs:
+  - address    = "http://localhost:8081" -> null
+  - kubeconfig = "./test.kubeconfig" -> null
+kind_cluster.system: Destroying... [id=test-kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5]
+kind_cluster.system: Destruction complete after 1s
+
+Destroy complete! Resources: 1 destroyed.
+Nothing is left of test.
+round 3: working after 327 s, deleted in 3 s, second run changed nothing
