@@ -50,6 +50,8 @@ systems/psql.sh live 'drop table booking cascade'
 
 Go to the window with the board and load it again. What do you see? What would the dispatcher do now? Two sentences for the report.
 
+Go on loading it, about every ten seconds, for one minute. In a real office twenty people would be doing that. Nobody is called because of a single failed page, only when it goes on.
+
 ## 4. The phone rings
 
 This command shows the calls. Repeat it until there is one with `"level": "now"`.

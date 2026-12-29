@@ -27,5 +27,5 @@ grep -q "field-service-live in eastus2 (Succeeded), 7 parts" "$work/out"
 [ ! -e "$work/deleted" ] || { echo "delete.sh deletes without being told"; exit 1; }
 ./delete.sh yes >"$work/out"
 [ "$(cat "$work/deleted")" = field-service-live ]
-tail -1 "$work/out" | grep -q "Nothing of this project"
+[[ $(tail -1 "$work/out") == *"Nothing of this project"* ]]
 echo "The commands for Azure do what they should, against a stand-in."

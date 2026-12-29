@@ -1,0 +1,53 @@
+name: Guide
+# Carries out the written steps for a person, docs/drill-deleted-table.md, in the same kind of computer as a codespace.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [docs/drill-deleted-table.md, .devcontainer/**, measure/guide.sh, .github/workflows/guide.yml]
+
+permissions:
+  contents: read
+
+# A step fails when any command in a chain fails, not only the last one, and its log is kept with the results.
+defaults:
+  run:
+    shell: bash measure/noted.sh {0}
+
+jobs:
+  guide:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    env:
+      BRANCH: guide-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The computer that a codespace gives
+        run: npx --yes @devcontainers/cli@0.93.0 up --workspace-folder . >/dev/null
+      - name: Every step of the guide
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          npx --yes @devcontainers/cli@0.93.0 exec --workspace-folder . \
+            --remote-env "GITHUB_REPOSITORY=$GITHUB_REPOSITORY" \
+            --remote-env GIT_CONFIG_COUNT=1 \
+            --remote-env "GIT_CONFIG_KEY_0=url.https://x-access-token:$TOKEN@github.com/.insteadOf" \
+            --remote-env GIT_CONFIG_VALUE_0=https://github.com/ \
+            --remote-env "GIT_NAME=github-actions[bot]" \
+            --remote-env "GIT_EMAIL=41898282+github-actions[bot]@users.noreply.github.com" \
+            measure/guide.sh "$BRANCH"
+      - name: Take the branch away again
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+        run: git push -q "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" --delete "$BRANCH" 2>/dev/null || true
+      - name: Keep the results
+        if: always()
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: measure/keep.sh results

@@ -57,7 +57,7 @@ The website is then at http://localhost:8080. The same commands with `test` make
 - `parts/`: programs by others, each with its exact version and our settings. The packages are kept here, so that a system can be made again when somebody else's server is down.
 - `website/`: the website, its database, the changes to the tables and the way in for visitors. The version that should run, and the one before it, stand in `website/live/versions.yaml`.
 - `made-up-work/`: fills the empty database with 250,000 made-up jobs.
-- `measure/`: scripts that measure, `measure/drills/` with the six failures.
+- `measure/`: scripts that measure, `measure/drills/` with the six failures. `measure/guide.sh` carries out the written steps for a person, so that they are known to work.
 - `azure/`: the same system as code for Azure, tested against a stand-in, not run yet.
 - `docs/`: decisions, security, what to do when the phone rings, and the reports.
 
