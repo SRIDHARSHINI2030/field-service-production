@@ -1,0 +1,15 @@
+[pod/metrics-server-cdffcff8c-wp9md/metrics-server] I1229 13:35:50.163936       1 serving.go:405] Generated self-signed cert (/tmp/apiserver.crt, /tmp/apiserver.key)
+[pod/metrics-server-cdffcff8c-wp9md/metrics-server] I1229 13:35:50.256639       1 handler.go:304] Adding GroupVersion metrics.k8s.io v1beta1 to ResourceManager
+[pod/metrics-server-cdffcff8c-wp9md/metrics-server] I1229 13:35:50.363984       1 requestheader_controller.go:180] Starting RequestHeaderAuthRequestController
+[pod/metrics-server-cdffcff8c-wp9md/metrics-server] I1229 13:35:50.363994       1 configmap_cafile_content.go:205] "Starting controller" name="client-ca::kube-system::extension-apiserver-authentication::client-ca-file"
+[pod/metrics-server-cdffcff8c-wp9md/metrics-server] I1229 13:35:50.364008       1 shared_informer.go:402] "Waiting for caches to sync"
+[pod/metrics-server-cdffcff8c-wp9md/metrics-server] I1229 13:35:50.364033       1 shared_informer.go:402] "Waiting for caches to sync"
+[pod/metrics-server-cdffcff8c-wp9md/metrics-server] I1229 13:35:50.364039       1 configmap_cafile_content.go:205] "Starting controller" name="client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file"
+[pod/metrics-server-cdffcff8c-wp9md/metrics-server] I1229 13:35:50.364050       1 shared_informer.go:402] "Waiting for caches to sync"
+[pod/metrics-server-cdffcff8c-wp9md/metrics-server] I1229 13:35:50.364367       1 dynamic_serving_content.go:135] "Starting controller" name="serving-cert::/tmp/apiserver.crt::/tmp/apiserver.key"
+[pod/metrics-server-cdffcff8c-wp9md/metrics-server] I1229 13:35:50.364639       1 secure_serving.go:216] Serving securely on [::]:10250
+[pod/metrics-server-cdffcff8c-wp9md/metrics-server] I1229 13:35:50.364669       1 tlsconfig.go:243] "Starting DynamicServingCertificateController"
+[pod/metrics-server-cdffcff8c-wp9md/metrics-server] I1229 13:35:50.464350       1 shared_informer.go:409] "Caches are synced"
+[pod/metrics-server-cdffcff8c-wp9md/metrics-server] I1229 13:35:50.464365       1 shared_informer.go:409] "Caches are synced"
+[pod/metrics-server-cdffcff8c-wp9md/metrics-server] I1229 13:35:50.464350       1 shared_informer.go:409] "Caches are synced"
+[pod/metrics-server-cdffcff8c-wp9md/metrics-server] E1229 14:15:45.385270       1 scraper.go:147] "Failed to scrape node, timeout to access kubelet" err="Get \"https://172.18.0.2:10250/metrics/resource\": context deadline exceeded" node="live-worker" timeout="10s"

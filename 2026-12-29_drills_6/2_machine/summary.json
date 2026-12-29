@@ -1,0 +1,77 @@
+{
+  "command": "measure/drills/2_machine.sh live",
+  "ended with": 0,
+  "seconds": 140,
+  "people": {
+    "requests": 1138,
+    "failed": 108,
+    "slower than a second": 129,
+    "by version": {
+      "a3fa0ff": {
+        "requests": 1031,
+        "failed": 1,
+        "slow": 22,
+        "what": {
+          "board: news": 12,
+          "page: day": 7,
+          "overview": 2,
+          "page: day, job": 1,
+          "page: job": 1
+        },
+        "first affected": "14:15:23",
+        "last affected": "14:17:40",
+        "seconds from the first to the last": 136.8
+      },
+      "no answer": {
+        "requests": 107,
+        "failed": 107,
+        "slow": 107,
+        "what": {
+          "page: job": 3,
+          "board: news": 29,
+          "overview": 4,
+          "page: day": 50,
+          "page: day, job": 18,
+          "search": 1,
+          "page: board": 1,
+          "page: invoices": 1
+        },
+        "first affected": "14:15:38",
+        "last affected": "14:17:52",
+        "seconds from the first to the last": 133.6
+      }
+    }
+  },
+  "browsers": {
+    "rounds": 233,
+    "rounds that went wrong": 15,
+    "requests": 26573,
+    "requests that failed": 18,
+    "numbers written down": 221,
+    "numbers lost": 0,
+    "saved numbers missing at the end": 0,
+    "saved although the answer was an error": 0,
+    "had to click again": 0,
+    "pages by version": {
+      "a3fa0ff": 670,
+      "?": 7
+    },
+    "what went wrong": {
+      "net::ERR_INCOMPLETE_CHUNKED_ENCODING /jobs/N": 1,
+      "net::ERR_INCOMPLETE_CHUNKED_ENCODING /customers/N": 4,
+      "net::ERR_EMPTY_RESPONSE /jobs/N": 2,
+      "net::ERR_SOCKET_NOT_CONNECTED /jobs/N": 2,
+      "504 /api/customers/N from ?": 1,
+      "stuck: locator.click: Timeout 20000ms exceeded.": 3,
+      "stuck: locator.waitFor: Timeout 20000ms exceeded.": 4,
+      "stuck: page.goto: Timeout 20000ms exceeded.": 3,
+      "504 /search from ?": 2,
+      "504 /customers/N from ?": 2,
+      "stuck: locator.innerText: Timeout 20000ms exceeded.": 2,
+      "net::ERR_INCOMPLETE_CHUNKED_ENCODING /customers/N/new-job": 1,
+      "504 /board from ?": 3,
+      "stuck: locator.fill: Timeout 20000ms exceeded.": 3
+    },
+    "customers looked at again at the end": 167
+  }
+}
