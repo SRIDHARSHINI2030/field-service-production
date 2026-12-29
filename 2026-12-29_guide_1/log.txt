@@ -1,0 +1,2507 @@
+[2026-12-29T12:15:16.278Z] @devcontainers/cli 0.93.0. Node.js v22.23.5. linux 7.0.0-1020-azure x64.
+[2026-12-29T12:15:17.062Z] Resolving Feature dependencies for 'ghcr.io/devcontainers/features/docker-in-docker:2'...
+[2026-12-29T12:15:17.691Z] Resolving Feature dependencies for 'ghcr.io/devcontainers/features/kubectl-helm-minikube:1'...
+[2026-12-29T12:15:18.075Z] Resolving Feature dependencies for 'ghcr.io/devcontainers/features/terraform:1'...
+[2026-12-29T12:15:18.462Z] Resolving Feature dependencies for 'ghcr.io/devcontainers/features/github-cli:1'...
+[2026-12-29T12:15:19.066Z] Soft-dependency 'ghcr.io/devcontainers/features/common-utils' is not required.  Removing from installation order...
+[2026-12-29T12:15:19.066Z] Soft-dependency 'ghcr.io/devcontainers/features/common-utils' is not required.  Removing from installation order...
+[2026-12-29T12:15:19.066Z] Soft-dependency 'ghcr.io/devcontainers/features/common-utils' is not required.  Removing from installation order...
+[2026-12-29T12:15:19.066Z] Soft-dependency 'ghcr.io/devcontainers/features/git' is not required.  Removing from installation order...
+[2026-12-29T12:15:19.066Z] Soft-dependency 'ghcr.io/devcontainers/features/common-utils' is not required.  Removing from installation order...
+[2026-12-29T12:15:19.291Z] Files to omit: ''
+[2026-12-29T12:15:19.507Z] Files to omit: ''
+[2026-12-29T12:15:19.744Z] Files to omit: ''
+[2026-12-29T12:15:19.998Z] Files to omit: ''
+[2026-12-29T12:15:20.004Z] Start: Run: docker buildx build --load --build-arg BUILDKIT_INLINE_CACHE=1 --build-context dev_containers_feature_content_source=/tmp/devcontainercli-runner/container-features/0.93.0-1798546517060 --build-arg _DEV_CONTAINERS_BASE_IMAGE=mcr.microsoft.com/devcontainers/base:ubuntu-24.04 --build-arg _DEV_CONTAINERS_IMAGE_USER=root --build-arg _DEV_CONTAINERS_FEATURE_CONTENT_SOURCE=dev_container_feature_content_temp --target dev_containers_target_stage -f /tmp/devcontainercli-runner/container-features/0.93.0-1798546517060/Dockerfile.extended -t vsc-field-service-production-c077d836703eadad7bb499d9524e13af8153e99bce4cdc929b046accee61b8f3-features /tmp/devcontainercli-runner/empty-folder
+[2026-12-29T12:15:20.297Z] #0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.extended
+#1 transferring dockerfile: 6.19kB done
+
+[2026-12-29T12:15:20.298Z] #1 DONE 0.0s
+
+#2 [context dev_containers_feature_content_source] load .dockerignore
+#2 transferring dev_containers_feature_content_source: 2B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for mcr.microsoft.com/devcontainers/base:ubuntu-24.04
+
+[2026-12-29T12:15:20.309Z] #3 DONE 0.2s
+
+[2026-12-29T12:15:20.438Z] 
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [context dev_containers_feature_content_source] load from client
+
+[2026-12-29T12:15:20.438Z] #5 transferring dev_containers_feature_content_source: 48.35kB done
+#5 DONE 0.0s
+
+#6 [context dev_containers_feature_content_source] load from client
+#6 transferring dev_containers_feature_content_source: 20.56kB done
+#6 DONE 0.0s
+
+#7 [context dev_containers_feature_content_source] load from client
+#7 transferring dev_containers_feature_content_source: 28.93kB done
+#7 DONE 0.0s
+
+#8 [context dev_containers_feature_content_source] load from client
+#8 transferring dev_containers_feature_content_source: 57.81kB done
+#8 DONE 0.0s
+
+#9 [context dev_containers_feature_content_source] load from client
+#9 transferring dev_containers_feature_content_source: 101B done
+#9 DONE 0.0s
+
+#10 [dev_containers_feature_content_normalize 1/3] FROM mcr.microsoft.com/devcontainers/base:ubuntu-24.04@sha256:d94c97dd9cacf183d0a6fd12a8e87b526e9e928307674ae9c94139139c0c6eae
+#10 resolve mcr.microsoft.com/devcontainers/base:ubuntu-24.04@sha256:d94c97dd9cacf183d0a6fd12a8e87b526e9e928307674ae9c94139139c0c6eae done
+#10 sha256:4b3ffd8ccb5201a0fc03585952effb4ed2d1ea5e704d2e7330212fb8b16c86a3 12.58MB / 29.72MB 0.1s
+#10 sha256:0d4da1c38cd39a1dd115e9a6c26965a439c65b03d482b5fa7a24467582eadd75 8.39MB / 13.63MB 0.1s
+#10 sha256:256a6e01082ab012dfbb83b600c2a755d9ab2215c6b5b10205ae42f5afb91995 1.30kB / 1.30kB 0.0s done
+#10 sha256:aefaabaf638518e8b604909cefaa93ca74a37d8fc7378bfb6303aa08dec1899c 408B / 408B 0.1s done
+#10 sha256:46582ab21e581185bcda42d697491712772255e88fab186407e7cb91e2de7cb8 134B / 134B 0.1s done
+#10 sha256:d94c97dd9cacf183d0a6fd12a8e87b526e9e928307674ae9c94139139c0c6eae 1.61kB / 1.61kB done
+#10 sha256:3612b800eaae8513e7dca54f21d2e4eda48eda57426f3746a78677f342ac7ee9 2.00kB / 2.00kB done
+#10 sha256:52225fb6c367b6637a2fb76646b57c2e2c5df6416b7338803bb7ee96f14e516c 12.61kB / 12.61kB done
+
+[2026-12-29T12:15:20.567Z] #10 sha256:4b3ffd8ccb5201a0fc03585952effb4ed2d1ea5e704d2e7330212fb8b16c86a3 29.72MB / 29.72MB 0.2s
+#10 sha256:0d4da1c38cd39a1dd115e9a6c26965a439c65b03d482b5fa7a24467582eadd75 13.63MB / 13.63MB 0.2s
+#10 sha256:1f9b59bb58bf8b81b14773ac0013295f06642cd0fe66c76f7f98fa16af482bf6 224B / 224B 0.2s
+
+[2026-12-29T12:15:20.709Z] #10 sha256:0d4da1c38cd39a1dd115e9a6c26965a439c65b03d482b5fa7a24467582eadd75 13.63MB / 13.63MB 0.2s done
+#10 extracting sha256:4b3ffd8ccb5201a0fc03585952effb4ed2d1ea5e704d2e7330212fb8b16c86a3
+
+[2026-12-29T12:15:20.813Z] #10 sha256:4b3ffd8ccb5201a0fc03585952effb4ed2d1ea5e704d2e7330212fb8b16c86a3 29.72MB / 29.72MB 0.4s done
+#10 sha256:1f9b59bb58bf8b81b14773ac0013295f06642cd0fe66c76f7f98fa16af482bf6 224B / 224B 0.4s done
+#10 sha256:2a414139e6b03ffff1afe71b264b79ae9061b16c0b0f2d07e69712c681ed34f9 233B / 233B 0.4s done
+#10 sha256:a3da54c918e017f446356e02e3e6f4306e8860575da12fd00af90b3ed9227476 1.05MB / 161.82MB 0.4s
+#10 sha256:0497118c0496c2dc2454b4a81eb979ea4d46e0556c75187a7cd79a06db653ead 2.10MB / 74.42MB 0.4s
+
+[2026-12-29T12:15:20.915Z] #10 sha256:a3da54c918e017f446356e02e3e6f4306e8860575da12fd00af90b3ed9227476 24.12MB / 161.82MB 0.5s
+#10 sha256:0497118c0496c2dc2454b4a81eb979ea4d46e0556c75187a7cd79a06db653ead 25.17MB / 74.42MB 0.5s
+
+[2026-12-29T12:15:21.019Z] #10 sha256:a3da54c918e017f446356e02e3e6f4306e8860575da12fd00af90b3ed9227476 46.14MB / 161.82MB 0.6s
+#10 sha256:0497118c0496c2dc2454b4a81eb979ea4d46e0556c75187a7cd79a06db653ead 48.23MB / 74.42MB 0.6s
+
+[2026-12-29T12:15:21.128Z] #10 sha256:a3da54c918e017f446356e02e3e6f4306e8860575da12fd00af90b3ed9227476 92.27MB / 161.82MB 0.8s
+#10 sha256:0497118c0496c2dc2454b4a81eb979ea4d46e0556c75187a7cd79a06db653ead 74.42MB / 74.42MB 0.8s
+
+[2026-12-29T12:15:21.229Z] #10 sha256:a3da54c918e017f446356e02e3e6f4306e8860575da12fd00af90b3ed9227476 110.10MB / 161.82MB 0.9s
+
+[2026-12-29T12:15:21.356Z] #10 extracting sha256:4b3ffd8ccb5201a0fc03585952effb4ed2d1ea5e704d2e7330212fb8b16c86a3 0.6s done
+#10 sha256:a3da54c918e017f446356e02e3e6f4306e8860575da12fd00af90b3ed9227476 131.07MB / 161.82MB 1.0s
+
+[2026-12-29T12:15:21.468Z] #10 sha256:a3da54c918e017f446356e02e3e6f4306e8860575da12fd00af90b3ed9227476 141.56MB / 161.82MB 1.1s
+#10 extracting sha256:0d4da1c38cd39a1dd115e9a6c26965a439c65b03d482b5fa7a24467582eadd75
+
+[2026-12-29T12:15:21.568Z] #10 sha256:a3da54c918e017f446356e02e3e6f4306e8860575da12fd00af90b3ed9227476 161.82MB / 161.82MB 1.2s
+#10 sha256:0497118c0496c2dc2454b4a81eb979ea4d46e0556c75187a7cd79a06db653ead 74.42MB / 74.42MB 1.1s done
+
+[2026-12-29T12:15:21.829Z] #10 extracting sha256:0d4da1c38cd39a1dd115e9a6c26965a439c65b03d482b5fa7a24467582eadd75 0.3s done
+
+[2026-12-29T12:15:22.529Z] #10 sha256:a3da54c918e017f446356e02e3e6f4306e8860575da12fd00af90b3ed9227476 161.82MB / 161.82MB 2.1s done
+
+[2026-12-29T12:15:23.285Z] #10 extracting sha256:256a6e01082ab012dfbb83b600c2a755d9ab2215c6b5b10205ae42f5afb91995
+
+[2026-12-29T12:15:23.476Z] #10 extracting sha256:256a6e01082ab012dfbb83b600c2a755d9ab2215c6b5b10205ae42f5afb91995 done
+#10 extracting sha256:aefaabaf638518e8b604909cefaa93ca74a37d8fc7378bfb6303aa08dec1899c done
+#10 extracting sha256:46582ab21e581185bcda42d697491712772255e88fab186407e7cb91e2de7cb8 done
+#10 extracting sha256:1f9b59bb58bf8b81b14773ac0013295f06642cd0fe66c76f7f98fa16af482bf6 done
+#10 extracting sha256:2a414139e6b03ffff1afe71b264b79ae9061b16c0b0f2d07e69712c681ed34f9 done
+#10 extracting sha256:0497118c0496c2dc2454b4a81eb979ea4d46e0556c75187a7cd79a06db653ead 0.1s
+
+[2026-12-29T12:15:25.234Z] #10 extracting sha256:0497118c0496c2dc2454b4a81eb979ea4d46e0556c75187a7cd79a06db653ead 1.7s done
+
+[2026-12-29T12:15:26.531Z] #10 extracting sha256:a3da54c918e017f446356e02e3e6f4306e8860575da12fd00af90b3ed9227476
+
+[2026-12-29T12:15:28.587Z] #10 extracting sha256:a3da54c918e017f446356e02e3e6f4306e8860575da12fd00af90b3ed9227476 1.9s done
+
+[2026-12-29T12:15:30.757Z] #10 DONE 10.4s
+
+[2026-12-29T12:15:30.927Z] 
+#11 [dev_containers_feature_content_normalize 2/3] COPY --from=dev_containers_feature_content_source devcontainer-features.builtin.env /tmp/build-features/
+#11 DONE 0.0s
+
+#12 [dev_containers_feature_content_normalize 3/3] RUN chmod -R 0755 /tmp/build-features/
+
+[2026-12-29T12:15:30.935Z] #12 ...
+
+
+[2026-12-29T12:15:30.936Z] #13 [dev_containers_target_stage 2/8] RUN mkdir -p /tmp/dev-container-features
+#13 DONE 0.2s
+
+[2026-12-29T12:15:31.082Z] 
+#12 [dev_containers_feature_content_normalize 3/3] RUN chmod -R 0755 /tmp/build-features/
+#12 DONE 0.2s
+
+#14 [dev_containers_target_stage 3/8] COPY --from=dev_containers_feature_content_normalize /tmp/build-features/ /tmp/dev-container-features
+#14 DONE 0.0s
+
+#15 [dev_containers_target_stage 4/8] RUN echo "_CONTAINER_USER_HOME=$( (command -v getent >/dev/null 2>&1 && getent passwd 'root' || grep -E '^root|^[^:]*:[^:]*:root:' /etc/passwd || true) | cut -d: -f6)" >> /tmp/dev-container-features/devcontainer-features.builtin.env && echo "_REMOTE_USER_HOME=$( (command -v getent >/dev/null 2>&1 && getent passwd 'vscode' || grep -E '^vscode|^[^:]*:[^:]*:vscode:' /etc/passwd || true) | cut -d: -f6)" >> /tmp/dev-container-features/devcontainer-features.builtin.env
+#15 DONE 0.1s
+
+[2026-12-29T12:15:31.187Z] 
+#16 [dev_containers_target_stage 5/8] RUN --mount=type=bind,from=dev_containers_feature_content_source,source=docker-in-docker_0,target=/tmp/build-features-src/docker-in-docker_0     cp -ar /tmp/build-features-src/docker-in-docker_0 /tmp/dev-container-features  && chmod -R 0755 /tmp/dev-container-features/docker-in-docker_0  && cd /tmp/dev-container-features/docker-in-docker_0  && chmod +x ./devcontainer-features-install.sh  && ./devcontainer-features-install.sh  && rm -rf /tmp/dev-container-features/docker-in-docker_0
+#16 0.103 ===========================================================================
+#16 0.103 Feature       : Docker (Docker-in-Docker)
+#16 0.103 Description   : Create child containers *inside* a container, independent from the host's docker instance. Installs Docker extension in the container along with needed CLIs.
+#16 0.103 Id            : ghcr.io/devcontainers/features/docker-in-docker
+#16 0.103 Version       : 2.17.0
+#16 0.103 Documentation : https://github.com/devcontainers/features/tree/main/src/docker-in-docker
+#16 0.103 Options       :
+#16 0.103     VERSION="latest"
+#16 0.103     MOBY="true"
+#16 0.103     MOBYBUILDXVERSION="latest"
+#16 0.103     DOCKERDASHCOMPOSEVERSION="v2"
+#16 0.103     AZUREDNSAUTODETECTION="true"
+#16 0.103     DOCKERDEFAULTADDRESSPOOL=""
+#16 0.103     INSTALLDOCKERBUILDX="true"
+[2026-12-29T12:15:31.187Z] 
+#16 0.103     INSTALLDOCKERCOMPOSESWITCH="false"
+#16 0.103     DISABLEIP6TABLES="false"
+#16 0.103 ===========================================================================
+
+[2026-12-29T12:15:31.349Z] #16 0.111 (*) noble is supported for Moby installation  - setting up Microsoft repository
+#16 0.115 find: '/var/lib/apt/lists/*': No such file or directory
+#16 0.115 Running apt-get update...
+
+[2026-12-29T12:15:31.442Z] #16 0.359 Get:1 http://archive.ubuntu.com/ubuntu noble InRelease [256 kB]
+
+[2026-12-29T12:15:31.583Z] #16 0.500 Get:2 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+
+[2026-12-29T12:15:32.021Z] #16 0.938 Get:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+
+[2026-12-29T12:15:32.164Z] #16 1.081 Get:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+
+[2026-12-29T12:15:32.312Z] #16 1.085 Get:5 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1639 kB]
+#16 1.229 Get:6 http://archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages [331 kB]
+
+[2026-12-29T12:15:32.421Z] #16 1.338 Get:7 http://archive.ubuntu.com/ubuntu noble/restricted amd64 Packages [117 kB]
+
+[2026-12-29T12:15:32.604Z] #16 1.370 Get:8 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages [19.3 MB]
+
+[2026-12-29T12:15:33.040Z] #16 1.956 Get:9 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages [1808 kB]
+
+[2026-12-29T12:15:33.219Z] #16 1.963 Get:10 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1973 kB]
+#16 1.969 Get:11 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2239 kB]
+#16 1.976 Get:12 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2655 kB]
+#16 1.984 Get:13 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [61.4 kB]
+#16 1.985 Get:14 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [78.2 kB]
+#16 1.986 Get:15 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [40.8 kB]
+#16 1.986 Get:16 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [669 B]
+
+[2026-12-29T12:15:35.217Z] #16 4.133 Get:17 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [68.4 kB]
+
+[2026-12-29T12:15:35.363Z] #16 4.279 Get:18 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1623 kB]
+
+[2026-12-29T12:15:40.523Z] #16 9.440 Get:19 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2447 kB]
+
+[2026-12-29T12:15:43.601Z] #16 12.52 Fetched 35.0 MB in 12s (2830 kB/s)
+#16 12.52 Reading package lists...
+[2026-12-29T12:15:44.201Z] 
+
+[2026-12-29T12:15:44.371Z] #16 13.14 Reading package lists...
+[2026-12-29T12:15:44.822Z] 
+
+[2026-12-29T12:15:44.985Z] #16 13.75 Building dependency tree...
+[2026-12-29T12:15:45.016Z] 
+#16 13.93 Reading state information...
+[2026-12-29T12:15:45.159Z] 
+#16 14.08 The following additional packages will be installed:
+
+[2026-12-29T12:15:45.371Z] #16 14.08   apt apt-utils gnupg gnupg-utils gpg gpg-agent gpgconf gpgsm gpgv keyboxd
+#16 14.08   libapt-pkg6.0t64 libcurl3t64-gnutls libcurl4-openssl-dev libcurl4t64
+#16 14.08   libip4tc2 libip6tc2 libjq1 libnetfilter-conntrack3 libnfnetlink0 libnftnl11
+#16 14.08 Suggested packages:
+#16 14.08   apt-doc aptitude | synaptic | wajig powermgmt-base dbus-user-session
+#16 14.08   libpam-systemd pinentry-gnome3 tor parcimonie xloadimage gpg-wks-server
+#16 14.08   scdaemon firewalld kmod libcurl4-doc libidn-dev libkrb5-dev libldap2-dev
+#16 14.08   librtmp-dev libssh2-1-dev pkg-config
+#16 14.08 Recommended packages:
+#16 14.08   gnupg-l10n gpg-wks-client nftables
+#16 14.13 The following NEW packages will be installed:
+#16 14.13   iptables libip4tc2 libip6tc2 libnetfilter-conntrack3 libnfnetlink0
+#16 14.14   libnftnl11 pigz
+#16 14.14 The following packages will be upgraded:
+#16 14.14   apt apt-transport-https apt-utils ca-certificates curl dirmngr gnupg
+
+[2026-12-29T12:15:45.371Z] #16 14.14   gnupg-utils gnupg2 gpg gpg-agent gpgconf gpgsm gpgv jq keyboxd
+#16 14.14   libapt-pkg6.0t64 libcurl3t64-gnutls libcurl4-openssl-dev libcurl4t64 libjq1
+#16 14.14   wget
+
+[2026-12-29T12:15:45.483Z] #16 14.40 22 upgraded, 7 newly installed, 0 to remove and 129 not upgraded.
+#16 14.40 Need to get 7536 kB of archives.
+#16 14.40 After this operation, 3527 kB of additional disk space will be used.
+#16 14.40 Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libapt-pkg6.0t64 amd64 2.8.4ubuntu0.1 [985 kB]
+
+[2026-12-29T12:15:46.272Z] #16 15.19 Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 apt amd64 2.8.4ubuntu0.1 [1397 kB]
+
+[2026-12-29T12:15:46.406Z] #16 15.32 Get:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 apt-utils amd64 2.8.4ubuntu0.1 [315 kB]
+
+[2026-12-29T12:15:46.506Z] #16 15.35 Get:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 dirmngr amd64 2.4.4-2ubuntu17.7 [323 kB]
+#16 15.37 Get:5 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 gpgsm amd64 2.4.4-2ubuntu17.7 [232 kB]
+#16 15.38 Get:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 gnupg-utils amd64 2.4.4-2ubuntu17.7 [109 kB]
+#16 15.39 Get:7 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 gpg-agent amd64 2.4.4-2ubuntu17.7 [227 kB]
+#16 15.40 Get:8 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 gpg amd64 2.4.4-2ubuntu17.7 [565 kB]
+#16 15.42 Get:9 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 gpgconf amd64 2.4.4-2ubuntu17.7 [104 kB]
+
+[2026-12-29T12:15:46.618Z] #16 15.43 Get:10 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 gnupg all 2.4.4-2ubuntu17.7 [359 kB]
+#16 15.44 Get:11 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 keyboxd amd64 2.4.4-2ubuntu17.7 [78.2 kB]
+#16 15.44 Get:12 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 gpgv amd64 2.4.4-2ubuntu17.7 [158 kB]
+#16 15.53 Get:13 http://archive.ubuntu.com/ubuntu noble/universe amd64 pigz amd64 2.8-1 [65.6 kB]
+
+[2026-12-29T12:15:46.723Z] #16 15.54 Get:14 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 ca-certificates all 20261130ubuntu0.24.04.1 [131 kB]
+#16 15.54 Get:15 http://archive.ubuntu.com/ubuntu noble/main amd64 libip4tc2 amd64 1.8.10-3ubuntu2 [23.3 kB]
+#16 15.54 Get:16 http://archive.ubuntu.com/ubuntu noble/main amd64 libip6tc2 amd64 1.8.10-3ubuntu2 [23.7 kB]
+#16 15.54 Get:17 http://archive.ubuntu.com/ubuntu noble/main amd64 libnfnetlink0 amd64 1.0.2-2build1 [14.8 kB]
+#16 15.54 Get:18 http://archive.ubuntu.com/ubuntu noble/main amd64 libnetfilter-conntrack3 amd64 1.0.9-6build1 [45.2 kB]
+#16 15.54 Get:19 http://archive.ubuntu.com/ubuntu noble/main amd64 libnftnl11 amd64 1.2.6-2build1 [66.0 kB]
+#16 15.64 Get:20 http://archive.ubuntu.com/ubuntu noble/main amd64 iptables amd64 1.8.10-3ubuntu2 [381 kB]
+
+[2026-12-29T12:15:46.827Z] #16 15.64 Get:21 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 wget amd64 1.21.4-1ubuntu4.6 [335 kB]
+#16 15.65 Get:22 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 apt-transport-https all 2.8.4ubuntu0.1 [26.2 kB]
+#16 15.74 Get:23 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libcurl4-openssl-dev amd64 8.5.0-2ubuntu10.18 [447 kB]
+
+[2026-12-29T12:15:47.003Z] #16 15.75 Get:24 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 curl amd64 8.5.0-2ubuntu10.18 [226 kB]
+#16 15.75 Get:25 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libcurl4t64 amd64 8.5.0-2ubuntu10.18 [345 kB]
+#16 15.76 Get:26 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 jq amd64 1.7.1-3ubuntu0.24.04.4 [65.8 kB]
+#16 15.76 Get:27 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libjq1 amd64 1.7.1-3ubuntu0.24.04.4 [144 kB]
+#16 15.76 Get:28 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libcurl3t64-gnutls amd64 8.5.0-2ubuntu10.18 [337 kB]
+#16 15.77 Get:29 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 gnupg2 all 2.4.4-2ubuntu17.7 [4742 B]
+
+[2026-12-29T12:15:47.562Z] #16 16.48 Preconfiguring packages ...
+
+[2026-12-29T12:15:47.907Z] #16 16.82 Fetched 7536 kB in 2s (4651 kB/s)
+
+[2026-12-29T12:15:48.015Z] #16 16.85 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 20530 files and directories currently installed.)
+#16 16.87 Preparing to unpack .../libapt-pkg6.0t64_2.8.4ubuntu0.1_amd64.deb ...
+#16 16.87 Unpacking libapt-pkg6.0t64:amd64 (2.8.4ubuntu0.1) over (2.8.3) ...
+#16 16.91 Setting up libapt-pkg6.0t64:amd64 (2.8.4ubuntu0.1) ...
+#16 16.93 (Reading database ... 
+[2026-12-29T12:15:48.139Z] (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 20530 files and directories currently installed.)
+#16 16.94 Preparing to unpack .../apt_2.8.4ubuntu0.1_amd64.deb ...
+#16 16.96 Unpacking apt (2.8.4ubuntu0.1) over (2.8.3) ...
+#16 17.06 Setting up apt (2.8.4ubuntu0.1) ...
+
+[2026-12-29T12:15:48.301Z] #16 17.22 (Reading database ... 
+[2026-12-29T12:15:48.402Z] (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 20530 files and directories currently installed.)
+[2026-12-29T12:15:48.403Z] 
+#16 17.23 Preparing to unpack .../0-apt-utils_2.8.4ubuntu0.1_amd64.deb ...
+#16 17.24 Unpacking apt-utils (2.8.4ubuntu0.1) over (2.8.3) ...
+#16 17.27 Preparing to unpack .../1-dirmngr_2.4.4-2ubuntu17.7_amd64.deb ...
+#16 17.29 Unpacking dirmngr (2.4.4-2ubuntu17.7) over (2.4.4-2ubuntu17.3) ...
+#16 17.32 Preparing to unpack .../2-gpgsm_2.4.4-2ubuntu17.7_amd64.deb ...
+#16 17.32 Unpacking gpgsm (2.4.4-2ubuntu17.7) over (2.4.4-2ubuntu17.3) ...
+
+[2026-12-29T12:15:48.516Z] #16 17.34 Preparing to unpack .../3-gnupg-utils_2.4.4-2ubuntu17.7_amd64.deb ...
+#16 17.34 Unpacking gnupg-utils (2.4.4-2ubuntu17.7) over (2.4.4-2ubuntu17.3) ...
+#16 17.36 Preparing to unpack .../4-gpg-agent_2.4.4-2ubuntu17.7_amd64.deb ...
+#16 17.36 Unpacking gpg-agent (2.4.4-2ubuntu17.7) over (2.4.4-2ubuntu17.3) ...
+#16 17.39 Preparing to unpack .../5-gpg_2.4.4-2ubuntu17.7_amd64.deb ...
+#16 17.39 Unpacking gpg (2.4.4-2ubuntu17.7) over (2.4.4-2ubuntu17.3) ...
+#16 17.41 Preparing to unpack .../6-gpgconf_2.4.4-2ubuntu17.7_amd64.deb ...
+#16 17.43 Unpacking gpgconf (2.4.4-2ubuntu17.7) over (2.4.4-2ubuntu17.3) ...
+
+[2026-12-29T12:15:48.625Z] #16 17.45 Preparing to unpack .../7-gnupg_2.4.4-2ubuntu17.7_all.deb ...
+#16 17.45 Unpacking gnupg (2.4.4-2ubuntu17.7) over (2.4.4-2ubuntu17.3) ...
+#16 17.48 Preparing to unpack .../8-keyboxd_2.4.4-2ubuntu17.7_amd64.deb ...
+#16 17.48 Unpacking keyboxd (2.4.4-2ubuntu17.7) over (2.4.4-2ubuntu17.3) ...
+#16 17.50 Preparing to unpack .../9-gpgv_2.4.4-2ubuntu17.7_amd64.deb ...
+#16 17.50 Unpacking gpgv (2.4.4-2ubuntu17.7) over (2.4.4-2ubuntu17.3) ...
+#16 17.52 Setting up gpgv (2.4.4-2ubuntu17.7) ...
+#16 17.54 Selecting previously unselected package pigz.
+#16 17.54 (Reading database ... 
+[2026-12-29T12:15:48.743Z] (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 20573 files and directories currently installed.)
+#16 17.55 Preparing to unpack .../00-pigz_2.8-1_amd64.deb ...
+#16 17.55 Unpacking pigz (2.8-1) ...
+#16 17.57 Preparing to unpack .../01-ca-certificates_20261130ubuntu0.24.04.1_all.deb ...
+#16 17.57 Unpacking ca-certificates (20261130ubuntu0.24.04.1) over (20240203) ...
+#16 17.66 Selecting previously unselected package libip4tc2:amd64.
+
+[2026-12-29T12:15:48.849Z] #16 17.66 Preparing to unpack .../02-libip4tc2_1.8.10-3ubuntu2_amd64.deb ...
+#16 17.66 Unpacking libip4tc2:amd64 (1.8.10-3ubuntu2) ...
+#16 17.67 Selecting previously unselected package libip6tc2:amd64.
+#16 17.68 Preparing to unpack .../03-libip6tc2_1.8.10-3ubuntu2_amd64.deb ...
+#16 17.68 Unpacking libip6tc2:amd64 (1.8.10-3ubuntu2) ...
+#16 17.69 Selecting previously unselected package libnfnetlink0:amd64.
+#16 17.69 Preparing to unpack .../04-libnfnetlink0_1.0.2-2build1_amd64.deb ...
+#16 17.69 Unpacking libnfnetlink0:amd64 (1.0.2-2build1) ...
+#16 17.70 Selecting previously unselected package libnetfilter-conntrack3:amd64.
+#16 17.70 Preparing to unpack .../05-libnetfilter-conntrack3_1.0.9-6build1_amd64.deb ...
+#16 17.70 Unpacking libnetfilter-conntrack3:amd64 (1.0.9-6build1) ...
+#16 17.72 Selecting previously unselected package libnftnl11:amd64.
+#16 17.72 Preparing to unpack .../06-libnftnl11_1.2.6-2build1_amd64.deb ...
+#16 17.72 Unpacking libnftnl11:amd64 (1.2.6-2build1) ...
+#16 17.73 Selecting previously unselected package iptables.
+#16 17.73 Preparing to unpack .../07-iptables_1.8.10-3ubuntu2_amd64.deb ...
+#16 17.73 Unpacking iptables (1.8.10-3ubuntu2) ...
+#16 17.77 Preparing to unpack .../08-wget_1.21.4-1ubuntu4.6_amd64.deb ...
+
+[2026-12-29T12:15:48.956Z] #16 17.77 Unpacking wget (1.21.4-1ubuntu4.6) over (1.21.4-1ubuntu4.1) ...
+#16 17.78 Preparing to unpack .../09-apt-transport-https_2.8.4ubuntu0.1_all.deb ...
+#16 17.79 Unpacking apt-transport-https (2.8.4ubuntu0.1) over (2.8.3) ...
+#16 17.82 Preparing to unpack .../10-libcurl4-openssl-dev_8.5.0-2ubuntu10.18_amd64.deb ...
+#16 17.82 Unpacking libcurl4-openssl-dev:amd64 (8.5.0-2ubuntu10.18) over (8.5.0-2ubuntu10.6) ...
+#16 17.85 Preparing to unpack .../11-curl_8.5.0-2ubuntu10.18_amd64.deb ...
+#16 17.85 Unpacking curl (8.5.0-2ubuntu10.18) over (8.5.0-2ubuntu10.6) ...
+#16 17.87 Preparing to unpack .../12-libcurl4t64_8.5.0-2ubuntu10.18_amd64.deb ...
+
+[2026-12-29T12:15:49.098Z] #16 17.87 Unpacking libcurl4t64:amd64 (8.5.0-2ubuntu10.18) over (8.5.0-2ubuntu10.6) ...
+#16 17.89 Preparing to unpack .../13-jq_1.7.1-3ubuntu0.24.04.4_amd64.deb ...
+#16 17.89 Unpacking jq (1.7.1-3ubuntu0.24.04.4) over (1.7.1-3ubuntu0.24.04.1) ...
+#16 17.91 Preparing to unpack .../14-libjq1_1.7.1-3ubuntu0.24.04.4_amd64.deb ...
+#16 17.91 Unpacking libjq1:amd64 (1.7.1-3ubuntu0.24.04.4) over (1.7.1-3ubuntu0.24.04.1) ...
+#16 17.93 Preparing to unpack .../15-libcurl3t64-gnutls_8.5.0-2ubuntu10.18_amd64.deb ...
+#16 17.94 Unpacking libcurl3t64-gnutls:amd64 (8.5.0-2ubuntu10.18) over (8.5.0-2ubuntu10.6) ...
+#16 17.96 Preparing to unpack .../16-gnupg2_2.4.4-2ubuntu17.7_all.deb ...
+#16 17.96 Unpacking gnupg2 (2.4.4-2ubuntu17.7) over (2.4.4-2ubuntu17.3) ...
+#16 18.01 Setting up libip4tc2:amd64 (1.8.10-3ubuntu2) ...
+
+[2026-12-29T12:15:49.264Z] #16 18.02 Setting up apt-utils (2.8.4ubuntu0.1) ...
+#16 18.02 Setting up wget (1.21.4-1ubuntu4.6) ...
+#16 18.02 Setting up apt-transport-https (2.8.4ubuntu0.1) ...
+#16 18.02 Setting up libcurl4t64:amd64 (8.5.0-2ubuntu10.18) ...
+#16 18.02 Setting up libjq1:amd64 (1.7.1-3ubuntu0.24.04.4) ...
+#16 18.02 Setting up libip6tc2:amd64 (1.8.10-3ubuntu2) ...
+#16 18.03 Setting up libcurl3t64-gnutls:amd64 (8.5.0-2ubuntu10.18) ...
+#16 18.03 Setting up libnftnl11:amd64 (1.2.6-2build1) ...
+#16 18.03 Setting up ca-certificates (20261130ubuntu0.24.04.1) ...
+
+[2026-12-29T12:15:49.975Z] #16 18.89 Updating certificates in /etc/ssl/certs...
+
+[2026-12-29T12:15:50.423Z] #16 19.34 rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+
+[2026-12-29T12:15:50.601Z] #16 19.34 17 added, 51 removed; done.
+#16 19.34 Running hooks in /etc/ca-certificates/update.d...
+#16 19.35 done.
+#16 19.36 Setting up libcurl4-openssl-dev:amd64 (8.5.0-2ubuntu10.18) ...
+#16 19.36 Setting up pigz (2.8-1) ...
+#16 19.36 Setting up libnfnetlink0:amd64 (1.0.2-2build1) ...
+#16 19.36 Setting up jq (1.7.1-3ubuntu0.24.04.4) ...
+#16 19.36 Setting up gpgconf (2.4.4-2ubuntu17.7) ...
+#16 19.36 Setting up curl (8.5.0-2ubuntu10.18) ...
+#16 19.36 Setting up gpg (2.4.4-2ubuntu17.7) ...
+#16 19.37 Setting up gnupg-utils (2.4.4-2ubuntu17.7) ...
+#16 19.37 Setting up gpg-agent (2.4.4-2ubuntu17.7) ...
+
+[2026-12-29T12:15:50.713Z] #16 19.63 Setting up gpgsm (2.4.4-2ubuntu17.7) ...
+
+[2026-12-29T12:15:50.865Z] #16 19.63 Setting up dirmngr (2.4.4-2ubuntu17.7) ...
+#16 19.71 Setting up keyboxd (2.4.4-2ubuntu17.7) ...
+#16 19.78 Setting up libnetfilter-conntrack3:amd64 (1.0.9-6build1) ...
+
+[2026-12-29T12:15:51.111Z] #16 19.78 Setting up gnupg (2.4.4-2ubuntu17.7) ...
+#16 19.78 Setting up gnupg2 (2.4.4-2ubuntu17.7) ...
+#16 19.79 Setting up iptables (1.8.10-3ubuntu2) ...
+#16 19.79 update-alternatives: using /usr/sbin/iptables-legacy to provide /usr/sbin/iptables (iptables) in auto mode
+#16 19.79 update-alternatives: using /usr/sbin/ip6tables-legacy to provide /usr/sbin/ip6tables (ip6tables) in auto mode
+#16 19.79 update-alternatives: using /usr/sbin/iptables-nft to provide /usr/sbin/iptables (iptables) in auto mode
+#16 19.79 update-alternatives: using /usr/sbin/ip6tables-nft to provide /usr/sbin/ip6tables (ip6tables) in auto mode
+#16 19.80 update-alternatives: using /usr/sbin/arptables-nft to provide /usr/sbin/arptables (arptables) in auto mode
+#16 19.80 update-alternatives: using /usr/sbin/ebtables-nft to provide /usr/sbin/ebtables (ebtables) in auto mode
+#16 19.80 Processing triggers for man-db (2.12.0-4build2) ...
+#16 19.83 Processing triggers for libc-bin (2.39-0ubuntu8.6) ...
+#16 19.88 Updating certificates in /etc/ssl/certs...
+
+[2026-12-29T12:15:51.239Z] #16 20.16 0 added, 0 removed; done.
+#16 20.16 Running hooks in /etc/ca-certificates/update.d...
+
+[2026-12-29T12:15:51.394Z] #16 20.16 done.
+#16 20.16 update-alternatives: using /usr/sbin/iptables-legacy to provide /usr/sbin/iptables (iptables) in manual mode
+#16 20.16 update-alternatives: using /usr/sbin/ip6tables-legacy to provide /usr/sbin/ip6tables (ip6tables) in manual mode
+
+[2026-12-29T12:15:51.426Z] #16 20.34 Get:1 https://packages.microsoft.com/repos/microsoft-ubuntu-noble-prod noble InRelease [3600 B]
+
+[2026-12-29T12:15:51.631Z] #16 20.39 Get:2 https://packages.microsoft.com/repos/microsoft-ubuntu-noble-prod noble/main all Packages [640 B]
+#16 20.40 Get:3 https://packages.microsoft.com/repos/microsoft-ubuntu-noble-prod noble/main amd64 Packages [1025 kB]
+
+[2026-12-29T12:15:51.636Z] #16 20.55 Hit:4 http://archive.ubuntu.com/ubuntu noble InRelease
+
+[2026-12-29T12:15:51.758Z] #16 20.60 Hit:5 http://security.ubuntu.com/ubuntu noble-security InRelease
+#16 20.67 Hit:6 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+
+[2026-12-29T12:15:51.881Z] #16 20.80 Hit:7 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+
+[2026-12-29T12:15:52.074Z] #16 20.84 Fetched 1030 kB in 1s (1854 kB/s)
+#16 20.84 Reading package lists...
+[2026-12-29T12:15:52.684Z] 
+
+[2026-12-29T12:15:52.855Z] #16 21.62 Reading package lists...
+[2026-12-29T12:15:53.426Z] 
+
+[2026-12-29T12:15:53.589Z] #16 22.36 Building dependency tree...
+[2026-12-29T12:15:53.654Z] 
+#16 22.57 Reading state information...
+[2026-12-29T12:15:53.793Z] 
+#16 22.71 The following additional packages will be installed:
+
+[2026-12-29T12:15:53.946Z] #16 22.71   libnftables1 moby-containerd moby-runc moby-tini nftables
+#16 22.71 Suggested packages:
+#16 22.71   firewalld
+#16 22.71 Recommended packages:
+#16 22.71   apparmor kmod
+#16 22.74 The following NEW packages will be installed:
+#16 22.74   libnftables1 moby-buildx moby-cli moby-containerd moby-engine moby-runc
+#16 22.75   moby-tini nftables
+#16 22.86 0 upgraded, 8 newly installed, 0 to remove and 129 not upgraded.
+#16 22.86 Need to get 80.3 MB of archives.
+#16 22.86 After this operation, 300 MB of additional disk space will be used.
+#16 22.86 Get:1 https://packages.microsoft.com/repos/microsoft-ubuntu-noble-prod noble/main amd64 moby-buildx amd64 0.39.1-ubuntu24.04u2 [19.0 MB]
+
+[2026-12-29T12:15:54.102Z] #16 23.02 Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libnftables1 amd64 1.0.9-1ubuntu0.2 [359 kB]
+
+[2026-12-29T12:15:54.266Z] #16 23.08 Get:3 https://packages.microsoft.com/repos/microsoft-ubuntu-noble-prod noble/main amd64 moby-cli amd64 29.10.2-ubuntu24.04u3 [9211 kB]
+#16 23.18 Get:4 https://packages.microsoft.com/repos/microsoft-ubuntu-noble-prod noble/main amd64 moby-runc amd64 1.6.1-ubuntu24.04u2 [2561 kB]
+
+[2026-12-29T12:15:54.461Z] #16 23.23 Get:5 https://packages.microsoft.com/repos/microsoft-ubuntu-noble-prod noble/main amd64 moby-containerd amd64 2.4.4-ubuntu24.04u2 [22.7 MB]
+
+[2026-12-29T12:15:54.553Z] #16 23.47 Get:6 https://packages.microsoft.com/repos/microsoft-ubuntu-noble-prod noble/main amd64 moby-tini amd64 0.19.0-ubuntu24.04u4 [303 kB]
+
+[2026-12-29T12:15:54.716Z] #16 23.48 Get:7 https://packages.microsoft.com/repos/microsoft-ubuntu-noble-prod noble/main amd64 moby-engine amd64 29.10.2-ubuntu24.04u3 [26.1 MB]
+
+[2026-12-29T12:15:54.736Z] #16 23.65 Get:8 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 nftables amd64 1.0.9-1ubuntu0.2 [69.8 kB]
+
+[2026-12-29T12:15:55.834Z] #16 24.75 Fetched 80.3 MB in 1s (69.5 MB/s)
+
+[2026-12-29T12:15:56.041Z] #16 24.76 Selecting previously unselected package libnftables1:amd64.
+#16 24.76 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 20776 files and directories currently installed.)
+#16 24.77 Preparing to unpack .../0-libnftables1_1.0.9-1ubuntu0.2_amd64.deb ...
+#16 24.78 Unpacking libnftables1:amd64 (1.0.9-1ubuntu0.2) ...
+#16 24.79 Selecting previously unselected package nftables.
+#16 24.79 Preparing to unpack .../1-nftables_1.0.9-1ubuntu0.2_amd64.deb ...
+#16 24.79 Unpacking nftables (1.0.9-1ubuntu0.2) ...
+#16 24.81 Selecting previously unselected package moby-buildx.
+#16 24.81 Preparing to unpack .../2-moby-buildx_0.39.1-ubuntu24.04u2_amd64.deb ...
+#16 24.81 Unpacking moby-buildx (0.39.1-ubuntu24.04u2) ...
+
+[2026-12-29T12:15:56.067Z] #16 24.98 Selecting previously unselected package moby-cli.
+
+[2026-12-29T12:15:56.167Z] #16 24.99 Preparing to unpack .../3-moby-cli_29.10.2-ubuntu24.04u3_amd64.deb ...
+#16 24.99 Unpacking moby-cli (29.10.2-ubuntu24.04u3) ...
+#16 25.08 Selecting previously unselected package moby-runc.
+
+[2026-12-29T12:15:56.363Z] #16 25.09 Preparing to unpack .../4-moby-runc_1.6.1-ubuntu24.04u2_amd64.deb ...
+#16 25.09 Unpacking moby-runc (1.6.1-ubuntu24.04u2) ...
+#16 25.13 Selecting previously unselected package moby-containerd.
+#16 25.13 Preparing to unpack .../5-moby-containerd_2.4.4-ubuntu24.04u2_amd64.deb ...
+#16 25.13 Unpacking moby-containerd (2.4.4-ubuntu24.04u2) ...
+
+[2026-12-29T12:15:56.420Z] #16 25.34 Selecting previously unselected package moby-tini.
+
+[2026-12-29T12:15:56.589Z] #16 25.34 Preparing to unpack .../6-moby-tini_0.19.0-ubuntu24.04u4_amd64.deb ...
+#16 25.34 Unpacking moby-tini (0.19.0-ubuntu24.04u4) ...
+#16 25.35 Selecting previously unselected package moby-engine.
+#16 25.35 Preparing to unpack .../7-moby-engine_29.10.2-ubuntu24.04u3_amd64.deb ...
+#16 25.36 Unpacking moby-engine (29.10.2-ubuntu24.04u3) ...
+
+[2026-12-29T12:15:56.697Z] #16 25.61 Setting up libnftables1:amd64 (1.0.9-1ubuntu0.2) ...
+
+[2026-12-29T12:15:56.817Z] #16 25.62 Setting up nftables (1.0.9-1ubuntu0.2) ...
+#16 25.66 Setting up moby-buildx (0.39.1-ubuntu24.04u2) ...
+#16 25.66 Setting up moby-tini (0.19.0-ubuntu24.04u4) ...
+#16 25.66 Setting up moby-runc (1.6.1-ubuntu24.04u2) ...
+#16 25.67 Setting up moby-cli (29.10.2-ubuntu24.04u3) ...
+#16 25.67 Setting up moby-containerd (2.4.4-ubuntu24.04u2) ...
+#16 25.73 Setting up moby-engine (29.10.2-ubuntu24.04u3) ...
+
+[2026-12-29T12:15:56.976Z] #16 25.89 Processing triggers for man-db (2.12.0-4build2) ...
+
+[2026-12-29T12:15:57.187Z] #16 25.91 Processing triggers for libc-bin (2.39-0ubuntu8.6) ...
+#16 25.95 Reading package lists...
+[2026-12-29T12:15:57.784Z] 
+
+[2026-12-29T12:15:57.947Z] #16 26.71 Building dependency tree...
+[2026-12-29T12:15:58.019Z] 
+#16 26.94 Reading state information...
+[2026-12-29T12:15:58.170Z] 
+
+[2026-12-29T12:15:58.201Z] #16 27.12 The following NEW packages will be installed:
+
+[2026-12-29T12:15:58.434Z] #16 27.12   moby-compose
+#16 27.20 0 upgraded, 1 newly installed, 0 to remove and 129 not upgraded.
+#16 27.20 Need to get 9132 kB of archives.
+#16 27.20 After this operation, 31.6 MB of additional disk space will be used.
+#16 27.20 Get:1 https://packages.microsoft.com/repos/microsoft-ubuntu-noble-prod noble/main amd64 moby-compose amd64 5.8.1-ubuntu24.04u3 [9132 kB]
+
+[2026-12-29T12:15:59.210Z] #16 28.13 Fetched 9132 kB in 0s (65.5 MB/s)
+
+[2026-12-29T12:15:59.342Z] #16 28.14 Selecting previously unselected package moby-compose.
+#16 28.14 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 20876 files and directories currently installed.)
+#16 28.15 Preparing to unpack .../moby-compose_5.8.1-ubuntu24.04u3_amd64.deb ...
+#16 28.15 Unpacking moby-compose (5.8.1-ubuntu24.04u3) ...
+#16 28.26 Setting up moby-compose (5.8.1-ubuntu24.04u3) ...
+
+[2026-12-29T12:15:59.534Z] #16 28.30 Finished installing docker / moby!
+
+[2026-12-29T12:15:59.580Z] #16 28.49 compose_version=2.40.3
+#16 28.49 (*) Installing docker-compose 2.40.3...
+
+[2026-12-29T12:16:00.337Z] #16 29.25 /usr/local/bin/docker-compose: OK
+
+[2026-12-29T12:16:00.580Z] #16 29.50 docker-init doesn't exist, adding...
+
+[2026-12-29T12:16:00.880Z] #16 29.80 buildx_version=0.39.1
+#16 29.80 (*) Installing buildx 0.39.1...
+
+[2026-12-29T12:16:01.111Z] #16 29.80 --2026-12-29 12:16:00--  https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-amd64
+#16 29.81 Resolving github.com (github.com)... 140.82.112.4
+#16 29.81 Connecting to github.com (github.com)|140.82.112.4|:443... connected.
+#16 29.88 HTTP request sent, awaiting response... 
+[2026-12-29T12:16:01.112Z] 302 Found
+#16 30.03 Location: https://release-assets.githubusercontent.com/github-production-release-asset/177210627/0eafde0c-9bd1-4ec4-838b-4fbc26757da5?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-29T12%3A55%3A32Z&rscd=attachment%3B+filename%3Dbuildx-v0.39.1.linux-amd64&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-29T11%3A55%3A12Z&ske=2026-12-29T12%3A55%3A32Z&sks=b&skv=2018-11-09&sig=tmE9DIJaAKdf9r20ukiBosBA0aJ3%2FXT%2BtqThyODPuWY%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5ODU0ODM2MSwibmJmIjoxNzk4NTQ2NTYxLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.uIzwBi8HsTyJBtHy34dP9IPnps2fsmcy0i8uU0jZRlk&response-content-disposition=attachment%3B%20filename%3Dbuildx-v0.39.1.linux-amd64&response-content-type=application%2Foctet-stream [following]
+
+[2026-12-29T12:16:01.212Z] #16 30.03 --2026-12-29 12:16:01--  https://release-assets.githubusercontent.com/github-production-release-asset/177210627/0eafde0c-9bd1-4ec4-838b-4fbc26757da5?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-29T12%3A55%3A32Z&rscd=attachment%3B+filename%3Dbuildx-v0.39.1.linux-amd64&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-29T11%3A55%3A12Z&ske=2026-12-29T12%3A55%3A32Z&sks=b&skv=2018-11-09&sig=tmE9DIJaAKdf9r20ukiBosBA0aJ3%2FXT%2BtqThyODPuWY%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5ODU0ODM2MSwibmJmIjoxNzk4NTQ2NTYxLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.uIzwBi8HsTyJBtHy34dP9IPnps2fsmcy0i8uU0jZRlk&response-content-disposition=attachment%3B%20filename%3Dbuildx-v0.39.1.linux-amd64&response-content-type=application%2Foctet-stream
+#16 30.03 Resolving release-assets.githubusercontent.com (release-assets.githubusercontent.com)... 185.199.108.133, 185.199.111.133, 185.199.110.133, ...
+#16 30.03 Connecting to release-assets.githubusercontent.com (release-assets.githubusercontent.com)|185.199.108.133|:443... connected.
+#16 30.06 HTTP request sent, awaiting response... 200 OK
+#16 30.11 Length: 68296864 (65M) [application/octet-stream]
+#16 30.11 Saving to: 'buildx-v0.39.1.linux-amd64'
+#16 30.11 
+#16 30.11      0K .......... .......... .......... .......... ..........  0% 3.83M 17s
+#16 30.12     50K .......... .......... .......... .......... ..........  0% 11.4M 11s
+#16 30.12    100K .......... .......... .......... .......... ....
+[2026-12-29T12:16:01.312Z] ......  0% 7.23M 11s
+#16 30.13    150K .......... .......... .......... .......... ..........  0% 24.0M 9s
+#16 30.13    200K .......... .......... .......... .......... ..........  0% 20.5M 7s
+#16 30.13    250K .......... .......... .......... .......... ..........  0% 9.39M 7s
+#16 30.14    300K .......... .......... .......... .......... ..........  0% 23.7M 7s
+#16 30.14    350K .......... .......... .......... .......... ..........  0% 81.2M 6s
+#16 30.14    400K .......... .......... .......... .......... ..........  0% 24.6M 6s
+#16 30.14    450K .......... .......... .......... .......... ..........  0% 28.5M 5s
+#16 30.15    500K .......... .......... .......... .......... ..........  0% 98.6M 5s
+#16 30.15    550K .......... .......... .......... .......... ..........  0%  160M 4s
+#16 30.15    600K .......... .......... .......... .......... ..........  0% 10.1M 5s
+#16 30.15    650K .......... .......... .......... .......... ..........  1%  103M 4s
+#16 30.15    700K .......... .......... .......... .......... ..........  1% 33.2M 4s
+#16 30.15    750K .......... .......... .......... .......... ..........  1%  410M 4s
+#16 30.15    800K .......... .......... .......... .......... ..........  1% 62.8M 4s
+#16 30.15    850K .......... .......... .......... .......... ..........  1%  164M 4s
+[2026-12-29T12:16:01.313Z] 
+#16 30.15    900K .......... .......... .......... .......... ..........  1% 65.2M 3s
+#16 30.16    950K .......... .......... .......... .......... ..........  1% 91.6M 3s
+#16 30.16   1000K .......... .......... .......... .......... ..........  1%  378M 3s
+#16 30.16   1050K .......... .......... .......... .......... ..........  1% 38.3M 3s
+#16 30.16   1100K .......... .......... .......... .......... ..........  1%  104M 3s
+#16 30.16   1150K .......... .......... .......... .......... ..........  1% 99.8M 3s
+#16 30.16   1200K .......... .......... .......... .......... ..........  1%  297M 3s
+#16 30.16   1250K .......... .......... .......... .......... ..........  1% 11.5M 3s
+#16 30.16   1300K .......... .......... .......... .......... ..........  2%  214M 3s
+#16 30.16   1350K .......... .......... .......... .......... ..........  2% 97.4M 3s
+#16 30.16   1400K .......... .......... .......... .......... ..........  2%  119M 3s
+#16 30.16   1450K .......... .......... .......... .......... ..........  2% 63.1M 3s
+#16 30.16   1500K .......... .......... .......... .......... ..........  2%  391M 2s
+#16 30.16   1550K .......... .......... .......... .......... ..........  2%  217M 2s
+#16 30.16   1600K .......... .......... .......... .......... ..........  2% 93.7M 2s
+#16 30.17   1650K .......... .......... .......... .......... ..........  2%  206M 2s
+#16 30.17   1700K .......... .......... .......... .......... ..........  2%  154M 2s
+#16 30.17   1750K .......... .......... .......... .......... ..........  2%  292M 2s
+#16 30.17   1800K .......... .......... .......... .......... ..........  2%  128M 2s
+#16 30.17   1850K .......... .......... .......... .......... ..........  2%  146M 2s
+#16 30.17   1900K .......... .......... .......... .......... ..........  2%  204M 2s
+#16 30.17   1950K .......... .......... .......... .......... ..........  2%  340M 2s
+#16 30.17   2000K .......... .......... .......... .......... ..........  3%  155M 2s
+#16 30.17   2050K .......... .......... .......... .......... ..........  3%  151M 2s
+#16 30.17   2100K .......... .......... .......... .......... ..........  3%  169M 2s
+#16 30.17   2150K .......... .......... .......... .......... ..........  3%  138M 2s
+#16 30.17   2200K .......... .......... .......... .......... ..........  3%  420M 2s
+#16 30.17   2250K .......... .......... .......... .......... ..........  3%  217M 2s
+#16 30.17   2300K .......... .......... .......... .......... ..........  3%  161M 2s
+#16 30.17   2350K .......... .......... .......... .......... ..........  3%  144M 2s
+#16 30.17   2400K .......... .......... .......... .......... ..........  3%  346M 2s
+#16 30.17   2450K .......... .......... .......... .......... ..........  3%  200M 2s
+#16 30.17   2500K .......... .......... .......... .......... ..........  3%  369M 2s
+#16 30.17   2550K .......... .......... .......... .......... ..........  3% 12.9M 2s
+#16 30.17   2600K .......... .......... .......... .......... ..........  3%  197M 2s
+#16 30.17   2650K .......... .......... .......... .......... ..........  4%  168M 2s
+#16 30.17   2700K .......... .......... .......... .......... ..........  4%  109M 2s
+#16 30.17   2750K .......... .......... .......... .......... ..........  4%  107M 2s
+#16 30.17   2800K .......... .......... .......... .......... ..........  4%  351M 2s
+#16 30.18   2850K .......... .......... .......... .......... ..........  4%  510M 2s
+#16 30.18   2900K .......... .......... .......... .......... ..........  4%  573M 2s
+#16 30.18   2950K .......... .......... .......... .......... ..........  4%  268M 1s
+#16 30.18   3000K .......... .......... .......... .......... ..........  4%  218M 1s
+#16 30.18   3050K .......... .......... .......... .......... ..........  4%  427M 1s
+#16 30.18   3100K .......... .......... .......... .......... ..........  4%  462M 1s
+#16 30.18   3150K .......... .......... .......... .......... ..........  4%  381M 1s
+#16 30.18   3200K .......... .......... .......... .......... ..........  4%  232M 1s
+#16 30.18   3250K .......... .......... .......... .......... ..........  4%  456M 1s
+#16 30.18   3300K .......... .......... .......... .......... ..........  5%  314M 1s
+#16 30.18   3350K .......... .......... .......... .......... ..........  5%  271M 1s
+#16 30.18   3400K .......... .......... .......... .......... ..........  5%  341M 1s
+#16 30.18   3450K .......... .......... .......... .......... ..........  5%  452M 1s
+#16 30.18   3500K .......... .......... .......... .......... ..........  5%  209M 1s
+#16 30.18   3550K .......... .......... .......... .......... ..........  5%  205M 1s
+#16 30.18   3600K .......... .......... .......... .......... ..........  5%  374M 1s
+#16 30.18   3650K .......... .......... .......... .......... ..........  5%  119M 1s
+#16 30.18   3700K .......... .......... .......... .......... ..........  5%  240M 1s
+#16 30.18   3750K .......... .......... .......... .......... ..........  5%  440M 1s
+#16 30.18   3800K .......... .......... .......... .......... ..........  5%  444M 1s
+#16 30.18   3850K .......... .......... .......... .......... ..........  5%  490M 1s
+#16 30.18   3900K .......... .......... .......... .......... ..........  5%  384M 1s
+#16 30.18   3950K .......... .......... .......... .......... ..........  5%  345M 1s
+#16 30.18   4000K .......... .......... .......... .......... ..........  6%  470M 1s
+#16 30.18   4050K .......... .......... .......... .......... ..........  6%  491M 1s
+#16 30.18   4100K .......... .......... .......... .......... ..........  6%  419M 1s
+#16 30.18   4150K .......... .......... .......... .......... ..........  6%  450M 1s
+#16 30.18   4200K .......... .......... .......... .......... ..........  6%  498M 1s
+#16 30.18   4250K .......... .......... .......... .......... ..........  6%  534M 1s
+#16 30.18   4300K .......... .......... .......... .......... ..........  6%  364M 1s
+#16 30.18   4350K .......... .......... .......... .......... ..........  6%  475M 1s
+#16 30.18   4400K .......... .......... .......... .......... ..........  6%  504M 1s
+#16 30.18   4450K .......... .......... .......... .......... ..........  6%  486M 1s
+#16 30.18   4500K .......... .......... .......... .......... ..........  6%  463M 1s
+#16 30.18   4550K .......... .......... .......... .......... ..........  6%  492M 1s
+#16 30.18   4600K .......... .......... .......... .......... ..........  6%  107M 1s
+#16 30.18   4650K .......... .......... .......... .......... ..........  7%  209M 1s
+#16 30.18   4700K .......... .......... .......... .......... ..........  7%  210M 1s
+#16 30.18   4750K .......... .......... .......... .......... ..........  7%  244M 1s
+#16 30.18   4800K .......... .......... .......... .......... ..........  7%  291M 1s
+#16 30.18   4850K .......... .......... .......... .......... ..........  7%  356M 1s
+#16 30.18   4900K .......... .......... .......... .......... ..........  7%  423M 1s
+#16 30.18   4950K .......... .......... .......... .......... ..........  7%  273M 1s
+#16 30.18   5000K .......... .......... .......... .......... ..........  7%  162M 1s
+#16 30.18   5050K .......... .......... .......... .......... ..........  7%  391M 1s
+#16 30.18   5100K .......... .......... .......... .......... ..........  7%  246M 1s
+#16 30.18   5150K .......... .......... .......... .......... ..........  7% 37.8M 1s
+#16 30.18   5200K .......... .......... .......... .......... ..........  7% 43.4M 1s
+#16 30.18   5250K .......... .......... .......... .......... ..........  7%  232M 1s
+#16 30.19   5300K .......... .......... .......... .......... ..........  8%  380M 1s
+#16 30.19   5350K .......... .......... .......... .......... ..........  8%  438M 1s
+#16 30.19   5400K .......... .......... .......... .......... ..........  8%  416M 1s
+#16 30.19   5450K .......... .......... .......... .......... ..........  8%  350M 1s
+#16 30.19   5500K .......... .......... .......... .......... ..........  8%  403M 1s
+#16 30.19   5550K .......... .......... .......... .......... ..........  8%  352M 1s
+#16 30.19   5600K .......... .......... .......... .......... ..........  8%  412M 1s
+#16 30.19   5650K .......... .......... .......... .......... ..........  8%  266M 1s
+#16 30.19   5700K .......... .......... .......... .......... ..........  8%  337M 1s
+#16 30.19   5750K .......... .......... .......... .......... ..........  8%  393M 1s
+#16 30.19   5800K .......... .......... .......... .......... ..........  8%  326M 1s
+#16 30.19   5850K .......... .......... .......... .......... ..........  8% 83.1M 1s
+#16 30.19   5900K .......... .......... .......... .......... ..........  8%  268M 1s
+#16 30.19   5950K .......... .......... .......... .......... ..........  8%  266M 1s
+#16 30.19   6000K .......... .......... .......... .......... ..........  9%  295M 1s
+#16 30.19   6050K .......... .......... .......... .......... ..........  9%  190M 1s
+#16 30.19   6100K .......... .......... .......... .......... ..........  9%  444M 1s
+#16 30.19   6150K .......... .......... .......... .......... ..........  9%  334M 1s
+#16 30.19   6200K .......... .......... .......... .......... ..........  9%  402M 1s
+#16 30.19   6250K .......... .......... .......... .......... ..........  9%  309M 1s
+#16 30.19   6300K .......... .......... .......... .......... ..........  9%  480M 1s
+#16 30.19   6350K .......... .......... .......... .......... ..........  9%  441M 1s
+#16 30.19   6400K .......... .......... .......... .......... ..........  9%  528M 1s
+#16 30.19   6450K .......... .......... .......... .......... ..........  9%  502M 1s
+#16 30.19   6500K .......... .......... .......... .......... ..........  9%  599M 1s
+#16 30.19   6550K .......... .......... .......... .......... ..........  9%  569M 1s
+#16 30.19   6600K .......... .......... .......... .......... ..........  9%  180M 1s
+#16 30.19   6650K .......... .......... .......... .......... .......... 10%  365M 1s
+#16 30.19   6700K .......... .......... .......... .......... .......... 10%  203M 1s
+#16 30.19   6750K .......... .......... .......... .......... .......... 10%  179M 1s
+#16 30.19   6800K .......... .......... .......... .......... .......... 10%  111M 1s
+
+[2026-12-29T12:16:01.313Z] #16 30.19   6850K .......... .......... .......... .......... .......... 10%  184M 1s
+#16 30.19   6900K .......... .......... .......... .......... .......... 10%  284M 1s
+#16 30.19   6950K .......... .......... .......... .......... .......... 10%  266M 1s
+#16 30.19   7000K .......... .......... .......... .......... .......... 10%  328M 1s
+#16 30.19   7050K .......... .......... .......... .......... .......... 10%  504M 1s
+#16 30.19   7100K .......... .......... .......... .......... .......... 10%  183M 1s
+#16 30.19   7150K .......... .......... .......... .......... .......... 10%  198M 1s
+#16 30.19   7200K .......... .......... .......... .......... .......... 10%  338M 1s
+#16 30.19   7250K .......... .......... .......... .......... .......... 10%  160M 1s
+#16 30.19   7300K .......... .......... .......... .......... .......... 11%  164M 1s
+#16 30.19   7350K .......... .......... .......... .......... .......... 11%  278M 1s
+#16 30.19   7400K .......... .......... .......... .......... .......... 11%  366M 1s
+#16 30.19   7450K .......... .......... .......... .......... .......... 11%  413M 1s
+#16 30.19   7500K .......... .......... .......... .......... .......... 11%  320M 1s
+#16 30.19   7550K .......... .......... .......... .......... .......... 11%  253M 1s
+#16 30.19   7600K .......... .......... .......... .......... .......... 11%  346M 1s
+#16 30.19   7650K .......... .......... .......... .......... .......... 11%  405M 1s
+#16 30.19   7700K .......... .......... .......... .......... .......... 11%  415M 1s
+#16 30.19   7750K .......... .......... .......... .......... .......... 11%  228M 1s
+#16 30.19   7800K .......... .......... .......... .......... .......... 11%  318M 1s
+#16 30.19   7850K .......... .......... .......... .......... .......... 11%  372M 1s
+#16 30.19   7900K .......... .......... .......... .......... .......... 11%  371M 1s
+#16 30.19   7950K .......... .......... .......... .......... .......... 11%  327M 1s
+#16 30.19   8000K .......... .......... .......... .......... .......... 12%  291M 1s
+#16 30.19   8050K .......... .......... .......... .......... .......... 12%  296M 1s
+#16 30.19   8100K .......... .......... .......... .......... .......... 12%  247M 1s
+#16 30.19   8150K .......... .......... .......... .......... .......... 12%  341M 1s
+#16 30.20   8200K .......... .......... .......... .......... .......... 12%  419M 1s
+#16 30.20   8250K .......... .......... .......... .......... .......... 12%  231M 1s
+#16 30.20   8300K .......... .......... .......... .......... .......... 12%  210M 1s
+#16 30.20   8350K .......... .......... .......... .......... .......... 12%  424M 1s
+#16 30.20   8400K .......... .......... .......... .......... .......... 12%  271M 1s
+#16 30.20   8450K .......... .......... .......... .......... .......... 12%  188M 1s
+#16 30.20   8500K .......... .......... .......... .......... .......... 12%  309M 1s
+#16 30.20   8550K .......... .......... .......... .......... .......... 12%  272M 1s
+#16 30.20   8600K .......... .......... .......... .......... .......... 12%  312M 1s
+#16 30.20   8650K .......... .......... .......... .......... .......... 13%  379M 1s
+#16 30.20   8700K .......... .......... .......... .......... .......... 13%  362M 1s
+#16 30.20   8750K .......... .......... .......... .......... .......... 13%  292M 1s
+#16 30.20   8800K .......... .......... .......... .......... .......... 13%  290M 1s
+#16 30.20   8850K .......... .......... .......... .......... .......... 13%  462M 1s
+#16 30.20   8900K .......... .......... .......... .......... .......... 13%  423M 1s
+#16 30.20   8950K .......... .......... .......... .......... .......... 13%  573M 1s
+#16 30.20   9000K .......... .......... .......... .......... .......... 13%  542M 1s
+#16 30.20   9050K .......... .......... .......... .......... .......... 13%  582M 1s
+#16 30.20   9100K .......... .......... .......... .......... .......... 13%  621M 1s
+#16 30.20   9150K .......... .......... .......... .......... .......... 13%  598M 1s
+#16 30.20   9200K .......... .......... .......... .......... .......... 13%  469M 1s
+#16 30.20   9250K .......... .......... .......... .......... .......... 13%  424M 1s
+#16 30.20   9300K .......... .......... .......... .......... .......... 14%  421M 1s
+#16 30.20   9350K .......... .......... .......... .......... .......... 14%  155M 1s
+#16 30.20   9400K .......... .......... .......... .......... .......... 14%  211M 1s
+#16 30.20   9450K .......... .......... .......... .......... .......... 14%  285M 1s
+#16 30.20   9500K .......... .......... .......... .......... .......... 14%  136M 1s
+#16 30.20   9550K .......... .......... .......... .......... .......... 14%  146M 1s
+#16 30.20   9600K .......... .......... .......... .......... .......... 14%  266M 1s
+#16 30.20   9650K .......... .......... .......... .......... .......... 14%  179M 1s
+#16 30.20   9700K .......... .......... .......... .......... .......... 14%  266M 1s
+
+[2026-12-29T12:16:01.313Z] #16 30.20   9750K .......... .......... .......... .......... .......... 14%  429M 1s
+#16 30.20   9800K .......... .......... .......... .......... .......... 14%  288M 1s
+#16 30.20   9850K .......... .......... .......... .......... .......... 14%  293M 1s
+#16 30.20   9900K .......... .......... .......... .......... .......... 14%  361M 1s
+#16 30.20   9950K .......... .......... .......... .......... .......... 14%  397M 1s
+#16 30.20  10000K .......... .......... .......... .......... .......... 15%  376M 1s
+#16 30.20  10050K .......... .......... .......... .......... .......... 15%  428M 1s
+#16 30.20  10100K .......... .......... .......... .......... .......... 15%  455M 1s
+#16 30.20  10150K .......... .......... .......... .......... .......... 15%  453M 1s
+#16 30.20  10200K .......... .......... .......... .......... .......... 15%  354M 1s
+#16 30.20  10250K .......... .......... .......... .......... .......... 15%  386M 1s
+#16 30.20  10300K .......... .......... .......... .......... .......... 15%  413M 1s
+#16 30.20  10350K .......... .......... .......... .......... .......... 15%  415M 1s
+#16 30.20  10400K .......... .......... .......... .......... .......... 15%  169M 1s
+#16 30.20  10450K .......... .......... .......... .......... .......... 15%  300M 1s
+#16 30.20  10500K .......... .......... .......... .......... .......... 15%  438M 1s
+#16 30.20  10550K .......... .......... .......... .......... .......... 15%  390M 1s
+#16 30.20  10600K .......... .......... .......... .......... .......... 15%  176M 1s
+#16 30.20  10650K .......... .......... .......... .......... .......... 16% 82.6M 1s
+#16 30.20  10700K .......... .......... .......... .......... .......... 16%  425M 1s
+#16 30.20  10750K .......... .......... .......... .......... .......... 16%  317M 1s
+#16 30.20  10800K .......... .......... .......... .......... .......... 16%  156M 1s
+#16 30.20  10850K .......... .......... .......... .......... .......... 16%  123M 1s
+#16 30.20  10900K .......... .......... .......... .......... .......... 16%  116M 1s
+#16 30.20  10950K .......... .......... .......... .......... .......... 16%  403M 1s
+#16 30.21  11000K .......... .......... .......... .......... .......... 16%  382M 1s
+#16 30.21  11050K .......... .......... .......... .......... .......... 16%  429M 0s
+#16 30.21  11100K .......... .......... .......... .......... .......... 16%  412M 0s
+#16 30.21  11150K .......... .......... .......... .......... .......... 16%  318M 0s
+[2026-12-29T12:16:01.313Z] 
+#16 30.21  11200K .......... .......... .......... .......... .......... 16%  403M 0s
+#16 30.21  11250K .......... .......... .......... .......... .......... 16%  427M 0s
+#16 30.21  11300K .......... .......... .......... .......... .......... 17%  430M 0s
+#16 30.21  11350K .......... .......... .......... .......... .......... 17%  436M 0s
+#16 30.21  11400K .......... .......... .......... .......... .......... 17%  107M 0s
+#16 30.21  11450K .......... .......... .......... .......... .......... 17%  390M 0s
+#16 30.21  11500K .......... .......... .......... .......... .......... 17% 92.7M 0s
+#16 30.21  11550K .......... .......... .......... .......... .......... 17%  383M 0s
+#16 30.21  11600K .......... .......... .......... .......... .......... 17%  416M 0s
+#16 30.21  11650K .......... .......... .......... .......... .......... 17%  367M 0s
+#16 30.21  11700K .......... .......... .......... .......... .......... 17%  186M 0s
+#16 30.21  11750K .......... .......... .......... .......... .......... 17%  453M 0s
+#16 30.21  11800K .......... .......... .......... .......... .......... 17%  546M 0s
+#16 30.21  11850K .......... .......... .......... .......... .......... 17%  586M 0s
+#16 30.21  11900K .......... .......... .......... .......... .......... 17%  357M 0s
+#16 30.21  11950K .......... .......... .......... .......... .......... 17%  311M 0s
+
+[2026-12-29T12:16:01.313Z] #16 30.21  12000K .......... .......... .......... .......... .......... 18%  386M 0s
+#16 30.21  12050K .......... .......... .......... .......... .......... 18%  274M 0s
+#16 30.21  12100K .......... .......... .......... .......... .......... 18%  325M 0s
+#16 30.21  12150K .......... .......... .......... .......... .......... 18%  399M 0s
+#16 30.21  12200K .......... .......... .......... .......... .......... 18%  395M 0s
+#16 30.21  12250K .......... .......... .......... .......... .......... 18%  222M 0s
+#16 30.21  12300K .......... .......... .......... .......... .......... 18%  216M 0s
+#16 30.21  12350K .......... .......... .......... .......... .......... 18%  325M 0s
+#16 30.21  12400K .......... .......... .......... .......... .......... 18%  375M 0s
+#16 30.21  12450K .......... .......... .......... .......... .......... 18%  313M 0s
+#16 30.21  12500K .......... .......... .......... .......... .......... 18%  421M 0s
+#16 30.21  12550K .......... .......... .......... .......... .......... 18%  165M 0s
+
+[2026-12-29T12:16:01.313Z] #16 30.21  12600K .......... .......... .......... .......... .......... 18%  174M 0s
+#16 30.21  12650K .......... .......... .......... .......... .......... 19%  463M 0s
+#16 30.21  12700K .......... .......... .......... .......... .......... 19%  491M 0s
+#16 30.21  12750K .......... .......... .......... .......... .......... 19%  480M 0s
+#16 30.21  12800K .......... .......... .......... .......... .......... 19%  493M 0s
+#16 30.21  12850K .......... .......... .......... .......... .......... 19%  333M 0s
+#16 30.21  12900K .......... .......... .......... .......... .......... 19%  456M 0s
+#16 30.21  12950K .......... .......... .......... .......... .......... 19%  598M 0s
+#16 30.21  13000K .......... .......... .......... .......... .......... 19%  379M 0s
+#16 30.21  13050K .......... .......... .......... .......... .......... 19%  501M 0s
+#16 30.21  13100K .......... .......... .......... .......... .......... 19%  481M 0s
+#16 30.21  13150K .......... .......... .......... .......... .......... 19%  525M 0s
+#16 30.21  13200K .......... .......... .......... .......... .......... 19%  549M 0s
+
+[2026-12-29T12:16:01.313Z] #16 30.21  13250K .......... .......... .......... .......... .......... 19%  382M 0s
+#16 30.21  13300K .......... .......... .......... .......... .......... 20%  440M 0s
+#16 30.21  13350K .......... .......... .......... .......... .......... 20%  487M 0s
+#16 30.21  13400K .......... .......... .......... .......... .......... 20%  509M 0s
+#16 30.21  13450K .......... .......... .......... .......... .......... 20%  400M 0s
+#16 30.21  13500K .......... .......... .......... .......... .......... 20%  500M 0s
+#16 30.21  13550K .......... .......... .......... .......... .......... 20%  502M 0s
+#16 30.21  13600K .......... .......... .......... .......... .......... 20%  488M 0s
+#16 30.21  13650K .......... .......... .......... .......... .......... 20%  522M 0s
+#16 30.21  13700K .......... .......... .......... .......... .......... 20%  390M 0s
+#16 30.21  13750K .......... .......... .......... .......... .......... 20%  502M 0s
+#16 30.21  13800K .......... .......... .......... .......... .......... 20% 96.5M 0s
+#16 30.21  13850K .......... .......... .......... .......... .......... 20%  101M 0s
+[2026-12-29T12:16:01.313Z] 
+#16 30.21  13900K .......... .......... .......... .......... .......... 20%  176M 0s
+#16 30.21  13950K .......... .......... .......... .......... .......... 20%  134M 0s
+#16 30.21  14000K .......... .......... .......... .......... .......... 21%  441M 0s
+#16 30.21  14050K .......... .......... .......... .......... .......... 21%  390M 0s
+#16 30.21  14100K .......... .......... .......... .......... .......... 21%  387M 0s
+#16 30.22  14150K .......... .......... .......... .......... .......... 21%  333M 0s
+#16 30.22  14200K .......... .......... .......... .......... .......... 21%  372M 0s
+#16 30.22  14250K .......... .......... .......... .......... .......... 21%  423M 0s
+#16 30.22  14300K .......... .......... .......... .......... .......... 21%  334M 0s
+#16 30.22  14350K .......... .......... .......... .......... .......... 21%  278M 0s
+[2026-12-29T12:16:01.313Z] 
+#16 30.22  14400K .......... .......... .......... .......... .......... 21%  366M 0s
+#16 30.22  14450K .......... .......... .......... .......... .......... 21%  342M 0s
+#16 30.22  14500K .......... .......... .......... .......... .......... 21%  328M 0s
+#16 30.22  14550K .......... .......... .......... .......... .......... 21%  307M 0s
+#16 30.22  14600K .......... .......... .......... .......... .......... 21%  424M 0s
+#16 30.22  14650K .......... .......... .......... .......... .......... 22%  288M 0s
+#16 30.22  14700K .......... .......... .......... .......... .......... 22%  291M 0s
+#16 30.22  14750K .......... .......... .......... .......... .......... 22%  382M 0s
+#16 30.22  14800K .......... .......... .......... .......... .......... 22%  218M 0s
+
+[2026-12-29T12:16:01.313Z] #16 30.22  14850K .......... .......... .......... .......... .......... 22%  380M 0s
+#16 30.22  14900K .......... .......... .......... .......... .......... 22%  302M 0s
+#16 30.22  14950K .......... .......... .......... .......... .......... 22%  377M 0s
+#16 30.22  15000K .......... .......... .......... .......... .......... 22%  401M 0s
+#16 30.22  15050K .......... .......... .......... .......... .......... 22%  254M 0s
+#16 30.22  15100K .......... .......... .......... .......... .......... 22%  204M 0s
+#16 30.22  15150K .......... .......... .......... .......... .......... 22%  318M 0s
+#16 30.22  15200K .......... .......... .......... .......... .......... 22%  290M 0s
+#16 30.22  15250K .......... .......... .......... .......... .......... 22%  305M 0s
+
+[2026-12-29T12:16:01.313Z] #16 30.22  15300K .......... .......... .......... .......... .......... 23%  284M 0s
+#16 30.22  15350K .......... .......... .......... .......... .......... 23%  196M 0s
+#16 30.22  15400K .......... .......... .......... .......... .......... 23%  369M 0s
+#16 30.22  15450K .......... .......... .......... .......... .......... 23%  399M 0s
+#16 30.22  15500K .......... .......... .......... .......... .......... 23%  359M 0s
+#16 30.22  15550K .......... .......... .......... .......... .......... 23%  310M 0s
+#16 30.22  15600K .......... .......... .......... .......... .......... 23%  362M 0s
+#16 30.22  15650K .......... .......... .......... .......... .......... 23%  408M 0s
+#16 30.22  15700K .......... .......... .......... .......... .......... 23%  410M 0s
+#16 30.22  15750K .......... .......... .......... .......... .......... 23%  168M 0s
+
+[2026-12-29T12:16:01.313Z] #16 30.22  15800K .......... .......... .......... .......... .......... 23%  324M 0s
+#16 30.22  15850K .......... .......... .......... .......... .......... 23%  253M 0s
+#16 30.22  15900K .......... .......... .......... .......... .......... 23%  221M 0s
+#16 30.22  15950K .......... .......... .......... .......... .......... 23%  357M 0s
+#16 30.22  16000K .......... .......... .......... .......... .......... 24%  328M 0s
+#16 30.22  16050K .......... .......... .......... .......... .......... 24%  391M 0s
+#16 30.22  16100K .......... .......... .......... .......... .......... 24%  367M 0s
+#16 30.22  16150K .......... .......... .......... .......... .......... 24%  228M 0s
+#16 30.22  16200K .......... .......... .......... .......... .......... 24%  524M 0s
+[2026-12-29T12:16:01.313Z] 
+#16 30.22  16250K .......... .......... .......... .......... .......... 24%  583M 0s
+#16 30.22  16300K .......... .......... .......... .......... .......... 24%  593M 0s
+#16 30.22  16350K .......... .......... .......... .......... .......... 24%  557M 0s
+#16 30.22  16400K .......... .......... .......... .......... .......... 24%  590M 0s
+#16 30.22  16450K .......... .......... .......... .......... .......... 24%  492M 0s
+#16 30.22  16500K .......... .......... .......... .......... .......... 24%  547M 0s
+#16 30.22  16550K .......... .......... .......... .......... .......... 24%  442M 0s
+#16 30.22  16600K .......... .......... .......... .......... .......... 24%  532M 0s
+#16 30.22  16650K .......... .......... .......... .......... .......... 25%  585M 0s
+
+[2026-12-29T12:16:01.313Z] #16 30.22  16700K .......... .......... .......... .......... .......... 25%  549M 0s
+#16 30.22  16750K .......... .......... .......... .......... .......... 25%  610M 0s
+#16 30.22  16800K .......... .......... .......... .......... .......... 25%  601M 0s
+#16 30.22  16850K .......... .......... .......... .......... .......... 25%  444M 0s
+#16 30.22  16900K .......... .......... .......... .......... .......... 25%  604M 0s
+#16 30.22  16950K .......... .......... .......... .......... .......... 25%  594M 0s
+#16 30.22  17000K .......... .......... .......... .......... .......... 25%  465M 0s
+#16 30.22  17050K .......... .......... .......... .......... .......... 25%  544M 0s
+#16 30.22  17100K .......... .......... .......... .......... .......... 25%  566M 0s
+#16 30.22  17150K .......... .......... .......... .......... .......... 25%  432M 0s
+#16 30.22  17200K .......... .......... .......... .......... .......... 25%  461M 0s
+[2026-12-29T12:16:01.313Z] 
+#16 30.22  17250K .......... .......... .......... .......... .......... 25%  352M 0s
+#16 30.22  17300K .......... .......... .......... .......... .......... 26%  343M 0s
+#16 30.22  17350K .......... .......... .......... .......... .......... 26%  459M 0s
+#16 30.22  17400K .......... .......... .......... .......... .......... 26%  356M 0s
+#16 30.22  17450K .......... .......... .......... .......... .......... 26%  323M 0s
+#16 30.22  17500K .......... .......... .......... .......... .......... 26%  296M 0s
+#16 30.22  17550K .......... .......... .......... .......... .......... 26%  368M 0s
+#16 30.22  17600K .......... .......... .......... .......... .......... 26%  343M 0s
+#16 30.22  17650K .......... .......... .......... .......... .......... 26%  176M 0s
+#16 30.23  17700K .......... .......... .......... .......... .......... 26%  325M 0s
+
+[2026-12-29T12:16:01.313Z] #16 30.23  17750K .......... .......... .......... .......... .......... 26%  343M 0s
+#16 30.23  17800K .......... .......... .......... .......... .......... 26%  368M 0s
+#16 30.23  17850K .......... .......... .......... .......... .......... 26%  374M 0s
+#16 30.23  17900K .......... .......... .......... .......... .......... 26%  127M 0s
+#16 30.23  17950K .......... .......... .......... .......... .......... 26%  340M 0s
+#16 30.23  18000K .......... .......... .......... .......... .......... 27%  284M 0s
+#16 30.23  18050K .......... .......... .......... .......... .......... 27%  229M 0s
+#16 30.23  18100K .......... .......... .......... .......... .......... 27% 93.8M 0s
+#16 30.23  18150K .......... .......... .......... .......... .......... 27%  153M 0s
+#16 30.23  18200K .......... .......... .......... .......... .......... 27%  115M 0s
+#16 30.23  18250K .......... .......... .......... .......... .......... 27%  471M 0s
+[2026-12-29T12:16:01.313Z] 
+#16 30.23  18300K .......... .......... .......... .......... .......... 27%  428M 0s
+#16 30.23  18350K .......... .......... .......... .......... .......... 27%  434M 0s
+#16 30.23  18400K .......... .......... .......... .......... .......... 27%  345M 0s
+#16 30.23  18450K .......... .......... .......... .......... .......... 27%  312M 0s
+#16 30.23  18500K .......... .......... .......... .......... .......... 27%  433M 0s
+#16 30.23  18550K .......... .......... .......... .......... .......... 27%  412M 0s
+#16 30.23  18600K .......... .......... .......... .......... .......... 27%  560M 0s
+#16 30.23  18650K .......... .......... .......... .......... .......... 28%  400M 0s
+#16 30.23  18700K .......... .......... .......... .......... .......... 28%  410M 0s
+#16 30.23  18750K .......... .......... .......... .......... .......... 28%  499M 0s
+#16 30.23  18800K .......... .......... .......... .......... .......... 28%  566M 0s
+
+[2026-12-29T12:16:01.313Z] #16 30.23  18850K .......... .......... .......... .......... ...
+[2026-12-29T12:16:01.412Z] ....... 28%  312M 0s
+#16 30.23  18900K .......... .......... .......... .......... .......... 28%  259M 0s
+#16 30.23  18950K .......... .......... .......... .......... .......... 28%  500M 0s
+#16 30.23  19000K .......... .......... .......... .......... .......... 28%  453M 0s
+#16 30.23  19050K .......... .......... .......... .......... .......... 28%  483M 0s
+#16 30.23  19100K .......... .......... .......... .......... .......... 28%  360M 0s
+#16 30.23  19150K .......... .......... .......... .......... .......... 28%  451M 0s
+#16 30.23  19200K .......... .......... .......... .......... .......... 28%  441M 0s
+#16 30.23  19250K .......... .......... .......... .......... .......... 28%  389M 0s
+#16 30.23  19300K .......... .......... .......... .......... .......... 29%  476M 0s
+#16 30.23  19350K .......... .......... .......... .......... .......... 29%  458M 0s
+#16 30.23  19400K .......... .......... .......... .......... .......... 29%  355M 0s
+#16 30.23  19450K .......... .......... .......... .......... .......... 29%  308M 0s
+#16 30.23  19500K .......... .......... .......... .......... .......... 29%  491M 0s
+#16 30.23  19550K .......... .......... .......... .......... .......... 29%  609M 0s
+#16 30.23  19600K .......... .......... .......... .......... .......... 29%  608M 0s
+#16 30.23  19650K .......... .......... .......... .......... .......... 29%  511M 0s
+#16 30.23  19700K .......... .......... .......... .......... .......... 29%  415M 0s
+#16 30.23  19750K .......... .......... .......... .......... .......... 29%  456M 0s
+[2026-12-29T12:16:01.413Z] 
+#16 30.23  19800K .......... .......... .......... .......... .......... 29%  358M 0s
+#16 30.23  19850K .......... .......... .......... .......... .......... 29%  134M 0s
+#16 30.23  19900K .......... .......... .......... .......... .......... 29% 91.7M 0s
+#16 30.23  19950K .......... .......... .......... .......... .......... 29%  140M 0s
+#16 30.23  20000K .......... .......... .......... .......... .......... 30%  200M 0s
+#16 30.23  20050K .......... .......... .......... .......... .......... 30%  257M 0s
+#16 30.23  20100K .......... .......... .......... .......... .......... 30%  144M 0s
+#16 30.23  20150K .......... .......... .......... .......... .......... 30%  232M 0s
+#16 30.23  20200K .......... .......... .......... .......... .......... 30%  498M 0s
+#16 30.23  20250K .......... .......... .......... .......... .......... 30%  247M 0s
+#16 30.23  20300K .......... .......... .......... .......... .......... 30%  427M 0s
+#16 30.23  20350K .......... .......... .......... .......... .......... 30%  375M 0s
+#16 30.23  20400K .......... .......... .......... .......... .......... 30%  327M 0s
+#16 30.23  20450K .......... .......... .......... .......... .......... 30%  393M 0s
+#16 30.24  20500K .......... .......... .......... .......... .......... 30%  467M 0s
+#16 30.24  20550K .......... .......... .......... .......... .......... 30%  578M 0s
+#16 30.24  20600K .......... .......... .......... .......... .......... 30%  564M 0s
+#16 30.24  20650K .......... .......... .......... .......... .......... 31%  580M 0s
+#16 30.24  20700K .......... .......... .......... .......... .......... 31%  439M 0s
+#16 30.24  20750K .......... .......... .......... .......... .......... 31%  565M 0s
+#16 30.24  20800K .......... .......... .......... .......... .......... 31%  574M 0s
+#16 30.24  20850K .......... .......... .......... .......... .......... 31%  382M 0s
+#16 30.24  20900K .......... .......... .......... .......... .......... 31%  402M 0s
+#16 30.24  20950K .......... .......... .......... .......... .......... 31%  376M 0s
+#16 30.24  21000K .......... .......... .......... .......... .......... 31%  504M 0s
+#16 30.24  21050K .......... .......... .......... .......... .......... 31%  406M 0s
+#16 30.24  21100K .......... .......... .......... .......... .......... 31%  542M 0s
+#16 30.24  21150K .......... .......... .......... .......... .......... 31%  539M 0s
+#16 30.24  21200K .......... .......... .......... .......... .......... 31%  447M 0s
+#16 30.24  21250K .......... .......... .......... .......... .......... 31%  553M 0s
+#16 30.24  21300K .......... .......... .......... .......... .......... 32%  175M 0s
+#16 30.24  21350K .......... .......... .......... .......... .......... 32%  417M 0s
+#16 30.24  21400K .......... .......... .......... .......... .......... 32%  210M 0s
+#16 30.24  21450K .......... .......... .......... .......... .......... 32%  271M 0s
+#16 30.24  21500K .......... .......... .......... .......... .......... 32%  433M 0s
+#16 30.24  21550K .......... .......... .......... .......... .......... 32%  167M 0s
+#16 30.24  21600K .......... .......... .......... .......... .......... 32%  429M 0s
+#16 30.24  21650K .......... .......... .......... .......... .......... 32%  425M 0s
+#16 30.24  21700K .......... .......... .......... .......... .......... 32%  147M 0s
+#16 30.24  21750K .......... .......... .......... .......... .......... 32%  259M 0s
+#16 30.24  21800K .......... .......... .......... .......... .......... 32%  241M 0s
+#16 30.24  21850K .......... .......... .......... .......... .......... 32%  415M 0s
+#16 30.24  21900K .......... .......... .......... .......... .......... 32% 83.3M 0s
+#16 30.24  21950K .......... .......... .......... .......... .......... 32%  162M 0s
+#16 30.24  22000K .......... .......... .......... .......... .......... 33%  369M 0s
+#16 30.24  22050K .......... .......... .......... .......... .......... 33%  349M 0s
+#16 30.24  22100K .......... .......... .......... .......... .......... 33%  396M 0s
+#16 30.24  22150K .......... .......... .......... .......... .......... 33%  205M 0s
+#16 30.24  22200K .......... .......... .......... .......... .......... 33%  173M 0s
+#16 30.24  22250K .......... .......... .......... .......... .......... 33%  195M 0s
+#16 30.24  22300K .......... .......... .......... .......... .......... 33%  242M 0s
+#16 30.24  22350K .......... .......... .......... .......... .......... 33%  329M 0s
+#16 30.24  22400K .......... .......... .......... .......... .......... 33%  454M 0s
+#16 30.24  22450K .......... .......... .......... .......... .......... 33%  449M 0s
+#16 30.24  22500K .......... .......... .......... .......... .......... 33%  350M 0s
+#16 30.24  22550K .......... .......... .......... .......... .......... 33%  401M 0s
+#16 30.24  22600K .......... .......... .......... .......... .......... 33%  555M 0s
+#16 30.24  22650K .......... .......... .......... .......... .......... 34%  531M 0s
+#16 30.24  22700K .......... .......... .......... .......... .......... 34%  549M 0s
+#16 30.24  22750K .......... .......... .......... .......... .......... 34%  408M 0s
+#16 30.24  22800K .......... .......... .......... .......... .......... 34%  552M 0s
+#16 30.24  22850K .......... .......... .......... .......... .......... 34%  552M 0s
+#16 30.24  22900K .......... .......... .......... .......... .......... 34%  526M 0s
+#16 30.24  22950K .......... .......... .......... .......... .......... 34%  551M 0s
+#16 30.24  23000K .......... .......... .......... .......... .......... 34%  529M 0s
+#16 30.24  23050K .......... .......... .......... .......... .......... 34%  198M 0s
+#16 30.24  23100K .......... .......... .......... .......... .......... 34%  349M 0s
+#16 30.24  23150K .......... .......... .......... .......... .......... 34%  114M 0s
+#16 30.24  23200K .......... .......... .......... .......... .......... 34% 83.6M 0s
+#16 30.24  23250K .......... .......... .......... .......... .......... 34%  204M 0s
+#16 30.24  23300K .......... .......... .......... .......... .......... 35%  434M 0s
+#16 30.24  23350K .......... .......... .......... .......... .......... 35%  467M 0s
+#16 30.24  23400K .......... .......... .......... .......... .......... 35%  571M 0s
+#16 30.24  23450K .......... .......... .......... .......... .......... 35%  425M 0s
+#16 30.24  23500K .......... .......... .......... .......... .......... 35%  399M 0s
+#16 30.24  23550K .......... .......... .......... .......... .......... 35%  124M 0s
+#16 30.24  23600K .......... .......... .......... .......... .......... 35%  235M 0s
+#16 30.25  23650K .......... .......... .......... .......... .......... 35%  448M 0s
+#16 30.25  23700K .......... .......... .......... .......... .......... 35%  351M 0s
+#16 30.25  23750K .......... .......... .......... .......... .......... 35%  256M 0s
+#16 30.25  23800K .......... .......... .......... .......... .......... 35%  235M 0s
+#16 30.25  23850K .......... .......... .......... .......... .......... 35%  227M 0s
+#16 30.25  23900K .......... .......... .......... .......... .......... 35%  389M 0s
+#16 30.25  23950K .......... .......... .......... .......... .......... 35%  534M 0s
+#16 30.25  24000K .......... .......... .......... .......... .......... 36%  567M 0s
+#16 30.25  24050K .......... .......... .......... .......... .......... 36%  382M 0s
+#16 30.25  24100K .......... .......... .......... .......... .......... 36%  117M 0s
+#16 30.25  24150K .......... .......... .......... .......... .......... 36%  160M 0s
+#16 30.25  24200K .......... .......... .......... .......... .......... 36%  395M 0s
+#16 30.25  24250K .......... .......... .......... .......... .......... 36%  313M 0s
+#16 30.25  24300K .......... .......... .......... .......... .......... 36%  423M 0s
+#16 30.25  24350K .......... .......... .......... .......... .......... 36%  426M 0s
+#16 30.25  24400K .......... .......... .......... .......... .......... 36%  493M 0s
+#16 30.25  24450K .......... .......... .......... .......... .......... 36%  460M 0s
+#16 30.25  24500K .......... .......... .......... .......... .......... 36%  303M 0s
+#16 30.25  24550K .......... .......... .......... .......... .......... 36%  461M 0s
+#16 30.25  24600K .......... .......... .......... .......... .......... 36%  507M 0s
+#16 30.25  24650K .......... .......... .......... .......... .......... 37%  497M 0s
+#16 30.25  24700K .......... .......... .......... .......... .......... 37%  356M 0s
+#16 30.25  24750K .......... .......... .......... .......... .......... 37%  289M 0s
+#16 30.25  24800K .......... .......... .......... .......... .......... 37%  425M 0s
+#16 30.25  24850K .......... .......... .......... .......... .......... 37%  424M 0s
+#16 30.25  24900K .......... .......... .......... .......... .......... 37%  361M 0s
+#16 30.25  24950K .......... .......... .......... .......... .......... 37%  356M 0s
+#16 30.25  25000K .......... .......... .......... .......... .......... 37%  434M 0s
+#16 30.25  25050K .......... .......... .......... .......... .......... 37%  133M 0s
+#16 30.25  25100K .......... .......... .......... .......... .......... 37% 79.8M 0s
+#16 30.25  25150K .......... .......... .......... .......... .......... 37%  176M 0s
+#16 30.25  25200K .......... .......... .......... .......... .......... 37%  291M 0s
+#16 30.25  25250K .......... .......... .......... .......... .......... 37%  126M 0s
+#16 30.25  25300K .......... .......... .......... .......... .......... 38%  244M 0s
+#16 30.25  25350K .......... .......... .......... .......... .......... 38%  352M 0s
+#16 30.25  25400K .......... .......... .......... .......... .......... 38%  361M 0s
+#16 30.25  25450K .......... .......... .......... .......... .......... 38%  248M 0s
+[2026-12-29T12:16:01.413Z] 
+#16 30.25  25500K .......... .......... .......... .......... .......... 38%  366M 0s
+#16 30.25  25550K .......... .......... .......... .......... .......... 38%  316M 0s
+#16 30.25  25600K .......... .......... .......... .......... .......... 38%  211M 0s
+#16 30.25  25650K .......... .......... .......... .......... .......... 38%  387M 0s
+#16 30.25  25700K .......... .......... .......... .......... .......... 38%  310M 0s
+#16 30.25  25750K .......... .......... .......... .......... .......... 38%  425M 0s
+#16 30.25  25800K .......... .......... .......... .......... .......... 38%  592M 0s
+#16 30.25  25850K .......... .......... .......... .......... .......... 38%  564M 0s
+#16 30.25  25900K .......... .......... .......... .......... .......... 38%  636M 0s
+#16 30.25  25950K .......... .......... .......... .......... .......... 38%  600M 0s
+#16 30.25  26000K .......... .......... .......... .......... .......... 39%  468M 0s
+#16 30.25  26050K .......... .......... .......... .......... .......... 39%  615M 0s
+#16 30.25  26100K .......... .......... .......... .......... .......... 39%  621M 0s
+#16 30.25  26150K .......... .......... .......... .......... .......... 39%  624M 0s
+#16 30.25  26200K .......... .......... .......... .......... .......... 39%  595M 0s
+#16 30.25  26250K .......... .......... .......... .......... .......... 39%  343M 0s
+#16 30.25  26300K .......... .......... .......... .......... .......... 39%  463M 0s
+#16 30.25  26350K .......... .......... .......... .......... .......... 39%  596M 0s
+#16 30.25  26400K .......... .......... .......... .......... .......... 39%  465M 0s
+#16 30.25  26450K .......... .......... .......... .......... .......... 39%  582M 0s
+#16 30.25  26500K .......... .......... .......... .......... .......... 39%  604M 0s
+#16 30.25  26550K .......... .......... .......... .......... .......... 39%  602M 0s
+#16 30.25  26600K .......... .......... .......... .......... .......... 39%  584M 0s
+#16 30.25  26650K .......... .......... .......... .......... .......... 40%  599M 0s
+#16 30.25  26700K .......... .......... .......... .......... .......... 40%  592M 0s
+#16 30.25  26750K .......... .......... .......... .......... .......... 40%  397M 0s
+#16 30.25  26800K .......... .......... .......... .......... .......... 40%  178M 0s
+#16 30.25  26850K .......... .......... .......... .......... .......... 40%  443M 0s
+#16 30.25  26900K .......... .......... .......... .......... .......... 40%  155M 0s
+#16 30.25  26950K .......... .......... .......... .......... .......... 40%  374M 0s
+#16 30.26  27000K .......... .......... .......... .......... .......... 40%  146M 0s
+#16 30.26  27050K .......... .......... .......... .......... .......... 40%  329M 0s
+#16 30.26  27100K .......... .......... .......... .......... .......... 40%  394M 0s
+#16 30.26  27150K .......... .......... .......... .......... .......... 40%  364M 0s
+#16 30.26  27200K .......... .......... .......... .......... .......... 40%  412M 0s
+#16 30.26  27250K .......... .......... .......... .......... .......... 40%  323M 0s
+#16 30.26  27300K .......... .......... .......... .......... .......... 41%  428M 0s
+#16 30.26  27350K .......... .......... .......... .......... .......... 41%  355M 0s
+#16 30.26  27400K .......... .......... .......... .......... .......... 41%  280M 0s
+#16 30.26  27450K .......... .......... .......... .......... .......... 41%  362M 0s
+#16 30.26  27500K .......... .......... .......... .......... .......... 41%  558M 0s
+#16 30.26  27550K .......... .......... .......... .......... .......... 41%  608M 0s
+#16 30.26  27600K .......... .......... .......... .......... .......... 41%  458M 0s
+#16 30.26  27650K .......... .......... .......... .......... .......... 41%  585M 0s
+#16 30.26  27700K .......... .......... .......... .......... .......... 41%  607M 0s
+#16 30.26  27750K .......... .......... .......... .......... .......... 41%  595M 0s
+#16 30.26  27800K .......... .......... .......... .......... .......... 41%  278M 0s
+#16 30.26  27850K .......... .......... .......... .......... .......... 41%  192M 0s
+#16 30.26  27900K .......... .......... .......... .......... .......... 41%  411M 0s
+#16 30.26  27950K .......... .......... .......... .......... .......... 41%  419M 0s
+#16 30.26  28000K .......... .......... .......... .......... .......... 42%  259M 0s
+#16 30.26  28050K .......... .......... .......... .......... .......... 42%  339M 0s
+#16 30.26  28100K .......... .......... .......... .......... .......... 42%  260M 0s
+#16 30.26  28150K .......... .......... .......... .......... .......... 42%  303M 0s
+#16 30.26  28200K .......... .......... .......... .......... .......... 42%  418M 0s
+#16 30.26  28250K .......... .......... .......... .......... .......... 42%  187M 0s
+#16 30.26  28300K .......... .......... .......... .......... .......... 42%  325M 0s
+#16 30.26  28350K .......... .......... .......... .......... .......... 42%  347M 0s
+#16 30.26  28400K .......... .......... .......... .......... .......... 42%  208M 0s
+#16 30.26  28450K .......... .......... .......... .......... .......... 42%  297M 0s
+
+[2026-12-29T12:16:01.414Z] #16 30.26  28500K .......... .......... .......... .......... .......... 42%  476M 0s
+#16 30.26  28550K .......... .......... .......... .......... .......... 42%  600M 0s
+#16 30.26  28600K .......... .......... .......... .......... .......... 42%  583M 0s
+#16 30.26  28650K .......... .......... .......... .......... .......... 43%  458M 0s
+#16 30.26  28700K .......... .......... .......... .......... .......... 43%  609M 0s
+#16 30.26  28750K .......... .......... .......... .......... .......... 43%  596M 0s
+#16 30.26  28800K .......... .......... .......... .......... .......... 43%  608M 0s
+#16 30.26  28850K .......... .......... .......... .......... .......... 43%  381M 0s
+#16 30.26  28900K .......... .......... .......... .......... .......... 43%  126M 0s
+#16 30.26  28950K .......... .......... .......... .......... .......... 43%  235M 0s
+#16 30.26  29000K .......... .......... .......... .......... .......... 43%  258M 0s
+#16 30.26  29050K .......... .......... .......... .......... .......... 43%  348M 0s
+#16 30.26  29100K .......... .......... .......... .......... .......... 43%  163M 0s
+#16 30.26  29150K .......... .......... .......... .......... .......... 43%  504M 0s
+#16 30.26  29200K .......... .......... .......... .......... .......... 43%  589M 0s
+#16 30.26  29250K .......... .......... .......... .......... .......... 43%  463M 0s
+#16 30.26  29300K .......... .......... .......... .......... .......... 44%  574M 0s
+#16 30.26  29350K .......... .......... .......... .......... .......... 44%  593M 0s
+#16 30.26  29400K .......... .......... .......... .......... .......... 44%  563M 0s
+#16 30.26  29450K .......... .......... .......... .......... .......... 44%  587M 0s
+#16 30.26  29500K .......... .......... .......... .......... .......... 44%  305M 0s
+#16 30.26  29550K .......... .......... .......... .......... .......... 44%  399M 0s
+#16 30.26  29600K .......... .......... .......... .......... .......... 44%  447M 0s
+#16 30.26  29650K .......... .......... .......... .......... .......... 44%  165M 0s
+#16 30.26  29700K .......... .......... .......... .......... .......... 44%  154M 0s
+#16 30.26  29750K .......... .......... .......... .......... .......... 44%  111M 0s
+#16 30.26  29800K .......... .......... .......... .......... .......... 44%  177M 0s
+#16 30.26  29850K .......... .......... .......... .......... .......... 44%  459M 0s
+#16 30.26  29900K .......... .......... .......... .......... .......... 44%  591M 0s
+#16 30.26  29950K .......... .......... .......... .......... .......... 44%  603M 0s
+#16 30.26  30000K .......... .......... .......... .......... .......... 45%  315M 0s
+#16 30.26  30050K .......... .......... .......... .......... .......... 45%  184M 0s
+#16 30.26  30100K .......... .......... .......... .......... .......... 45%  199M 0s
+#16 30.27  30150K .......... .......... .......... .......... .......... 45%  479M 0s
+#16 30.27  30200K .......... .......... .......... .......... .......... 45%  585M 0s
+#16 30.27  30250K .......... .......... .......... .......... .......... 45%  460M 0s
+#16 30.27  30300K .......... .......... .......... .......... .......... 45%  570M 0s
+#16 30.27  30350K .......... .......... .......... .......... .......... 45%  498M 0s
+#16 30.27  30400K .......... .......... .......... .......... .......... 45%  571M 0s
+#16 30.27  30450K .......... .......... .......... .......... .......... 45%  586M 0s
+#16 30.27  30500K .......... .......... .......... .......... .......... 45%  456M 0s
+#16 30.27  30550K .......... .......... .......... .......... .......... 45%  594M 0s
+#16 30.27  30600K .......... .......... .......... .......... .......... 45%  595M 0s
+#16 30.27  30650K .......... .......... .......... .......... .......... 46%  566M 0s
+#16 30.27  30700K .......... .......... .......... .......... .......... 46%  552M 0s
+#16 30.27  30750K .......... .......... .......... .......... .......... 46%  619M 0s
+#16 30.27  30800K .......... .......... .......... .......... .......... 46%  475M 0s
+#16 30.27  30850K .......... .......... .......... .......... .......... 46%  625M 0s
+#16 30.27  30900K .......... .......... .......... .......... .......... 46%  358M 0s
+#16 30.27  30950K .......... .......... .......... .......... .......... 46%  546M 0s
+#16 30.27  31000K .......... .......... .......... .......... .......... 46%  432M 0s
+#16 30.27  31050K .......... .......... .......... .......... .......... 46%  613M 0s
+#16 30.27  31100K .......... .......... .......... .......... .......... 46%  610M 0s
+#16 30.27  31150K .......... .......... .......... .......... .......... 46%  611M 0s
+#16 30.27  31200K .......... .......... .......... .......... .......... 46%  660M 0s
+#16 30.27  31250K .......... .......... .......... .......... .......... 46%  441M 0s
+#16 30.27  31300K .......... .......... .......... .......... .......... 47%  615M 0s
+#16 30.27  31350K .......... .......... .......... .......... .......... 47%  611M 0s
+#16 30.27  31400K .......... .......... .......... .......... .......... 47%  611M 0s
+#16 30.27  31450K .......... .......... .......... .......... .......... 47%  528M 0s
+#16 30.27  31500K .......... .......... .......... .......... .......... 47%  444M 0s
+#16 30.27  31550K .......... .......... .......... .......... .......... 47%  577M 0s
+#16 30.27  31600K .......... .......... .......... .......... .......... 47%  591M 0s
+#16 30.27  31650K .......... .......... .......... .......... .......... 47%  600M 0s
+#16 30.27  31700K .......... .......... .......... .......... .......... 47%  630M 0s
+#16 30.27  31750K .......... .......... .......... .......... .......... 47%  441M 0s
+#16 30.27  31800K .......... .......... .......... .......... .......... 47%  568M 0s
+#16 30.27  31850K .......... .......... .......... .......... .......... 47%  593M 0s
+#16 30.27  31900K .......... .......... .......... .......... .......... 47%  590M 0s
+#16 30.27  31950K .......... .......... .......... .......... .......... 47%  569M 0s
+#16 30.27  32000K .......... .......... .......... .......... .......... 48%  538M 0s
+#16 30.27  32050K .......... .......... .......... .......... .......... 48%  575M 0s
+#16 30.27  32100K .......... .......... .......... .......... .......... 48%  594M 0s
+#16 30.27  32150K .......... .......... .......... .......... .......... 48%  437M 0s
+#16 30.27  32200K .......... .......... .......... .......... .......... 48%  592M 0s
+#16 30.27  32250K .......... .......... .......... .......... .......... 48%  590M 0s
+#16 30.27  32300K .......... .......... .......... .......... .......... 48%  578M 0s
+#16 30.27  32350K .......... .......... .......... .......... .......... 48%  592M 0s
+#16 30.27  32400K .......... .......... .......... .......... .......... 48%  594M 0s
+#16 30.27  32450K .......... .......... .......... .......... .......... 48%  551M 0s
+#16 30.27  32500K .......... .......... .......... .......... .......... 48%  498M 0s
+#16 30.27  32550K .......... .......... .......... .......... .......... 48%  454M 0s
+#16 30.27  32600K .......... .......... .......... .......... .......... 48%  127M 0s
+#16 30.27  32650K .......... .......... .......... .......... .......... 49%  144M 0s
+#16 30.27  32700K .......... .......... .......... .......... .......... 49%  156M 0s
+#16 30.27  32750K .......... .......... .......... .......... .......... 49%  110M 0s
+[2026-12-29T12:16:01.416Z] 
+#16 30.27  32800K .......... .......... .......... .......... .......... 49%  321M 0s
+#16 30.27  32850K .......... .......... .......... .......... .......... 49%  175M 0s
+#16 30.27  32900K .......... .......... .......... .......... .......... 49%  199M 0s
+[2026-12-29T12:16:01.416Z] 
+#16 30.27  32950K .......... .......... .......... .......... .......... 49%  361M 0s
+#16 30.27  33000K .......... .......... .......... .......... .......... 49%  422M 0s
+#16 30.27  33050K .......... .......... .......... .......... .......... 49%  160M 0s
+#16 30.27  33100K .......... .......... .......... .......... .......... 49%  260M 0s
+#16 30.27  33150K .......... .......... .......... .......... .......... 49%  370M 0s
+#16 30.27  33200K .......... .......... .......... .......... .......... 49%  322M 0s
+#16 30.27  33250K .......... .......... .......... .......... .......... 49%  177M 0s
+#16 30.27  33300K .......... .......... .......... .......... .......... 50%  205M 0s
+#16 30.27  33350K .......... .......... .......... .......... .......... 50%  447M 0s
+#16 30.27  33400K .......... .......... .......... .......... .......... 50%  374M 0s
+#16 30.27  33450K .......... .......... .......... .......... .......... 50%  359M 0s
+#16 30.27  33500K .......... .......... .......... .......... .......... 50%  419M 0s
+#16 30.27  33550K .......... .......... .......... .......... .......... 50%  381M 0s
+#16 30.27  33600K .......... .......... .......... .......... .......... 50%  283M 0s
+#16 30.27  33650K .......... .......... .......... .......... .......... 50%  426M 0s
+#16 30.27  33700K .......... .......... .......... .......... .......... 50%  214M 0s
+#16 30.27  33750K .......... .......... .......... .......... .......... 50%  148M 0s
+#16 30.27  33800K .......... .......... .......... .......... .......... 50% 80.3M 0s
+#16 30.27  33850K .......... .......... .......... .......... .......... 50%  330M 0s
+#16 30.28  33900K .......... .......... .......... .......... .......... 50%  263M 0s
+#16 30.28  33950K .......... .......... .......... .......... .......... 50%  187M 0s
+#16 30.28  34000K .......... .......... .......... .......... .......... 51%  390M 0s
+#16 30.28  34050K .......... .......... .......... .......... .......... 51%  116M 0s
+#16 30.28  34100K .......... .......... .......... .......... .......... 51%  259M 0s
+#16 30.28  34150K .......... .......... .......... .......... .......... 51%  166M 0s
+#16 30.28  34200K .......... .......... .......... .......... .......... 51%  276M 0s
+#16 30.28  34250K .......... .......... .......... .......... .......... 51%  178M 0s
+#16 30.28  34300K .......... .......... .......... .......... .......... 51%  302M 0s
+#16 30.28  34350K .......... .......... .......... .......... .......... 51%  313M 0s
+#16 30.28  34400K .......... .......... .......... .......... .......... 51%  363M 0s
+#16 30.28  34450K .......... .......... .......... .......... .......... 51%  277M 0s
+#16 30.28  34500K .......... .......... .......... .......... .......... 51%  158M 0s
+#16 30.28  34550K .......... .......... .......... .......... .......... 51%  352M 0s
+#16 30.28  34600K .......... .......... .......... .......... .......... 51%  161M 0s
+
+[2026-12-29T12:16:01.416Z] #16 30.28  34650K .......... .......... .......... .......... .......... 52%  196M 0s
+#16 30.28  34700K .......... .......... .......... .......... .......... 52%  508M 0s
+#16 30.28  34750K .......... .......... .......... .......... .......... 52%  447M 0s
+#16 30.28  34800K .......... .......... .......... .......... .......... 52%  600M 0s
+#16 30.28  34850K .......... .......... .......... .......... .......... 52%  576M 0s
+#16 30.28  34900K .......... .......... .......... .......... .......... 52%  610M 0s
+#16 30.28  34950K .......... .......... .......... .......... .......... 52%  459M 0s
+#16 30.28  35000K .......... .......... .......... .......... .......... 52%  124M 0s
+#16 30.28  35050K .......... .......... .......... .......... .......... 52%  435M 0s
+#16 30.28  35100K .......... .......... .......... .......... .......... 52%  331M 0s
+#16 30.28  35150K .......... .......... .......... .......... .......... 52%  306M 0s
+#16 30.28  35200K .......... .......... .......... .......... .......... 52%  256M 0s
+#16 30.28  35250K .......... .......... .......... .......... .......... 52%  363M 0s
+#16 30.28  35300K .......... .......... .......... .......... .......... 53%  300M 0s
+#16 30.28  35350K .......... .......... .......... .......... .......... 53%  278M 0s
+#16 30.28  35400K .......... .......... .......... .......... .......... 53%  372M 0s
+#16 30.28  35450K .......... .......... .......... .......... .......... 53%  506M 0s
+#16 30.28  35500K .......... .......... .......... .......... .......... 53%  461M 0s
+#16 30.28  35550K .......... .......... .......... .......... .......... 53%  415M 0s
+#16 30.28  35600K .......... .......... .......... .......... .......... 53%  245M 0s
+#16 30.28  35650K .......... .......... .......... .......... .......... 53%  406M 0s
+#16 30.28  35700K .......... .......... .......... .......... .......... 53%  337M 0s
+#16 30.28  35750K .......... .......... .......... .......... .......... 53%  329M 0s
+#16 30.28  35800K .......... .......... .......... .......... .......... 53% 80.3M 0s
+#16 30.28  35850K .......... .......... .......... .......... .......... 53%  426M 0s
+#16 30.28  35900K .......... .......... .......... .......... .......... 53%  514M 0s
+#16 30.28  35950K .......... .......... .......... .......... .......... 53%  486M 0s
+#16 30.28  36000K .......... .......... .......... .......... .......... 54%  615M 0s
+#16 30.28  36050K .......... .......... .......... .......... .......... 54%  550M 0s
+#16 30.28  36100K .......... .......... .......... .......... .......... 54%  433M 0s
+#16 30.28  36150K .......... .......... .......... .......... .......... 54%  596M 0s
+#16 30.28  36200K .......... .......... .......... .......... .......... 54%  587M 0s
+#16 30.28  36250K .......... .......... .......... .......... .......... 54%  456M 0s
+#16 30.28  36300K .......... .......... .......... .......... .......... 54%  319M 0s
+#16 30.28  36350K .......... .......... .......... .......... .......... 54%  300M 0s
+#16 30.28  36400K .......... .......... .......... .......... .......... 54%  360M 0s
+#16 30.28  36450K .......... .......... .......... .......... .......... 54%  458M 0s
+#16 30.28  36500K .......... .......... .......... .......... .......... 54%  461M 0s
+#16 30.28  36550K .......... .......... .......... .......... .......... 54%  396M 0s
+#16 30.28  36600K .......... .......... .......... .......... .......... 54%  246M 0s
+#16 30.28  36650K .......... .......... .......... .......... .......... 55%  430M 0s
+#16 30.28  36700K .......... .......... .......... .......... .......... 55%  378M 0s
+#16 30.28  36750K .......... .......... .......... .......... .......... 55%  257M 0s
+#16 30.29  36800K .......... .......... .......... .......... .......... 55%  534M 0s
+#16 30.29  36850K .......... .......... .......... .......... .......... 55%  384M 0s
+#16 30.29  36900K .......... .......... .......... .......... .......... 55%  520M 0s
+#16 30.29  36950K .......... .......... .......... .......... .......... 55%  544M 0s
+#16 30.29  37000K .......... .......... .......... .......... .......... 55%  582M 0s
+#16 30.29  37050K .......... .......... .......... .......... .......... 55%  396M 0s
+#16 30.29  37100K .......... .......... .......... .......... .......... 55%  531M 0s
+#16 30.29  37150K .......... .......... .......... .......... .......... 55%  558M 0s
+#16 30.29  37200K .......... .......... .......... .......... .......... 55%  390M 0s
+#16 30.29  37250K .......... .......... .......... .......... .......... 55%  605M 0s
+#16 30.29  37300K .......... .......... .......... .......... .......... 56%  576M 0s
+#16 30.29  37350K .......... .......... .......... .......... .......... 56%  440M 0s
+#16 30.29  37400K .......... .......... .......... .......... .......... 56%  207M 0s
+#16 30.29  37450K .......... .......... .......... .......... .......... 56%  137M 0s
+#16 30.29  37500K .......... .......... .......... .......... .......... 56%  226M 0s
+#16 30.29  37550K .......... .......... .......... .......... .......... 56%  313M 0s
+#16 30.29  37600K .......... .......... .......... .......... .......... 56%  108M 0s
+#16 30.29  37650K .......... .......... .......... .......... .......... 56%  347M 0s
+
+[2026-12-29T12:16:01.417Z] #16 30.29  37700K .......... .......... .......... .......... .......... 56%  256M 0s
+#16 30.29  37750K .......... .......... .......... .......... .......... 56%  439M 0s
+#16 30.29  37800K .......... .......... .......... .......... .......... 56%  196M 0s
+#16 30.29  37850K .......... .......... .......... .......... .......... 56%  138M 0s
+#16 30.29  37900K .......... .......... .......... .......... .......... 56%  141M 0s
+#16 30.29  37950K .......... .......... .......... .......... .......... 56%  392M 0s
+#16 30.29  38000K .......... .......... .......... .......... .......... 57%  163M 0s
+#16 30.29  38050K .......... .......... .......... .......... .......... 57%  402M 0s
+#16 30.29  38100K .......... .......... .......... .......... .......... 57%  295M 0s
+#16 30.29  38150K .......... .......... .......... .......... .......... 57%  329M 0s
+#16 30.29  38200K .......... .......... .......... .......... .......... 57%  507M 0s
+#16 30.29  38250K .......... .......... .......... .......... .......... 57%  576M 0s
+#16 30.29  38300K .......... .......... .......... .......... .......... 57%  580M 0s
+#16 30.29  38350K .......... .......... .......... .......... .......... 57%  512M 0s
+#16 30.29  38400K .......... .......... .......... .......... .......... 57%  554M 0s
+#16 30.29  38450K .......... .......... .......... .......... .......... 57%  612M 0s
+#16 30.29  38500K .......... .......... .......... .......... .......... 57%  619M 0s
+#16 30.29  38550K .......... .......... .......... .......... .......... 57%  450M 0s
+#16 30.29  38600K .......... .......... .......... .......... .......... 57%  278M 0s
+#16 30.29  38650K .......... .......... .......... .......... .......... 58%  362M 0s
+#16 30.29  38700K .......... .......... .......... .......... .......... 58%  290M 0s
+#16 30.29  38750K .......... .......... .......... .......... .......... 58%  447M 0s
+#16 30.29  38800K .......... .......... .......... .......... .......... 58%  447M 0s
+#16 30.29  38850K .......... .......... .......... .......... .......... 58%  353M 0s
+#16 30.29  38900K .......... .......... .......... .......... .......... 58%  323M 0s
+#16 30.29  38950K .......... .......... .......... .......... .......... 58%  197M 0s
+#16 30.29  39000K .......... .......... .......... .......... .......... 58%  250M 0s
+#16 30.29  39050K .......... .......... .......... .......... .......... 58%  364M 0s
+#16 30.29  39100K .......... .......... .......... .......... .......... 58%  378M 0s
+#16 30.29  39150K .......... .......... .......... .......... .......... 58%  488M 0s
+#16 30.29  39200K .......... .......... .......... .......... .......... 58%  428M 0s
+#16 30.29  39250K .......... .......... .......... .......... .......... 58%  164M 0s
+#16 30.29  39300K .......... .......... .......... .......... .......... 58%  142M 0s
+#16 30.29  39350K .......... .......... .......... .......... .......... 59%  243M 0s
+#16 30.29  39400K .......... .......... .......... .......... .......... 59%  164M 0s
+#16 30.29  39450K .......... .......... .......... .......... .......... 59%  328M 0s
+#16 30.29  39500K .......... .......... .......... .......... .......... 59%  172M 0s
+#16 30.29  39550K .......... .......... .......... .......... .......... 59%  227M 0s
+#16 30.29  39600K .......... .......... .......... .......... .......... 59%  221M 0s
+#16 30.29  39650K .......... .......... .......... .......... .......... 59%  299M 0s
+#16 30.30  39700K .......... .......... .......... .......... .......... 59%  490M 0s
+#16 30.30  39750K .......... .......... .......... .......... .......... 59%  557M 0s
+#16 30.30  39800K .......... .......... .......... .......... .......... 59%  466M 0s
+
+[2026-12-29T12:16:01.417Z] #16 30.30  39850K .......... .......... .......... .......... .......... 59%  673M 0s
+#16 30.30  39900K .......... .......... .......... .......... .......... 59%  539M 0s
+#16 30.30  39950K .......... .......... .......... .......... .......... 59%  604M 0s
+#16 30.30  40000K .......... .......... .......... .......... .......... 60%  581M 0s
+#16 30.30  40050K .......... .......... .......... .......... .......... 60%  575M 0s
+#16 30.30  40100K .......... .......... .......... .......... .......... 60%  587M 0s
+#16 30.30  40150K .......... .......... .......... .......... .......... 60%  368M 0s
+#16 30.30  40200K .......... .......... .......... .......... .......... 60%  460M 0s
+#16 30.30  40250K .......... .......... .......... .......... .......... 60%  378M 0s
+#16 30.30  40300K .......... .......... .......... .......... .......... 60%  229M 0s
+#16 30.30  40350K .......... .......... .......... .......... .......... 60%  276M 0s
+#16 30.30  40400K .......... .......... .......... .......... .......... 60%  292M 0s
+#16 30.30  40450K .......... .......... .......... .......... .......... 60%  358M 0s
+#16 30.30  40500K .......... .......... .......... .......... .......... 60%  177M 0s
+#16 30.30  40550K .......... .......... .......... .......... .......... 60%  282M 0s
+#16 30.30  40600K .......... .......... .......... .......... .......... 60%  381M 0s
+#16 30.30  40650K .......... .......... .......... .......... .......... 61%  382M 0s
+#16 30.30  40700K .......... .......... .......... .......... .......... 61%  472M 0s
+#16 30.30  40750K .......... .......... .......... .......... .......... 61%  452M 0s
+#16 30.30  40800K .......... .......... .......... .......... .......... 61%  431M 0s
+#16 30.30  40850K .......... .......... .......... .......... .......... 61%  558M 0s
+#16 30.30  40900K .......... .......... .......... .......... .......... 61%  459M 0s
+#16 30.30  40950K .......... .......... .......... .......... .......... 61%  520M 0s
+#16 30.30  41000K .......... .......... .......... .......... .......... 61%  492M 0s
+#16 30.30  41050K .......... .......... .......... .......... .......... 61%  585M 0s
+#16 30.30  41100K .......... .......... .......... .......... .......... 61%  608M 0s
+#16 30.30  41150K .......... .......... .......... .......... .......... 61%  627M 0s
+#16 30.30  41200K .......... .......... .......... .......... .......... 61%  476M 0s
+#16 30.30  41250K .......... .......... .......... .......... .......... 61%  616M 0s
+#16 30.30  41300K .......... .......... .......... .......... .......... 61%  610M 0s
+#16 30.30  41350K .......... .......... .......... .......... .......... 62%  597M 0s
+#16 30.30  41400K .......... .......... .......... .......... .......... 62%  263M 0s
+#16 30.30  41450K .......... .......... .......... .......... .......... 62%  196M 0s
+#16 30.30  41500K .......... .......... .......... .......... .......... 62%  352M 0s
+#16 30.30  41550K .......... .......... .......... .......... .......... 62%  448M 0s
+
+[2026-12-29T12:16:01.417Z] #16 30.30  41600K .......... .......... .......... .......... .......... 62%  432M 0s
+#16 30.30  41650K .......... .......... .......... .......... .......... 62%  198M 0s
+#16 30.30  41700K .......... .......... .......... .......... .......... 62%  484M 0s
+#16 30.30  41750K .......... .......... .......... .......... .......... 62%  344M 0s
+#16 30.30  41800K .......... .......... .......... .......... .......... 62%  360M 0s
+#16 30.30  41850K .......... .......... .......... .......... .......... 62%  374M 0s
+#16 30.30  41900K .......... .......... .......... .......... .......... 62%  419M 0s
+#16 30.30  41950K .......... .......... .......... .......... .......... 62%  645M 0s
+#16 30.30  42000K .......... .......... .......... .......... .......... 63%  594M 0s
+#16 30.30  42050K .......... .......... .......... .......... .......... 63%  578M 0s
+#16 30.30  42100K .......... .......... .......... .......... .......... 63%  581M 0s
+#16 30.30  42150K .......... .......... .......... .......... .......... 63%  312M 0s
+#16 30.30  42200K .......... .......... .......... .......... .......... 63%  218M 0s
+#16 30.30  42250K .......... .......... .......... .......... .......... 63%  186M 0s
+#16 30.30  42300K .......... .......... .......... .......... .......... 63%  342M 0s
+#16 30.30  42350K .......... .......... .......... .......... .......... 63%  399M 0s
+#16 30.30  42400K .......... .......... .......... .......... .......... 63%  384M 0s
+#16 30.30  42450K .......... .......... .......... .......... .......... 63%  626M 0s
+#16 30.30  42500K .......... .......... .......... .......... .......... 63%  599M 0s
+#16 30.30  42550K .......... .......... .......... .......... .......... 63%  615M 0s
+#16 30.30  42600K .......... .......... .......... .......... .......... 63%  546M 0s
+#16 30.30  42650K .......... .......... .......... .......... .......... 64%  257M 0s
+#16 30.30  42700K .......... .......... .......... .......... .......... 64%  439M 0s
+#16 30.30  42750K .......... .......... .......... .......... .......... 64%  198M 0s
+#16 30.30  42800K .......... .......... .......... .......... .......... 64%  165M 0s
+#16 30.30  42850K .......... .......... .......... .......... .......... 64%  270M 0s
+#16 30.30  42900K .......... .......... .......... .......... .......... 64%  438M 0s
+#16 30.30  42950K .......... .......... .......... .......... .......... 64%  642M 0s
+#16 30.30  43000K .......... .......... .......... .......... .......... 64%  586M 0s
+#16 30.30  43050K .......... .......... .......... .......... .......... 64%  543M 0s
+
+[2026-12-29T12:16:01.417Z] #16 30.30  43100K .......... .......... .......... .......... .......... 64%  468M 0s
+#16 30.30  43150K .......... .......... .......... .......... .......... 64%  350M 0s
+#16 30.30  43200K .......... .......... .......... .......... .......... 64%  372M 0s
+#16 30.30  43250K .......... .......... .......... .......... .......... 64%  271M 0s
+#16 30.30  43300K .......... .......... .......... .......... .......... 64%  135M 0s
+#16 30.30  43350K .......... .......... .......... .......... .......... 65%  155M 0s
+#16 30.30  43400K .......... .......... .......... .......... .......... 65%  346M 0s
+#16 30.30  43450K .......... .......... .......... .......... .......... 65%  417M 0s
+#16 30.30  43500K .......... .......... .......... .......... .......... 65%  168M 0s
+#16 30.30  43550K .......... .......... .......... .......... .......... 65%  268M 0s
+#16 30.31  43600K .......... .......... .......... .......... .......... 65%  537M 0s
+#16 30.31  43650K .......... .......... .......... .......... .......... 65%  441M 0s
+#16 30.31  43700K .......... .......... .......... .......... .......... 65%  420M 0s
+#16 30.31  43750K .......... .......... .......... .......... .......... 65%  208M 0s
+#16 30.31  43800K .......... .......... .......... .......... .......... 65%  182M 0s
+#16 30.31  43850K .......... .......... .......... .......... .......... 65%  508M 0s
+#16 30.31  43900K .......... .......... .......... .......... .......... 65%  580M 0s
+#16 30.31  43950K .......... .......... .......... .......... .......... 65%  608M 0s
+#16 30.31  44000K .......... .......... .......... .......... .......... 66%  459M 0s
+#16 30.31  44050K .......... .......... .......... .......... .......... 66%  594M 0s
+#16 30.31  44100K .......... .......... .......... .......... .......... 66%  306M 0s
+#16 30.31  44150K .......... .......... .......... .......... .......... 66%  332M 0s
+#16 30.31  44200K .......... .......... .......... .......... .......... 66%  457M 0s
+#16 30.31  44250K .......... .......... .......... .......... .......... 66%  137M 0s
+#16 30.31  44300K .......... .......... .......... .......... .......... 66%  421M 0s
+#16 30.31  44350K .......... .......... .......... .......... .......... 66%  207M 0s
+#16 30.31  44400K .......... .......... .......... .......... .......... 66%  302M 0s
+[2026-12-29T12:16:01.417Z] 
+#16 30.31  44450K .......... .......... .......... .......... .......... 66%  414M 0s
+#16 30.31  44500K .......... .......... .......... .......... .......... 66%  309M 0s
+#16 30.31  44550K .......... .......... .......... .......... .......... 66%  498M 0s
+#16 30.31  44600K .......... .......... .......... .......... .......... 66%  505M 0s
+#16 30.31  44650K .......... .......... .......... .......... .......... 67%  404M 0s
+#16 30.31  44700K .......... .......... .......... .......... .......... 67%  443M 0s
+#16 30.31  44750K .......... .......... .......... .......... .......... 67%  115M 0s
+#16 30.31  44800K .......... .......... .......... .......... .......... 67%  233M 0s
+#16 30.31  44850K .......... .......... .......... .......... .......... 67%  375M 0s
+#16 30.31  44900K .......... .......... .......... .......... .......... 67%  453M 0s
+#16 30.31  44950K .......... .......... .......... .......... .......... 67%  400M 0s
+#16 30.31  45000K .......... .......... .......... .......... .......... 67%  260M 0s
+#16 30.31  45050K .......... .......... .......... .......... .......... 67%  340M 0s
+#16 30.31  45100K .......... .......... .......... .......... .......... 67%  430M 0s
+#16 30.31  45150K .......... .......... .......... .......... .......... 67%  452M 0s
+#16 30.31  45200K .......... .......... .......... .......... .......... 67%  345M 0s
+#16 30.31  45250K .......... .......... .......... .......... .......... 67%  303M 0s
+#16 30.31  45300K .......... .......... .......... .......... .......... 67%  439M 0s
+#16 30.31  45350K .......... .......... .......... .......... .......... 68%  416M 0s
+#16 30.31  45400K .......... .......... .......... .......... .......... 68%  430M 0s
+#16 30.31  45450K .......... .......... .......... .......... .......... 68%  424M 0s
+#16 30.31  45500K .......... .......... .......... .......... .......... 68%  248M 0s
+#16 30.31  45550K .......... .......... .......... .......... .......... 68%  407M 0s
+#16 30.31  45600K .......... .......... .......... .......... .......... 68%  354M 0s
+#16 30.31  45650K .......... .......... .......... .......... .......... 68%  456M 0s
+#16 30.31  45700K .......... .......... .......... .......... .......... 68%  425M 0s
+#16 30.31  45750K .......... .......... .......... .......... .......... 68%  315M 0s
+
+[2026-12-29T12:16:01.417Z] #16 30.31  45800K .......... .......... .......... .......... .......... 68%  342M 0s
+#16 30.31  45850K .......... .......... .......... .......... .......... 68%  602M 0s
+#16 30.31  45900K .......... .......... .......... .......... .......... 68%  600M 0s
+#16 30.31  45950K .......... .......... .......... .......... .......... 68%  577M 0s
+#16 30.31  46000K .......... .......... .......... .......... .......... 69%  480M 0s
+#16 30.31  46050K .......... .......... .......... .......... .......... 69%  597M 0s
+#16 30.31  46100K .......... .......... .......... .......... .......... 69%  603M 0s
+#16 30.31  46150K .......... .......... .......... .......... .......... 69%  585M 0s
+#16 30.31  46200K .......... .......... .......... .......... .......... 69%  586M 0s
+#16 30.31  46250K .......... .......... .......... .......... .......... 69%  403M 0s
+#16 30.31  46300K .......... .......... .......... .......... .......... 69%  368M 0s
+#16 30.31  46350K .......... .......... .......... .......... .......... 69%  196M 0s
+#16 30.31  46400K .......... .......... .......... .......... .......... 69%  204M 0s
+#16 30.31  46450K .......... .......... .......... .......... .......... 69%  513M 0s
+#16 30.31  46500K .......... .......... .......... .......... .......... 69%  439M 0s
+#16 30.31  46550K .......... .......... .......... .......... .......... 69%  528M 0s
+#16 30.31  46600K .......... .......... .......... .......... .......... 69%  408M 0s
+#16 30.31  46650K .......... .......... .......... .......... .......... 70%  257M 0s
+#16 30.31  46700K .......... .......... .......... .......... .......... 70%  242M 0s
+[2026-12-29T12:16:01.417Z] 
+#16 30.31  46750K .......... .......... .......... .......... .......... 70%  139M 0s
+#16 30.31  46800K .......... .......... .......... .......... .......... 70%  455M 0s
+#16 30.31  46850K .......... .......... .......... .......... .......... 70%  156M 0s
+#16 30.31  46900K .......... .......... .......... .......... .......... 70%  130M 0s
+#16 30.32  46950K .......... .......... .......... .......... .......... 70%  479M 0s
+#16 30.32  47000K .......... .......... .......... .......... .......... 70%  445M 0s
+#16 30.32  47050K .......... .......... .......... .......... .......... 70%  431M 0s
+#16 30.32  47100K .......... .......... .......... .......... .......... 70%  272M 0s
+#16 30.32  47150K .......... .......... .......... .......... .......... 70%  364M 0s
+#16 30.32  47200K .......... .......... .......... .......... .......... 70%  334M 0s
+#16 30.32  47250K .......... .......... .......... .......... .......... 70%  289M 0s
+#16 30.32  47300K .......... .......... .......... .......... .......... 70%  315M 0s
+#16 30.32  47350K .......... .......... .......... .......... .......... 71%  345M 0s
+#16 30.32  47400K .......... .......... .......... .......... .......... 71%  263M 0s
+#16 30.32  47450K .......... .......... .......... .......... .......... 71%  175M 0s
+#16 30.32  47500K .......... .......... .......... .......... .......... 71%  456M 0s
+#16 30.32  47550K .......... .......... .......... .......... .......... 71%  574M 0s
+#16 30.32  47600K .......... .......... .......... .......... .......... 71%  594M 0s
+
+[2026-12-29T12:16:01.417Z] #16 30.32  47650K .......... .......... .......... .......... .......... 71%  574M 0s
+#16 30.32  47700K .......... .......... .......... .......... .......... 71%  595M 0s
+#16 30.32  47750K .......... .......... .......... .......... .......... 71%  465M 0s
+#16 30.32  47800K .......... .......... .......... .......... .......... 71%  604M 0s
+#16 30.32  47850K .......... .......... .......... .......... .......... 71%  445M 0s
+#16 30.32  47900K .......... .......... .......... .......... .......... 71%  168M 0s
+#16 30.32  47950K .......... .......... .......... .......... .......... 71%  367M 0s
+#16 30.32  48000K .......... .......... .......... .......... .......... 72%  210M 0s
+#16 30.32  48050K .......... .......... .......... .......... .......... 72%  400M 0s
+#16 30.32  48100K .......... .......... .......... .......... .......... 72%  440M 0s
+#16 30.32  48150K .......... .......... .......... .......... .......... 72%  201M 0s
+#16 30.32  48200K .......... .......... .......... .......... .......... 72%  423M 0s
+#16 30.32  48250K .......... .......... .......... .......... .......... 72%  301M 0s
+#16 30.32  48300K .......... .......... .......... .......... .......... 72%  105M 0s
+#16 30.32  48350K .......... .......... .......... .......... .......... 72%  116M 0s
+#16 30.32  48400K .......... .......... .......... .......... .......... 72%  297M 0s
+#16 30.32  48450K .......... .......... .......... .......... .......... 72%  275M 0s
+
+[2026-12-29T12:16:01.417Z] #16 30.32  48500K .......... .......... .......... .......... .......... 72%  481M 0s
+#16 30.32  48550K .......... .......... .......... .......... .......... 72%  534M 0s
+#16 30.32  48600K .......... .......... .......... .......... .......... 72%  574M 0s
+#16 30.32  48650K .......... .......... .......... .......... .......... 73%  402M 0s
+#16 30.32  48700K .......... .......... .......... .......... .......... 73%  187M 0s
+#16 30.32  48750K .......... .......... .......... .......... .......... 73%  139M 0s
+#16 30.32  48800K .......... .......... .......... .......... .......... 73%  274M 0s
+#16 30.32  48850K .......... .......... .......... .......... .......... 73%  399M 0s
+#16 30.32  48900K .......... .......... .......... .......... .......... 73%  441M 0s
+#16 30.32  48950K .......... .......... .......... .......... .......... 73%  400M 0s
+#16 30.32  49000K .......... .......... .......... .......... .......... 73%  434M 0s
+#16 30.32  49050K .......... .......... .......... .......... .......... 73%  194M 0s
+#16 30.32  49100K .......... .......... .......... .......... .......... 73%  329M 0s
+#16 30.32  49150K .......... .......... .......... .......... .......... 73%  277M 0s
+#16 30.32  49200K .......... .......... .......... .......... .......... 73%  511M 0s
+#16 30.32  49250K .......... .......... .......... .......... .......... 73%  595M 0s
+#16 30.32  49300K .......... .......... .......... .......... .......... 73%  532M 0s
+[2026-12-29T12:16:01.417Z] 
+#16 30.32  49350K .......... .......... .......... .......... .......... 74%  600M 0s
+#16 30.32  49400K .......... .......... .......... .......... .......... 74%  577M 0s
+#16 30.32  49450K .......... .......... .......... .......... .......... 74%  597M 0s
+#16 30.32  49500K .......... .......... .......... .......... .......... 74%  585M 0s
+#16 30.32  49550K .......... .......... .......... .......... .......... 74%  462M 0s
+#16 30.32  49600K .......... .......... .......... .......... .......... 74%  618M 0s
+#16 30.32  49650K .......... .......... .......... .......... .......... 74%  612M 0s
+#16 30.32  49700K .......... .......... .......... .......... .......... 74%  602M 0s
+#16 30.32  49750K .......... .......... .......... .......... .......... 74%  616M 0s
+#16 30.32  49800K .......... .......... .......... .......... .......... 74%  303M 0s
+#16 30.32  49850K .......... .......... .......... .......... .......... 74%  117M 0s
+#16 30.32  49900K .......... .......... .......... .......... .......... 74%  315M 0s
+#16 30.32  49950K .......... .......... .......... .......... .......... 74%  351M 0s
+#16 30.32  50000K .......... .......... .......... .......... .......... 75%  364M 0s
+#16 30.33  50050K .......... .......... .......... .......... .......... 75%  330M 0s
+
+[2026-12-29T12:16:01.417Z] #16 30.33  50100K .......... .......... .......... .......... .......... 75%  587M 0s
+#16 30.33  50150K .......... .......... .......... .......... .......... 75%  559M 0s
+#16 30.33  50200K .......... .......... .......... .......... .......... 75%  572M 0s
+#16 30.33  50250K .......... .......... .......... .......... .......... 75%  577M 0s
+#16 30.33  50300K .......... .......... .......... .......... .......... 75%  422M 0s
+#16 30.33  50350K .......... .......... .......... .......... .......... 75%  581M 0s
+#16 30.33  50400K .......... .......... .......... .......... .......... 75%  555M 0s
+#16 30.33  50450K .......... .......... .......... .......... .......... 75%  570M 0s
+#16 30.33  50500K .......... .......... .......... .......... .......... 75%  564M 0s
+#16 30.33  50550K .......... .......... .......... .......... .......... 75%  440M 0s
+#16 30.33  50600K .......... .......... .......... .......... .......... 75%  354M 0s
+#16 30.33  50650K .......... .......... .......... .......... .......... 76%  341M 0s
+#16 30.33  50700K .......... .......... .......... .......... .......... 76%  307M 0s
+#16 30.33  50750K .......... .......... .......... .......... .......... 76%  204M 0s
+#16 30.33  50800K .......... .......... .......... .......... .......... 76%  359M 0s
+#16 30.33  50850K .......... .......... .......... .......... .......... 76%  277M 0s
+#16 30.33  50900K .......... .......... .......... .......... .......... 76%  217M 0s
+#16 30.33  50950K .......... .......... .......... .......... .......... 76%  387M 0s
+#16 30.33  51000K .......... .......... .......... .......... .......... 76%  145M 0s
+#16 30.33  51050K .......... .......... .......... .......... .......... 76%  377M 0s
+[2026-12-29T12:16:01.417Z] 
+#16 30.33  51100K .......... .......... .......... .......... .......... 76%  469M 0s
+#16 30.33  51150K .......... .......... .......... .......... .......... 76%  501M 0s
+#16 30.33  51200K .......... .......... .......... .......... .......... 76%  349M 0s
+#16 30.33  51250K .......... .......... .......... .......... .......... 76%  343M 0s
+#16 30.33  51300K .......... .......... .......... .......... .......... 76%  328M 0s
+#16 30.33  51350K .......... .......... .......... .......... .......... 77%  201M 0s
+#16 30.33  51400K .......... .......... .......... .......... .......... 77%  166M 0s
+#16 30.33  51450K .......... .......... .......... .......... .......... 77%  353M 0s
+#16 30.33  51500K .......... .......... .......... .......... .......... 77%  296M 0s
+#16 30.33  51550K .......... .......... .......... .......... .......... 77%  523M 0s
+#16 30.33  51600K .......... .......... .......... .......... .......... 77%  614M 0s
+#16 30.33  51650K .......... .......... .......... .......... .......... 77%  492M 0s
+#16 30.33  51700K .......... .......... .......... .......... .......... 77%  592M 0s
+#16 30.33  51750K .......... .......... .......... .......... .......... 77%  602M 0s
+#16 30.33  51800K .......... .......... .......... .......... .......... 77%  610M 0s
+#16 30.33  51850K .......... .......... .......... .......... .......... 77%  615M 0s
+#16 30.33  51900K .......... .......... .......... .......... .......... 77%  427M 0s
+#16 30.33  51950K .......... .......... .......... .......... .......... 77%  558M 0s
+#16 30.33  52000K .......... .......... .......... .......... .....
+[2026-12-29T12:16:01.609Z] ..... 78%  520M 0s
+#16 30.33  52050K .......... .......... .......... .......... .......... 78%  412M 0s
+#16 30.33  52100K .......... .......... .......... .......... .......... 78%  473M 0s
+#16 30.33  52150K .......... .......... .......... .......... .......... 78%  188M 0s
+#16 30.33  52200K .......... .......... .......... .......... .......... 78%  103M 0s
+#16 30.33  52250K .......... .......... .......... .......... .......... 78%  133M 0s
+#16 30.33  52300K .......... .......... .......... .......... .......... 78%  465M 0s
+#16 30.33  52350K .......... .......... .......... .......... .......... 78%  327M 0s
+#16 30.33  52400K .......... .......... .......... .......... .......... 78%  459M 0s
+#16 30.33  52450K .......... .......... .......... .......... .......... 78%  168M 0s
+#16 30.33  52500K .......... .......... .......... .......... .......... 78%  142M 0s
+#16 30.33  52550K .......... .......... .......... .......... .......... 78%  223M 0s
+#16 30.33  52600K .......... .......... .......... .......... .......... 78%  424M 0s
+#16 30.33  52650K .......... .......... .......... .......... .......... 79%  368M 0s
+#16 30.33  52700K .......... .......... .......... .......... .......... 79%  182M 0s
+#16 30.33  52750K .......... .......... .......... .......... .......... 79%  243M 0s
+[2026-12-29T12:16:01.610Z] 
+#16 30.33  52800K .......... .......... .......... .......... .......... 79%  583M 0s
+#16 30.33  52850K .......... .......... .......... .......... .......... 79%  578M 0s
+#16 30.33  52900K .......... .......... .......... .......... .......... 79%  598M 0s
+#16 30.33  52950K .......... .......... .......... .......... .......... 79%  576M 0s
+#16 30.33  53000K .......... .......... .......... .......... .......... 79%  449M 0s
+#16 30.33  53050K .......... .......... .......... .......... .......... 79%  580M 0s
+#16 30.33  53100K .......... .......... .......... .......... .......... 79% 92.8M 0s
+#16 30.34  53150K .......... .......... .......... .......... .......... 79%  437M 0s
+#16 30.34  53200K .......... .......... .......... .......... .......... 79%  467M 0s
+#16 30.34  53250K .......... .......... .......... .......... .......... 79%  461M 0s
+#16 30.34  53300K .......... .......... .......... .......... .......... 79%  442M 0s
+#16 30.34  53350K .......... .......... .......... .......... .......... 80%  400M 0s
+#16 30.34  53400K .......... .......... .......... .......... .......... 80%  337M 0s
+#16 30.34  53450K .......... .......... .......... .......... .......... 80%  467M 0s
+#16 30.34  53500K .......... .......... .......... .......... .......... 80%  475M 0s
+#16 30.34  53550K .......... .......... .......... .......... .......... 80%  464M 0s
+#16 30.34  53600K .......... .......... .......... .......... .......... 80%  467M 0s
+#16 30.34  53650K .......... .......... .......... .......... .......... 80%  406M 0s
+#16 30.34  53700K .......... .......... .......... .......... .......... 80%  588M 0s
+#16 30.34  53750K .......... .......... .......... .......... .......... 80%  603M 0s
+#16 30.34  53800K .......... .......... .......... .......... .......... 80%  392M 0s
+#16 30.34  53850K .......... .......... .......... .......... .......... 80%  444M 0s
+#16 30.34  53900K .......... .......... .......... .......... .......... 80%  449M 0s
+#16 30.34  53950K .......... .......... .......... .......... .......... 80%  464M 0s
+#16 30.34  54000K .......... .......... .......... .......... .......... 81%  463M 0s
+#16 30.34  54050K .......... .......... .......... .......... .......... 81%  464M 0s
+#16 30.34  54100K .......... .......... .......... .......... .......... 81%  454M 0s
+#16 30.34  54150K .......... .......... .......... .......... .......... 81%  326M 0s
+#16 30.34  54200K .......... .......... .......... .......... .......... 81%  455M 0s
+#16 30.34  54250K .......... .......... .......... .......... .......... 81%  194M 0s
+#16 30.34  54300K .......... .......... .......... .......... .......... 81% 98.2M 0s
+#16 30.34  54350K .......... .......... .......... .......... .......... 81% 76.6M 0s
+#16 30.34  54400K .......... .......... .......... .......... .......... 81%  117M 0s
+#16 30.34  54450K .......... .......... .......... .......... .......... 81% 92.6M 0s
+#16 30.34  54500K .......... .......... .......... .......... .......... 81%  283M 0s
+#16 30.34  54550K .......... .......... .......... .......... .......... 81%  537M 0s
+#16 30.34  54600K .......... .......... .......... .......... .......... 81%  491M 0s
+#16 30.34  54650K .......... .......... .......... .......... .......... 82%  390M 0s
+#16 30.34  54700K .......... .......... .......... .......... .......... 82%  498M 0s
+#16 30.34  54750K .......... .......... .......... .......... .......... 82%  105M 0s
+#16 30.34  54800K .......... .......... .......... .......... .......... 82%  494M 0s
+#16 30.34  54850K .......... .......... .......... .......... .......... 82%  488M 0s
+#16 30.34  54900K .......... .......... .......... .......... .......... 82%  509M 0s
+#16 30.34  54950K .......... .......... .......... .......... .......... 82%  510M 0s
+#16 30.34  55000K .......... .......... .......... .......... .......... 82%  503M 0s
+#16 30.34  55050K .......... .......... .......... .......... .......... 82%  381M 0s
+#16 30.34  55100K .......... .......... .......... .......... .......... 82%  438M 0s
+#16 30.34  55150K .......... .......... .......... .......... .......... 82%  497M 0s
+#16 30.34  55200K .......... .......... .......... .......... .......... 82%  484M 0s
+#16 30.34  55250K .......... .......... .......... .......... .......... 82%  498M 0s
+#16 30.34  55300K .......... .......... .......... .......... .......... 82%  333M 0s
+#16 30.34  55350K .......... .......... .......... .......... .......... 83%  488M 0s
+#16 30.34  55400K .......... .......... .......... .......... .......... 83%  386M 0s
+#16 30.34  55450K .......... .......... .......... .......... .......... 83%  499M 0s
+#16 30.34  55500K .......... .......... .......... .......... .......... 83%  496M 0s
+#16 30.34  55550K .......... .......... .......... .......... .......... 83%  420M 0s
+#16 30.34  55600K .......... .......... .......... .......... .......... 83%  463M 0s
+#16 30.34  55650K .......... .......... .......... .......... .......... 83%  463M 0s
+#16 30.34  55700K .......... .......... .......... .......... .......... 83%  453M 0s
+#16 30.34  55750K .......... .......... .......... .......... .......... 83%  347M 0s
+#16 30.34  55800K .......... .......... .......... .......... .......... 83%  454M 0s
+#16 30.34  55850K .......... .......... .......... .......... .......... 83%  483M 0s
+#16 30.34  55900K .......... .......... .......... .......... .......... 83%  472M 0s
+#16 30.34  55950K .......... .......... .......... .......... .......... 83%  499M 0s
+#16 30.34  56000K .......... .......... .......... .......... .......... 84%  405M 0s
+#16 30.34  56050K .......... .......... .......... .......... .......... 84%  176M 0s
+#16 30.34  56100K .......... .......... .......... .......... .......... 84% 87.9M 0s
+#16 30.34  56150K .......... .......... .......... .......... .......... 84% 64.6M 0s
+#16 30.34  56200K .......... .......... .......... .......... .......... 84% 86.7M 0s
+#16 30.34  56250K .......... .......... .......... .......... .......... 84%  250M 0s
+#16 30.34  56300K .......... .......... .......... .......... .......... 84%  484M 0s
+#16 30.34  56350K .......... .......... .......... .......... .......... 84%  515M 0s
+#16 30.34  56400K .......... .......... .......... .......... .......... 84%  471M 0s
+#16 30.34  56450K .......... .......... .......... .......... .......... 84%  192M 0s
+#16 30.35  56500K .......... .......... .......... .......... .......... 84%  251M 0s
+#16 30.35  56550K .......... .......... .......... .......... .......... 84%  325M 0s
+#16 30.35  56600K .......... .......... .......... .......... .......... 84%  453M 0s
+#16 30.35  56650K .......... .......... .......... .......... .......... 85%  433M 0s
+#16 30.35  56700K .......... .......... .......... .......... .......... 85%  457M 0s
+#16 30.35  56750K .......... .......... .......... .......... .......... 85%  450M 0s
+#16 30.35  56800K .......... .......... .......... .......... .......... 85%  343M 0s
+#16 30.35  56850K .......... .......... .......... .......... .......... 85%  447M 0s
+#16 30.35  56900K .......... .......... .......... .......... .......... 85%  367M 0s
+#16 30.35  56950K .......... .......... .......... .......... .......... 85%  589M 0s
+#16 30.35  57000K .......... .......... .......... .......... .......... 85%  559M 0s
+#16 30.35  57050K .......... .......... .......... .......... .......... 85%  572M 0s
+#16 30.35  57100K .......... .......... .......... .......... .......... 85%  577M 0s
+#16 30.35  57150K .......... .......... .......... .......... .......... 85%  439M 0s
+#16 30.35  57200K .......... .......... .......... .......... .......... 85%  598M 0s
+#16 30.35  57250K .......... .......... .......... .......... .......... 85%  565M 0s
+#16 30.35  57300K .......... .......... .......... .......... .......... 85%  587M 0s
+#16 30.35  57350K .......... .......... .......... .......... .......... 86%  579M 0s
+#16 30.35  57400K .......... .......... .......... .......... .......... 86%  570M 0s
+#16 30.35  57450K .......... .......... .......... .......... .......... 86%  462M 0s
+[2026-12-29T12:16:01.610Z] 
+#16 30.35  57500K .......... .......... .......... .......... .......... 86%  463M 0s
+#16 30.35  57550K .......... .......... .......... .......... .......... 86%  395M 0s
+#16 30.35  57600K .......... .......... .......... .......... .......... 86%  593M 0s
+#16 30.35  57650K .......... .......... .......... .......... .......... 86%  570M 0s
+#16 30.35  57700K .......... .......... .......... .......... .......... 86%  568M 0s
+#16 30.35  57750K .......... .......... .......... .......... .......... 86%  577M 0s
+#16 30.35  57800K .......... .......... .......... .......... .......... 86%  549M 0s
+#16 30.35  57850K .......... .......... .......... .......... .......... 86%  438M 0s
+#16 30.35  57900K .......... .......... .......... .......... .......... 86%  588M 0s
+#16 30.35  57950K .......... .......... .......... .......... .......... 86%  435M 0s
+#16 30.35  58000K .......... .......... .......... .......... .......... 87% 89.7M 0s
+#16 30.35  58050K .......... .......... .......... .......... .......... 87% 87.6M 0s
+#16 30.35  58100K .......... .......... .......... .......... .......... 87%  116M 0s
+#16 30.35  58150K .......... .......... .......... .......... .......... 87%  127M 0s
+#16 30.35  58200K .......... .......... .......... .......... .......... 87%  185M 0s
+#16 30.35  58250K .......... .......... .......... .......... .......... 87%  264M 0s
+#16 30.35  58300K .......... .......... .......... .......... .......... 87%  311M 0s
+#16 30.35  58350K .......... .......... .......... .......... .......... 87%  485M 0s
+#16 30.35  58400K .......... .......... .......... .......... .......... 87%  422M 0s
+#16 30.35  58450K .......... .......... .......... .......... .......... 87%  426M 0s
+#16 30.35  58500K .......... .......... .......... .......... .......... 87%  187M 0s
+#16 30.35  58550K .......... .......... .......... .......... .......... 87%  525M 0s
+#16 30.35  58600K .......... .......... .......... .......... .......... 87%  577M 0s
+#16 30.35  58650K .......... .......... .......... .......... .......... 88%  592M 0s
+#16 30.35  58700K .......... .......... .......... .......... .......... 88%  548M 0s
+#16 30.35  58750K .......... .......... .......... .......... .......... 88%  599M 0s
+#16 30.35  58800K .......... .......... .......... .......... .......... 88%  601M 0s
+#16 30.35  58850K .......... .......... .......... .......... .......... 88%  569M 0s
+#16 30.35  58900K .......... .......... .......... .......... .......... 88%  458M 0s
+#16 30.35  58950K .......... .......... .......... .......... .......... 88%  594M 0s
+#16 30.35  59000K .......... .......... .......... .......... .......... 88%  528M 0s
+#16 30.35  59050K .......... .......... .......... .......... .......... 88%  129M 0s
+#16 30.35  59100K .......... .......... .......... .......... .......... 88%  106M 0s
+#16 30.35  59150K .......... .......... .......... .......... .......... 88%  488M 0s
+#16 30.35  59200K .......... .......... .......... .......... .......... 88%  321M 0s
+#16 30.35  59250K .......... .......... .......... .......... .......... 88%  280M 0s
+#16 30.35  59300K .......... .......... .......... .......... .......... 88%  210M 0s
+#16 30.35  59350K .......... .......... .......... .......... .......... 89%  515M 0s
+#16 30.35  59400K .......... .......... .......... .......... .......... 89%  574M 0s
+#16 30.35  59450K .......... .......... .......... .......... .......... 89%  592M 0s
+#16 30.35  59500K .......... .......... .......... .......... .......... 89%  463M 0s
+#16 30.35  59550K .......... .......... .......... .......... .......... 89%  614M 0s
+#16 30.35  59600K .......... .......... .......... .......... .......... 89%  193M 0s
+#16 30.35  59650K .......... .......... .......... .......... .......... 89%  141M 0s
+#16 30.35  59700K .......... .......... .......... .......... .......... 89%  454M 0s
+#16 30.35  59750K .......... .......... .......... .......... .......... 89%  442M 0s
+#16 30.36  59800K .......... .......... .......... .......... .......... 89%  225M 0s
+#16 30.36  59850K .......... .......... .......... .......... .......... 89%  396M 0s
+#16 30.36  59900K .......... .......... .......... .......... .......... 89%  567M 0s
+#16 30.36  59950K .......... .......... .......... .......... .......... 89%  604M 0s
+#16 30.36  60000K .......... .......... .......... .......... .......... 90%  598M 0s
+
+[2026-12-29T12:16:01.610Z] #16 30.36  60050K .......... .......... .......... .......... .......... 90%  628M 0s
+#16 30.36  60100K .......... .......... .......... .......... .......... 90%  598M 0s
+#16 30.36  60150K .......... .......... .......... .......... .......... 90%  428M 0s
+#16 30.36  60200K .......... .......... .......... .......... .......... 90%  581M 0s
+#16 30.36  60250K .......... .......... .......... .......... .......... 90%  599M 0s
+#16 30.36  60300K .......... .......... .......... .......... .......... 90%  584M 0s
+#16 30.36  60350K .......... .......... .......... .......... .......... 90%  587M 0s
+#16 30.36  60400K .......... .......... .......... .......... .......... 90%  184M 0s
+#16 30.36  60450K .......... .......... .......... .......... .......... 90% 78.7M 0s
+#16 30.36  60500K .......... .......... .......... .......... .......... 90%  425M 0s
+#16 30.36  60550K .......... .......... .......... .......... .......... 90%  356M 0s
+#16 30.36  60600K .......... .......... .......... .......... .......... 90%  401M 0s
+#16 30.36  60650K .......... .......... .......... .......... .......... 91%  376M 0s
+#16 30.36  60700K .......... .......... .......... .......... .......... 91% 88.0M 0s
+#16 30.36  60750K .......... .......... .......... .......... .......... 91%  203M 0s
+#16 30.36  60800K .......... .......... .......... .......... .......... 91%  577M 0s
+#16 30.36  60850K .......... .......... .......... .......... .......... 91%  566M 0s
+#16 30.36  60900K .......... .......... .......... .......... .......... 91%  457M 0s
+#16 30.36  60950K .......... .......... .......... .......... .......... 91%  602M 0s
+#16 30.36  61000K .......... .......... .......... .......... .......... 91%  597M 0s
+#16 30.36  61050K .......... .......... .......... .......... .......... 91%  578M 0s
+#16 30.36  61100K .......... .......... .......... .......... .......... 91%  584M 0s
+#16 30.36  61150K .......... .......... .......... .......... .......... 91%  461M 0s
+#16 30.36  61200K .......... .......... .......... .......... .......... 91%  531M 0s
+#16 30.36  61250K .......... .......... .......... .......... .......... 91%  412M 0s
+#16 30.36  61300K .......... .......... .......... .......... .......... 91%  130M 0s
+#16 30.36  61350K .......... .......... .......... .......... .......... 92% 87.5M 0s
+#16 30.36  61400K .......... .......... .......... .......... .......... 92%  369M 0s
+#16 30.36  61450K .......... .......... .......... .......... .......... 92%  466M 0s
+#16 30.36  61500K .......... .......... .......... .......... .......... 92%  394M 0s
+#16 30.36  61550K .......... .......... .......... .......... .......... 92%  326M 0s
+#16 30.36  61600K .......... .......... .......... .......... .......... 92%  280M 0s
+#16 30.36  61650K .......... .......... .......... .......... .......... 92%  390M 0s
+#16 30.36  61700K .......... .......... .......... .......... .......... 92%  309M 0s
+#16 30.36  61750K .......... .......... .......... .......... .......... 92%  389M 0s
+#16 30.36  61800K .......... .......... .......... .......... .......... 92%  322M 0s
+[2026-12-29T12:16:01.610Z] 
+#16 30.36  61850K .......... .......... .......... .......... .......... 92%  438M 0s
+#16 30.36  61900K .......... .......... .......... .......... .......... 92%  466M 0s
+#16 30.36  61950K .......... .......... .......... .......... .......... 92%  470M 0s
+#16 30.36  62000K .......... .......... .......... .......... .......... 93%  475M 0s
+#16 30.36  62050K .......... .......... .......... .......... .......... 93%  425M 0s
+#16 30.36  62100K .......... .......... .......... .......... .......... 93%  387M 0s
+#16 30.36  62150K .......... .......... .......... .......... .......... 93%  370M 0s
+#16 30.36  62200K .......... .......... .......... .......... .......... 93%  447M 0s
+#16 30.36  62250K .......... .......... .......... .......... .......... 93%  363M 0s
+#16 30.36  62300K .......... .......... .......... .......... .......... 93%  412M 0s
+#16 30.36  62350K .......... .......... .......... .......... .......... 93%  598M 0s
+#16 30.36  62400K .......... .......... .......... .......... .......... 93%  628M 0s
+#16 30.36  62450K .......... .......... .......... .......... .......... 93%  595M 0s
+#16 30.36  62500K .......... .......... .......... .......... .......... 93%  599M 0s
+#16 30.36  62550K .......... .......... .......... .......... .......... 93%  435M 0s
+#16 30.36  62600K .......... .......... .......... .......... .......... 93%  599M 0s
+#16 30.36  62650K .......... .......... .......... .......... .......... 94%  429M 0s
+#16 30.36  62700K .......... .......... .......... .......... .......... 94%  442M 0s
+#16 30.36  62750K .......... .......... .......... .......... .......... 94%  118M 0s
+#16 30.36  62800K .......... .......... .......... .......... .......... 94%  321M 0s
+#16 30.36  62850K .......... .......... .......... .......... .......... 94%  169M 0s
+#16 30.36  62900K .......... .......... .......... .......... .......... 94%  415M 0s
+[2026-12-29T12:16:01.610Z] 
+#16 30.36  62950K .......... .......... .......... .......... .......... 94%  306M 0s
+#16 30.36  63000K .......... .......... .......... .......... .......... 94%  258M 0s
+#16 30.37  63050K .......... .......... .......... .......... .......... 94%  432M 0s
+#16 30.37  63100K .......... .......... .......... .......... .......... 94%  603M 0s
+#16 30.37  63150K .......... .......... .......... .......... .......... 94%  576M 0s
+#16 30.37  63200K .......... .......... .......... .......... .......... 94%  605M 0s
+#16 30.37  63250K .......... .......... .......... .......... .......... 94%  495M 0s
+#16 30.37  63300K .......... .......... .......... .......... .......... 94%  449M 0s
+#16 30.37  63350K .......... .......... .......... .......... .......... 95%  327M 0s
+#16 30.37  63400K .......... .......... .......... .......... .......... 95%  344M 0s
+#16 30.37  63450K .......... .......... .......... .......... .......... 95%  407M 0s
+#16 30.37  63500K .......... .......... .......... .......... .......... 95%  269M 0s
+#16 30.37  63550K .......... .......... .......... .......... .......... 95%  404M 0s
+#16 30.37  63600K .......... .......... .......... .......... .......... 95%  344M 0s
+#16 30.37  63650K .......... .......... .......... .......... .......... 95%  337M 0s
+#16 30.37  63700K .......... .......... .......... .......... .......... 95%  417M 0s
+
+[2026-12-29T12:16:01.610Z] #16 30.37  63750K .......... .......... .......... .......... .......... 95%  286M 0s
+#16 30.37  63800K .......... .......... .......... .......... .......... 95%  424M 0s
+#16 30.37  63850K .......... .......... .......... .......... .......... 95%  432M 0s
+#16 30.37  63900K .......... .......... .......... .......... .......... 95%  425M 0s
+#16 30.37  63950K .......... .......... .......... .......... .......... 95%  309M 0s
+#16 30.37  64000K .......... .......... .......... .......... .......... 96%  433M 0s
+#16 30.37  64050K .......... .......... .......... .......... .......... 96%  367M 0s
+#16 30.37  64100K .......... .......... .......... .......... .......... 96%  424M 0s
+#16 30.37  64150K .......... .......... .......... .......... .......... 96%  397M 0s
+#16 30.37  64200K .......... .......... .......... .......... .......... 96%  403M 0s
+#16 30.37  64250K .......... .......... .......... .......... .......... 96%  551M 0s
+#16 30.37  64300K .......... .......... .......... .......... .......... 96%  448M 0s
+#16 30.37  64350K .......... .......... .......... .......... .......... 96%  607M 0s
+[2026-12-29T12:16:01.610Z] 
+#16 30.37  64400K .......... .......... .......... .......... .......... 96%  600M 0s
+#16 30.37  64450K .......... .......... .......... .......... .......... 96%  596M 0s
+#16 30.37  64500K .......... .......... .......... .......... .......... 96%  608M 0s
+#16 30.37  64550K .......... .......... .......... .......... .......... 96%  397M 0s
+#16 30.37  64600K .......... .......... .......... .......... .......... 96%  469M 0s
+#16 30.37  64650K .......... .......... .......... .......... .......... 97%  523M 0s
+#16 30.37  64700K .......... .......... .......... .......... .......... 97%  509M 0s
+#16 30.37  64750K .......... .......... .......... .......... .......... 97%  127M 0s
+#16 30.37  64800K .......... .......... .......... .......... .......... 97%  105M 0s
+#16 30.37  64850K .......... .......... .......... .......... .......... 97% 96.5M 0s
+#16 30.37  64900K .......... .......... .......... .......... .......... 97%  186M 0s
+[2026-12-29T12:16:01.610Z] 
+#16 30.37  64950K .......... .......... .......... .......... .......... 97%  252M 0s
+#16 30.37  65000K .......... .......... .......... .......... .......... 97%  190M 0s
+#16 30.37  65050K .......... .......... .......... .......... .......... 97%  458M 0s
+#16 30.37  65100K .......... .......... .......... .......... .......... 97%  612M 0s
+#16 30.37  65150K .......... .......... .......... .......... .......... 97%  610M 0s
+#16 30.37  65200K .......... .......... .......... .......... .......... 97%  614M 0s
+#16 30.37  65250K .......... .......... .......... .......... .......... 97%  594M 0s
+#16 30.37  65300K .......... .......... .......... .......... .......... 97%  423M 0s
+#16 30.37  65350K .......... .......... .......... .......... .......... 98%  181M 0s
+#16 30.37  65400K .......... .......... .......... .......... .......... 98%  362M 0s
+
+[2026-12-29T12:16:01.610Z] #16 30.37  65450K .......... .......... .......... .......... .......... 98%  404M 0s
+#16 30.37  65500K .......... .......... .......... .......... .......... 98%  219M 0s
+#16 30.37  65550K .......... .......... .......... .......... .......... 98%  281M 0s
+#16 30.37  65600K .......... .......... .......... .......... .......... 98%  106M 0s
+#16 30.37  65650K .......... .......... .......... .......... .......... 98%  131M 0s
+#16 30.37  65700K .......... .......... .......... .......... .......... 98%  547M 0s
+#16 30.37  65750K .......... .......... .......... .......... .......... 98%  584M 0s
+#16 30.37  65800K .......... .......... .......... .......... .......... 98%  491M 0s
+#16 30.37  65850K .......... .......... .......... .......... .......... 98%  330M 0s
+#16 30.37  65900K .......... .......... .......... .......... .......... 98%  425M 0s
+[2026-12-29T12:16:01.610Z] 
+#16 30.37  65950K .......... .......... .......... .......... .......... 98%  417M 0s
+#16 30.37  66000K .......... .......... .......... .......... .......... 99%  440M 0s
+#16 30.37  66050K .......... .......... .......... .......... .......... 99%  415M 0s
+#16 30.37  66100K .......... .......... .......... .......... .......... 99%  462M 0s
+#16 30.37  66150K .......... .......... .......... .......... .......... 99%  226M 0s
+#16 30.37  66200K .......... .......... .......... .......... .......... 99%  438M 0s
+#16 30.37  66250K .......... .......... .......... .......... .......... 99%  138M 0s
+#16 30.38  66300K .......... .......... .......... .......... .......... 99%  537M 0s
+#16 30.38  66350K .......... .......... .......... .......... .......... 99%  575M 0s
+
+[2026-12-29T12:16:01.610Z] #16 30.38  66400K .......... .......... .......... .......... .......... 99%  467M 0s
+#16 30.38  66450K .......... .......... .......... .......... .......... 99%  608M 0s
+#16 30.38  66500K .......... .......... .......... .......... .......... 99%  595M 0s
+#16 30.38  66550K .......... .......... .......... .......... .......... 99%  601M 0s
+#16 30.38  66600K .......... .......... .......... .......... .......... 99%  496M 0s
+#16 30.38  66650K .......... .......... .......... .......... ......    100%  115M=0.3s
+#16 30.38 
+#16 30.38 2026-12-29 12:16:01 (242 MB/s) - 'buildx-v0.39.1.linux-amd64' saved [68296864/68296864]
+#16 30.38 
+
+[2026-12-29T12:16:01.833Z] #16 30.75 docker-in-docker-debian script has completed!
+
+[2026-12-29T12:16:03.473Z] #16 DONE 32.4s
+
+[2026-12-29T12:16:03.577Z] 
+#17 [dev_containers_target_stage 6/8] RUN --mount=type=bind,from=dev_containers_feature_content_source,source=github-cli_1,target=/tmp/build-features-src/github-cli_1     cp -ar /tmp/build-features-src/github-cli_1 /tmp/dev-container-features  && chmod -R 0755 /tmp/dev-container-features/github-cli_1  && cd /tmp/dev-container-features/github-cli_1  && chmod +x ./devcontainer-features-install.sh  && ./devcontainer-features-install.sh  && rm -rf /tmp/dev-container-features/github-cli_1
+#17 0.103 ===========================================================================
+#17 0.103 Feature       : GitHub CLI
+#17 0.103 Description   : Installs the GitHub CLI. Auto-detects latest version and installs needed dependencies.
+#17 0.103 Id            : ghcr.io/devcontainers/features/github-cli
+#17 0.103 Version       : 1.1.3
+#17 0.103 Documentation : https://github.com/devcontainers/features/tree/main/src/github-cli
+#17 0.103 Options       :
+#17 0.103     VERSION="latest"
+#17 0.103     INSTALLDIRECTLYFROMGITHUBRELEASE="true"
+#17 0.103     EXTENSIONS=""
+#17 0.103 ===========================================================================
+[2026-12-29T12:16:03.577Z] 
+
+[2026-12-29T12:16:03.735Z] #17 0.111 Downloading github CLI...
+
+[2026-12-29T12:16:03.782Z] #17 0.309 CLI_VERSION=2.108.0
+
+[2026-12-29T12:16:03.934Z] #17 0.310 /tmp/ghcli /tmp/dev-container-features/github-cli_1
+
+[2026-12-29T12:16:04.147Z] #17 0.673 
+#17 0.673      0K .
+[2026-12-29T12:16:04.381Z] ....... ......                    100%  120M=0.1s
+#17 0.732 
+#17 0.744 Selecting previously unselected package gh.
+#17 0.755 (Reading database ... 20880 files and directories currently installed.)
+#17 0.756 Preparing to unpack .../gh_2.108.0_linux_amd64.deb ...
+#17 0.757 Unpacking gh (2.108.0) ...
+
+[2026-12-29T12:16:04.391Z] #17 0.917 Setting up gh (2.108.0) ...
+
+[2026-12-29T12:16:04.599Z] #17 0.919 Processing triggers for man-db (2.12.0-4build2) ...
+#17 0.975 /tmp/dev-container-features/github-cli_1
+
+[2026-12-29T12:16:04.693Z] #17 DONE 1.2s
+
+[2026-12-29T12:16:04.795Z] 
+#18 [dev_containers_target_stage 7/8] RUN --mount=type=bind,from=dev_containers_feature_content_source,source=kubectl-helm-minikube_2,target=/tmp/build-features-src/kubectl-helm-minikube_2     cp -ar /tmp/build-features-src/kubectl-helm-minikube_2 /tmp/dev-container-features  && chmod -R 0755 /tmp/dev-container-features/kubectl-helm-minikube_2  && cd /tmp/dev-container-features/kubectl-helm-minikube_2  && chmod +x ./devcontainer-features-install.sh  && ./devcontainer-features-install.sh  && rm -rf /tmp/dev-container-features/kubectl-helm-minikube_2
+#18 0.095 ===========================================================================
+#18 0.095 Feature       : Kubectl, Helm, and Minikube
+#18 0.095 Description   : Installs latest version of kubectl, Helm, and optionally minikube. Auto-detects latest versions and installs needed dependencies.
+#18 0.095 Id            : ghcr.io/devcontainers/features/kubectl-helm-minikube
+#18 0.095 Version       : 1.3.2
+#18 0.095 Documentation : https://github.com/devcontainers/features/tree/main/src/kubectl-helm-minikube
+
+[2026-12-29T12:16:04.795Z] #18 0.095 Options       :
+#18 0.095     VERSION="1.37.0"
+#18 0.095     HELM="latest"
+#18 0.095     MINIKUBE="none"
+#18 0.095     KUBECTLFALLBACKVERSION="v1.35.1"
+#18 0.095 ===========================================================================
+
+[2026-12-29T12:16:04.956Z] #18 0.105 Downloading kubectl...
+#18 0.106 KUBECTL_VERSION=1.37.0
+
+[2026-12-29T12:16:05.277Z] #18 0.577 /usr/local/bin/kubectl: OK
+
+[2026-12-29T12:16:05.789Z] #18 1.089 Downloading Helm...
+
+[2026-12-29T12:16:06.002Z] #18 1.302 HELM_VERSION=4.3.3
+
+[2026-12-29T12:16:11.933Z] #18 7.233 (*) Keyserver hkp://keyserver.pgp.com is not reachable.
+[2026-12-29T12:16:11.933Z] 
+
+[2026-12-29T12:16:13.046Z] #18 8.346 /tmp/helm/helm-v4.3.3-linux-amd64.tar.gz: OK
+
+[2026-12-29T12:16:13.446Z] #18 8.746 
+#18 8.746 Done!
+
+[2026-12-29T12:16:14.158Z] #18 DONE 9.5s
+
+[2026-12-29T12:16:14.264Z] 
+#19 [dev_containers_target_stage 8/8] RUN --mount=type=bind,from=dev_containers_feature_content_source,source=terraform_3,target=/tmp/build-features-src/terraform_3     cp -ar /tmp/build-features-src/terraform_3 /tmp/dev-container-features  && chmod -R 0755 /tmp/dev-container-features/terraform_3  && cd /tmp/dev-container-features/terraform_3  && chmod +x ./devcontainer-features-install.sh  && ./devcontainer-features-install.sh  && rm -rf /tmp/dev-container-features/terraform_3
+#19 0.095 ===========================================================================
+#19 0.095 Feature       : Terraform, tflint, and TFGrunt
+#19 0.095 Description   : Installs the Terraform CLI and optionally TFLint and Terragrunt. Auto-detects latest version and installs needed dependencies.
+#19 0.095 Id            : ghcr.io/devcontainers/features/terraform
+#19 0.095 Version       : 1.5.1
+#19 0.095 Documentation : https://github.com/devcontainers/features/tree/main/src/terraform
+#19 0.095 Options       :
+#19 0.095     VERSION="1.17.3"
+#19 0.095     TFLINT="none"
+#19 0.095     TERRAGRUNT="none"
+#19 0.095     INSTALLSENTINEL="false"
+#19 0.095     INSTALLTFSEC="false"
+#19 0.095     INSTALLTERRAFORMDOCS="false"
+#19 0.095     TERRAFORMDOCSVERSION="latest"
+#19 0.095     HTTPPROXY=""
+#19 0.095     CUSTOMDOWNLOADSERVER=""
+#19 0.095 ===========================================================================
+#19 0.106 find: '/var/lib/apt/lists/*': No such file or directory
+
+[2026-12-29T12:16:14.375Z] #19 0.106 Running apt-get update...
+#19 0.216 Get:1 https://packages.microsoft.com/repos/microsoft-ubuntu-noble-prod noble InRelease [3600 B]
+
+[2026-12-29T12:16:14.515Z] #19 0.263 Get:2 https://packages.microsoft.com/repos/microsoft-ubuntu-noble-prod noble/main all Packages [640 B]
+#19 0.274 Get:3 https://packages.microsoft.com/repos/microsoft-ubuntu-noble-prod noble/main amd64 Packages [1025 kB]
+#19 0.357 Get:4 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+
+[2026-12-29T12:16:14.758Z] #19 0.449 Get:5 http://archive.ubuntu.com/ubuntu noble InRelease [256 kB]
+
+[2026-12-29T12:16:14.774Z] #19 0.615 Get:6 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2447 kB]
+
+[2026-12-29T12:16:15.054Z] #19 0.895 Get:7 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1623 kB]
+
+[2026-12-29T12:16:15.227Z] #19 0.917 Get:8 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [68.4 kB]
+#19 0.918 Get:9 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1639 kB]
+
+[2026-12-29T12:16:15.422Z] #19 1.264 Get:10 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+
+[2026-12-29T12:16:15.623Z] #19 1.464 Get:11 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+
+[2026-12-29T12:16:15.824Z] #19 1.665 Get:12 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages [1808 kB]
+
+[2026-12-29T12:16:16.293Z] #19 2.134 Get:13 http://archive.ubuntu.com/ubuntu noble/restricted amd64 Packages [117 kB]
+
+[2026-12-29T12:16:16.484Z] #19 2.146 Get:14 http://archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages [331 kB]
+#19 2.175 Get:15 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages [19.3 MB]
+
+[2026-12-29T12:16:17.431Z] #19 3.273 Get:16 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1973 kB]
+
+[2026-12-29T12:16:17.590Z] #19 3.281 Get:17 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2655 kB]
+
+[2026-12-29T12:16:17.599Z] #19 3.441 Get:18 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2239 kB]
+
+[2026-12-29T12:16:17.736Z] #19 3.578 Get:19 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [61.4 kB]
+
+[2026-12-29T12:16:17.888Z] #19 3.579 Get:20 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [669 B]
+#19 3.579 Get:21 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [78.2 kB]
+#19 3.579 Get:22 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [40.8 kB]
+
+[2026-12-29T12:16:18.063Z] #19 3.905 Fetched 36.1 MB in 4s (9560 kB/s)
+#19 3.905 Reading package lists...
+[2026-12-29T12:16:18.799Z] 
+
+[2026-12-29T12:16:18.969Z] #19 4.660 Reading package lists...
+[2026-12-29T12:16:19.521Z] 
+
+[2026-12-29T12:16:19.684Z] #19 5.375 Building dependency tree...
+[2026-12-29T12:16:19.753Z] 
+#19 5.594 Reading state information...
+[2026-12-29T12:16:19.903Z] 
+
+[2026-12-29T12:16:19.920Z] #19 5.762 curl is already the newest version (8.5.0-2ubuntu10.18).
+#19 5.762 ca-certificates is already the newest version (20261130ubuntu0.24.04.1).
+#19 5.762 gnupg2 is already the newest version (2.4.4-2ubuntu17.7).
+#19 5.762 dirmngr is already the newest version (2.4.4-2ubuntu17.7).
+#19 5.762 unzip is already the newest version (6.0-28ubuntu4.1).
+#19 5.762 The following additional packages will be installed:
+
+[2026-12-29T12:16:20.108Z] #19 5.763   bind9-dnsutils bind9-host bind9-libs libjson-c5 liblmdb0 libmaxminddb0
+#19 5.763   libuv1t64
+#19 5.764 Suggested packages:
+#19 5.764   mmdb-bin
+#19 5.795 The following NEW packages will be installed:
+#19 5.796   bind9-dnsutils bind9-host bind9-libs dnsutils libjson-c5 liblmdb0
+#19 5.797   libmaxminddb0 libuv1t64
+#19 5.798 The following packages will be upgraded:
+#19 5.799   coreutils
+
+[2026-12-29T12:16:20.225Z] #19 6.067 1 upgraded, 8 newly installed, 0 to remove and 128 not upgraded.
+#19 6.067 Need to get 3092 kB of archives.
+#19 6.067 After this operation, 4820 kB of additional disk space will be used.
+#19 6.067 Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 coreutils amd64 9.4-3ubuntu6.3 [1413 kB]
+
+[2026-12-29T12:16:21.166Z] #19 7.008 Get:2 http://archive.ubuntu.com/ubuntu noble/main amd64 libjson-c5 amd64 0.17-1build1 [35.3 kB]
+
+[2026-12-29T12:16:21.285Z] #19 7.009 Get:3 http://archive.ubuntu.com/ubuntu noble/main amd64 libuv1t64 amd64 1.48.0-1.1build1 [97.3 kB]
+#19 7.015 Get:4 http://archive.ubuntu.com/ubuntu noble/main amd64 liblmdb0 amd64 0.9.31-1build1 [48.1 kB]
+#19 7.018 Get:5 http://archive.ubuntu.com/ubuntu noble/main amd64 libmaxminddb0 amd64 1.9.1-1build1 [24.4 kB]
+#19 7.018 Get:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 bind9-libs amd64 1:9.18.39-0ubuntu0.24.04.9 [1263 kB]
+#19 7.127 Get:7 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 bind9-host amd64 1:9.18.39-0ubuntu0.24.04.9 [50.5 kB]
+
+[2026-12-29T12:16:21.447Z] #19 7.129 Get:8 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 bind9-dnsutils amd64 1:9.18.39-0ubuntu0.24.04.9 [156 kB]
+#19 7.138 Get:9 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 dnsutils all 1:9.18.39-0ubuntu0.24.04.9 [3684 B]
+
+[2026-12-29T12:16:22.157Z] #19 7.999 Fetched 3092 kB in 1s (2334 kB/s)
+
+[2026-12-29T12:16:22.328Z] #19 8.011 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 21130 files and directories currently installed.)
+#19 8.021 Preparing to unpack .../coreutils_9.4-3ubuntu6.3_amd64.deb ...
+#19 8.023 Unpacking coreutils (9.4-3ubuntu6.3) over (9.4-3ubuntu6.1) ...
+#19 8.169 Setting up coreutils (9.4-3ubuntu6.3) ...
+
+[2026-12-29T12:16:22.438Z] #19 8.188 Selecting previously unselected package libjson-c5:amd64.
+#19 8.188 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 21130 files and directories currently installed.)
+#19 8.197 Preparing to unpack .../0-libjson-c5_0.17-1build1_amd64.deb ...
+#19 8.199 Unpacking libjson-c5:amd64 (0.17-1build1) ...
+#19 8.212 Selecting previously unselected package libuv1t64:amd64.
+#19 8.214 Preparing to unpack .../1-libuv1t64_1.48.0-1.1build1_amd64.deb ...
+#19 8.215 Unpacking libuv1t64:amd64 (1.48.0-1.1build1) ...
+#19 8.227 Selecting previously unselected package liblmdb0:amd64.
+#19 8.229 Preparing to unpack .../2-liblmdb0_0.9.31-1build1_amd64.deb ...
+#19 8.229 Unpacking liblmdb0:amd64 (0.9.31-1build1) ...
+#19 8.241 Selecting previously unselected package libmaxminddb0:amd64.
+#19 8.242 Preparing to unpack .../3-libmaxminddb0_1.9.1-1build1_amd64.deb ...
+
+[2026-12-29T12:16:22.438Z] #19 8.243 Unpacking libmaxminddb0:amd64 (1.9.1-1build1) ...
+#19 8.255 Selecting previously unselected package bind9-libs:amd64.
+#19 8.256 Preparing to unpack .../4-bind9-libs_1%3a9.18.39-0ubuntu0.24.04.9_amd64.deb ...
+#19 8.257 Unpacking bind9-libs:amd64 (1:9.18.39-0ubuntu0.24.04.9) ...
+#19 8.280 Selecting previously unselected package bind9-host.
+
+[2026-12-29T12:16:22.568Z] #19 8.282 Preparing to unpack .../5-bind9-host_1%3a9.18.39-0ubuntu0.24.04.9_amd64.deb ...
+#19 8.282 Unpacking bind9-host (1:9.18.39-0ubuntu0.24.04.9) ...
+#19 8.293 Selecting previously unselected package bind9-dnsutils.
+#19 8.295 Preparing to unpack .../6-bind9-dnsutils_1%3a9.18.39-0ubuntu0.24.04.9_amd64.deb ...
+#19 8.295 Unpacking bind9-dnsutils (1:9.18.39-0ubuntu0.24.04.9) ...
+#19 8.308 Selecting previously unselected package dnsutils.
+#19 8.310 Preparing to unpack .../7-dnsutils_1%3a9.18.39-0ubuntu0.24.04.9_all.deb ...
+#19 8.310 Unpacking dnsutils (1:9.18.39-0ubuntu0.24.04.9) ...
+#19 8.330 Setting up liblmdb0:amd64 (0.9.31-1build1) ...
+#19 8.331 Setting up libmaxminddb0:amd64 (1.9.1-1build1) ...
+#19 8.333 Setting up libuv1t64:amd64 (1.48.0-1.1build1) ...
+
+[2026-12-29T12:16:22.568Z] #19 8.335 Setting up libjson-c5:amd64 (0.17-1build1) ...
+#19 8.336 Setting up bind9-libs:amd64 (1:9.18.39-0ubuntu0.24.04.9) ...
+#19 8.338 Setting up bind9-host (1:9.18.39-0ubuntu0.24.04.9) ...
+#19 8.339 Setting up bind9-dnsutils (1:9.18.39-0ubuntu0.24.04.9) ...
+#19 8.341 Setting up dnsutils (1:9.18.39-0ubuntu0.24.04.9) ...
+#19 8.342 Processing triggers for libc-bin (2.39-0ubuntu8.6) ...
+#19 8.353 Processing triggers for man-db (2.12.0-4build2) ...
+#19 8.409 TERRAFORM_VERSION=1.17.3
+
+[2026-12-29T12:16:22.720Z] #19 8.411 Downloading terraform...
+
+[2026-12-29T12:16:22.853Z] #19 8.695 (*) Ubuntu Noble detected - attempting GPG verification with fallback...
+
+[2026-12-29T12:16:23.007Z] #19 8.697 (*) Ubuntu Noble detected, using Keybase for HashiCorp GPG key import....
+#19 8.699 gpg: keybox '/tmp/tmp-gnupg/pubring.kbx' created
+
+[2026-12-29T12:16:23.016Z] #19 8.858 gpg: /tmp/tmp-gnupg/trustdb.gpg: trustdb created
+
+[2026-12-29T12:16:23.171Z] #19 8.859 gpg: key 34365D9472D7468F: public key "HashiCorp Security (hashicorp.com/security) <security@hashicorp.com>" imported
+#19 8.862 gpg: Total number processed: 1
+#19 8.862 gpg:               imported: 1
+
+[2026-12-29T12:16:23.220Z] #19 9.061 gpg: Signature made Wed Dec  2 13:18:39 2026 UTC
+[2026-12-29T12:16:23.220Z] 
+#19 9.061 gpg:                using RSA key 374EC75B485913604A831CC7C820C6D5CD27AB87
+
+[2026-12-29T12:16:23.396Z] #19 9.062 gpg: Good signature from "HashiCorp Security (hashicorp.com/security) <security@hashicorp.com>" [unknown]
+#19 9.062 gpg: WARNING: This key is not certified with a trusted signature!
+#19 9.062 gpg:          There is no indication that the signature belongs to the owner.
+#19 9.062 Primary key fingerprint: C874 011F 0AB4 0511 0D02  1055 3436 5D94 72D7 468F
+#19 9.062      Subkey fingerprint: 374E C75B 4859 1360 4A83  1CC7 C820 C6D5 CD27 AB87
+#19 9.086 terraform_1.17.3_linux_amd64.zip: OK
+#19 9.087 Archive:  terraform_1.17.3_linux_amd64.zip
+#19 9.087   inflating: LICENSE.txt             
+#19 9.088   inflating: terraform               
+[2026-12-29T12:16:23.838Z] 
+
+[2026-12-29T12:16:24.007Z] #19 9.699 Done!
+
+[2026-12-29T12:16:24.502Z] #19 DONE 10.3s
+
+[2026-12-29T12:16:24.653Z] 
+#20 exporting to image
+#20 exporting layers
+
+[2026-12-29T12:16:26.398Z] #20 exporting layers 1.9s done
+
+[2026-12-29T12:16:26.495Z] #20 preparing layers for inline cache done
+#20 writing image sha256:324cc13f44d2cd754e8cecfdeb8d192d1cdc72e216ffba25ec9ae47c8d3028a9 done
+#20 naming to docker.io/library/vsc-field-service-production-c077d836703eadad7bb499d9524e13af8153e99bce4cdc929b046accee61b8f3-features done
+#20 DONE 1.9s
+
+[2026-12-29T12:16:28.049Z] Start: Run: docker run --sig-proxy=false -a STDOUT -a STDERR --mount type=bind,source=/home/runner/work/field-service-production/field-service-production,target=/workspaces/field-service-production --mount type=volume,src=dind-var-lib-docker-0n15q1jsl4hcnm98b6ohbbcdj1btmp5qv3nq62ejcjigjr2l0pgl,dst=/var/lib/docker --mount type=volume,src=minikube-config,dst=/home/vscode/.minikube -l devcontainer.local_folder=/home/runner/work/field-service-production/field-service-production -l devcontainer.config_file=/home/runner/work/field-service-production/field-service-production/.devcontainer/devcontainer.json --privileged --entrypoint /bin/sh vsc-field-service-production-c077d836703eadad7bb499d9524e13af8153e99bce4cdc929b046accee61b8f3-features-uid -c echo Container started
+[2026-12-29T12:16:28.183Z] Container started
+[2026-12-29T12:16:28.204Z] Setting dockerd Azure DNS.
+[2026-12-29T12:16:28.339Z] Running the postStartCommand from devcontainer.json...
+
+
+    0s  1. Get ready
+        $ git switch -c guide-52518397801 && git push -u origin guide-52518397801
+        $ export TF_VAR_revision=guide-52518397801
+Switched to a new branch 'guide-52518397801'
+warning: redirecting to https://github.com/SRIDHARSHINI2030/field-service-production/
+remote: 
+remote: Create a pull request for 'guide-52518397801' on GitHub by visiting:        
+remote:      https://github.com/SRIDHARSHINI2030/field-service-production/pull/new/guide-52518397801        
+remote: 
+To https://github.com/SRIDHARSHINI2030/field-service-production
+ * [new branch]      guide-52518397801 -> guide-52518397801
+branch 'guide-52518397801' set up to track 'origin/guide-52518397801'.
+        $ systems/make.sh live
+        $ systems/backup_now.sh live
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # helm_release.argo_cd will be created
+  + resource "helm_release" "argo_cd" {
+      + atomic                     = false
+      + chart                      = "./../parts/argo-cd"
+      + cleanup_on_fail            = false
+      + create_namespace           = true
+      + dependency_update          = false
+      + disable_crd_hooks          = false
+      + disable_openapi_validation = false
+      + disable_webhooks           = false
+      + force_update               = false
+      + id                         = (known after apply)
+      + lint                       = false
+      + max_history                = 0
+      + metadata                   = (known after apply)
+      + name                       = "argocd"
+      + namespace                  = "argocd"
+      + pass_credentials           = false
+      + recreate_pods              = false
+      + render_subchart_notes      = true
+      + replace                    = false
+      + reset_values               = false
+      + reuse_values               = false
+      + set_wo                     = (write-only attribute)
+      + skip_crds                  = false
+      + status                     = "deployed"
+      + take_ownership             = false
+      + timeout                    = 600
+      + upgrade_install            = false
+      + verify                     = false
+      + version                    = "1.0.0"
+      + wait                       = true
+      + wait_for_jobs              = false
+    }
+
+  # helm_release.start will be created
+  + resource "helm_release" "start" {
+      + atomic                     = false
+      + chart                      = "./start"
+      + cleanup_on_fail            = false
+      + create_namespace           = false
+      + dependency_update          = false
+      + disable_crd_hooks          = false
+      + disable_openapi_validation = false
+      + disable_webhooks           = false
+      + force_update               = false
+      + id                         = (known after apply)
+      + lint                       = false
+      + max_history                = 0
+      + metadata                   = (known after apply)
+      + name                       = "start"
+      + namespace                  = "argocd"
+      + pass_credentials           = false
+      + recreate_pods              = false
+      + render_subchart_notes      = true
+      + replace                    = false
+      + reset_values               = false
+      + reuse_values               = false
+      + set_wo                     = (write-only attribute)
+      + skip_crds                  = false
+      + status                     = "deployed"
+      + take_ownership             = false
+      + timeout                    = 300
+      + upgrade_install            = false
+      + values                     = [
+          + <<-EOT
+                "repository": "https://github.com/SRIDHARSHINI2030/field-service-production.git"
+                "revision": "guide-52518397801"
+                "system": "live"
+            EOT,
+        ]
+      + verify                     = false
+      + version                    = "1.0.0"
+      + wait                       = true
+      + wait_for_jobs              = false
+    }
+
+  # kind_cluster.system will be created
+  + resource "kind_cluster" "system" {
+      + client_certificate     = (known after apply)
+      + client_key             = (known after apply)
+      + cluster_ca_certificate = (known after apply)
+      + completed              = (known after apply)
+      + context_name           = (known after apply)
+      + endpoint               = (known after apply)
+      + id                     = (known after apply)
+      + kubeconfig             = (known after apply)
+      + kubeconfig_path        = "./live.kubeconfig"
+      + name                   = "live"
+      + node_image             = "kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5"
+      + wait_for_ready         = true
+
+      + kind_config {
+          + api_version               = "kind.x-k8s.io/v1alpha4"
+          + containerd_config_patches = []
+          + kind                      = "Cluster"
+
+          + node {
+              + kubeadm_config_patches = [
+                  + <<-EOT
+                        kind: KubeletConfiguration
+                        nodeLeaseDurationSeconds: 20
+                    EOT,
+                  + <<-EOT
+                        kind: ClusterConfiguration
+                        apiServer:
+                          extraArgs:
+                            - {name: runtime-config, value: ""}
+                            - {name: authentication-config, value: /etc/kubernetes/github/authentication.yaml}
+                            # What ran on a lost machine is started somewhere else after 20 seconds and not after five minutes.
+                            - {name: default-unreachable-toleration-seconds, value: "20"}
+                            - {name: default-not-ready-toleration-seconds, value: "20"}
+                          extraVolumes:
+                            - {name: github, hostPath: /etc/kubernetes/github, mountPath: /etc/kubernetes/github, readOnly: true, pathType: Directory}
+                        controllerManager:
+                          extraArgs:
+                            - {name: enable-hostpath-provisioner, value: "true"}
+                            - {name: node-monitor-grace-period, value: 20s}
+                    EOT,
+                ]
+              + role                   = "control-plane"
+
+              + extra_mounts {
+                  + container_path = "/etc/kubernetes/github"
+                  + host_path      = "/workspaces/field-service-production/systems/github"
+                  + read_only      = true
+                }
+
+              + extra_port_mappings {
+                  + container_port = 30080
+                  + host_port      = 8080
+                }
+            }
+          + node {
+              + role = "worker"
+            }
+          + node {
+              + role = "worker"
+            }
+          + node {
+              + role = "worker"
+            }
+        }
+    }
+
+Plan: 3 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + address    = "http://localhost:8080"
+  + kubeconfig = "./live.kubeconfig"
+kind_cluster.system: Creating...
+kind_cluster.system: Still creating... [00m10s elapsed]
+kind_cluster.system: Still creating... [00m20s elapsed]
+kind_cluster.system: Still creating... [00m30s elapsed]
+kind_cluster.system: Still creating... [00m40s elapsed]
+kind_cluster.system: Creation complete after 50s [id=live-kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5]
+helm_release.argo_cd: Creating...
+helm_release.argo_cd: Still creating... [00m10s elapsed]
+helm_release.argo_cd: Still creating... [00m20s elapsed]
+helm_release.argo_cd: Still creating... [00m30s elapsed]
+helm_release.argo_cd: Creation complete after 38s [id=argocd]
+helm_release.start: Creating...
+helm_release.start: Creation complete after 0s [id=start]
+
+Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+address = "http://localhost:8080"
+kubeconfig = "./live.kubeconfig"
+    0s  system - -
+    2s  system OutOfSync Missing
+    4s  system OutOfSync Healthy
+    6s  certificates OutOfSync Missing, dashboard OutOfSync Healthy, database-operator OutOfSync Missing, gateway - -, logs OutOfSync Missing, metrics-server OutOfSync Healthy, monitoring - -, rollouts OutOfSync Missing, system OutOfSync Progressing
+    9s  certificates OutOfSync Healthy, dashboard Synced Progressing, database-operator OutOfSync Missing, gateway OutOfSync Missing, logs OutOfSync Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts OutOfSync Missing, system OutOfSync Progressing
+   14s  certificates OutOfSync Healthy, dashboard Synced Progressing, database-operator OutOfSync Missing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts OutOfSync Missing, system OutOfSync Progressing
+   20s  certificates OutOfSync Progressing, dashboard Synced Progressing, database-operator OutOfSync Missing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts OutOfSync Missing, system OutOfSync Progressing
+   25s  certificates OutOfSync Progressing, dashboard Synced Progressing, database-operator OutOfSync Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts OutOfSync Progressing, system OutOfSync Progressing
+   30s  certificates Synced Progressing, dashboard Synced Progressing, database-operator OutOfSync Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts OutOfSync Progressing, system OutOfSync Progressing
+   34s  certificates Synced Progressing, dashboard Synced Progressing, database-operator OutOfSync Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts Synced Progressing, system OutOfSync Progressing
+   41s  certificates Synced Progressing, dashboard Synced Progressing, database-operator Synced Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts Synced Progressing, system OutOfSync Progressing
+   48s  certificates Synced Progressing, dashboard Synced Progressing, database-operator Synced Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts Synced Healthy, system OutOfSync Progressing
+   52s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Progressing, gateway OutOfSync Missing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts Synced Healthy, system OutOfSync Progressing
+   59s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Progressing, gateway OutOfSync Healthy, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts Synced Healthy, system OutOfSync Progressing
+   61s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Progressing, gateway OutOfSync Progressing, logs Synced Progressing, metrics-server Synced Progressing, monitoring OutOfSync Missing, rollouts Synced Healthy, system OutOfSync Progressing
+   67s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Progressing, logs Synced Progressing, metrics-server Synced Healthy, monitoring OutOfSync Missing, rollouts Synced Healthy, system OutOfSync Progressing
+   78s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Progressing, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+   83s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Progressing, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Progressing, rollouts Synced Healthy, system OutOfSync Progressing
+   85s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Progressing, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Degraded, rollouts Synced Healthy, system OutOfSync Progressing
+   87s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Progressing, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Degraded, rollouts Synced Healthy, system OutOfSync Degraded
+   98s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway OutOfSync Progressing, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  102s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Progressing, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  108s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring OutOfSync Progressing, rollouts Synced Healthy, system OutOfSync Progressing
+  119s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Progressing, rollouts Synced Healthy, system OutOfSync Progressing
+  123s  certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Healthy
+  131s  backup OutOfSync Missing, backup-store OutOfSync Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  135s  backup Synced Progressing, backup-store OutOfSync Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  146s  backup Synced Healthy, backup-store OutOfSync Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  150s  backup Synced Healthy, backup-store Synced Progressing, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing
+  163s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing, website - -
+  165s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing, website OutOfSync Healthy
+  179s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing, website OutOfSync Progressing
+  219s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing, website OutOfSync Healthy
+  230s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing, website OutOfSync Progressing
+  242s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system OutOfSync Progressing, website Synced Progressing
+  247s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, made-up-work Synced Progressing, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system Synced Progressing, website Synced Healthy
+  304s  backup Synced Healthy, backup-store Synced Healthy, certificates Synced Healthy, dashboard Synced Healthy, database-operator Synced Healthy, gateway Synced Healthy, logs Synced Healthy, made-up-work Synced Healthy, metrics-server Synced Healthy, monitoring Synced Healthy, rollouts Synced Healthy, system Synced Healthy, website Synced Healthy
+live works after 304 seconds: http://localhost:8080
+Backup now-20261229122305 of database-a is complete.
+
+  445s  Signed in. The board answers with 200
+
+  445s  2. Before it happens
+        $ systems/psql.sh live 'select count(*) from booking'
+250483
+
+  446s  3. It happens
+        $ date -u
+        $ systems/psql.sh live 'drop table booking cascade'
+Tue Dec 29 12:23:55 UTC 2026
+NOTICE:  drop cascades to 2 other objects
+DETAIL:  drop cascades to policy technician_reads on table job
+drop cascades to policy technician_works on table job
+        The board answers with 500
+        The board answers with 500
+        The board answers with 500
+        The board answers with 500
+        The board answers with 500
+        The board answers with 500
+
+  507s  4. The phone rings
+{"at":"2026-12-29T12:24:42.978Z","status":"firing","level":"now","alert":"RequestsFail","true since":"2026-12-29T12:24:37.971Z","text":"52.61% of the requests to the website fail"}
+
+  507s  5. What was it, and when?
+        $ main=$(kubectl -n website get cluster database-a -o jsonpath='{.status.currentPrimary}')
+        $ kubectl -n website logs $main -c postgres --since=30m | jq -rc 'select(.record.message? // "" | test("^statement: (drop|alter|truncate)"; "i")) | .record.log_time + "  " + .record.message' | tail -5
+2026-12-29 12:22:55.721 UTC  statement: alter table payment disable trigger user
+2026-12-29 12:22:55.844 UTC  statement: alter table payment enable trigger user
+2026-12-29 12:22:55.845 UTC  statement: alter table message disable trigger user
+2026-12-29 12:22:55.863 UTC  statement: alter table message enable trigger user
+2026-12-29 12:23:55.545 UTC  statement: drop table booking cascade
+
+  507s  6. Bring it back, to 2026-12-29 12:23:54+00
+        $ systems/restore.sh live make "2026-12-29 12:23:54+00" https://github.com/$GITHUB_REPOSITORY.git guide-52518397801
+diff --git a/website/live/database-b/kustomization.yaml b/website/live/database-b/kustomization.yaml
+new file mode 100644
+index 0000000..44b6722
+  13s  Waiting for the instances to become active
+  62s  Creating a new replica
+  63s  Waiting for the instances to become active
+  96s  Cluster in healthy state
+Saved or changed after 2026-12-29 12:23:54+00, and not in database-b. Somebody has to enter this again:
+  nothing
+database-a: customer 41663 job 250513 quote 14467 invoice 250000 payment 12046 
+database-b: customer 41663 job 250513 booking 250483 quote 14467 invoice 250000 payment 12046 
+If this is what you expect:  systems/restore.sh live use https://github.com/SRIDHARSHINI2030/field-service-production.git guide-52518397801
+        $ systems/restore.sh live use https://github.com/$GITHUB_REPOSITORY.git guide-52518397801
+diff --git a/website/live/database-a/kustomization.yaml b/website/live/database-a/kustomization.yaml
+deleted file mode 100644
+index 9dbfbad..0000000
+The website uses database-b since 27 s after the change in Git. database-a is deleted, its backups stay.
