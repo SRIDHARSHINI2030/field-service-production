@@ -24,7 +24,7 @@ take() {
 }
 save() {
   git add -A .
-  git commit -qm "$1"
+  git diff --cached --quiet || git commit -qm "$1"
   git push -q origin HEAD
   # Argo CD looks every 30 seconds by itself. Here every second counts.
   kubectl -n argocd annotate application website argocd.argoproj.io/refresh=normal --overwrite >/dev/null
@@ -84,6 +84,12 @@ YAML
     until [ "$last" = "Cluster in healthy state" ]; do
       state=$(kubectl -n website get cluster "$new" -o jsonpath='{.status.phase}' 2>/dev/null || true)
       if [ "$state" != "$last" ]; then printf '%4ss  %s\n' "$((SECONDS - start))" "${state:-waiting for Argo CD}"; last=$state; fi
+      if [[ $state == *unrecoverable* ]]; then
+        echo "This backup cannot be used: it is damaged or not complete. $new is taken out again, $old was not touched."
+        git revert --no-edit HEAD >/dev/null
+        save "Take out $new, its backup cannot be used"
+        exit 1
+      fi
       if [ $((SECONDS - start)) -gt "${PATIENCE:-1200}" ]; then echo "$new is not ready."; exit 1; fi
       sleep 1
     done

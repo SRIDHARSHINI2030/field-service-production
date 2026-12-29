@@ -75,6 +75,9 @@ jobs:
         run: |
           echo "The restore from the damaged backup: $OUTCOME" | tee results/damaged.txt
           [ "$OUTCOME" = failure ]
+          # And people can go on working with the database that was there.
+          systems/wait.sh live >/dev/null
+          measure/works.sh live | tee -a results/damaged.txt
       - if: always()
         run: measure/state.sh live results/state
       - name: Delete
